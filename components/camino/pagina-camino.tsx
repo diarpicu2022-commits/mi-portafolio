@@ -1,9 +1,10 @@
 import { DownloadSimple, EnvelopeSimple } from "@phosphor-icons/react/dist/ssr";
+import type { CSSProperties } from "react";
 
 import { BotonTema } from "@/components/camino/boton-tema";
 import { Escena } from "@/components/camino/escena";
-import { Historia } from "@/components/camino/historia";
 import { clasesFuentesCamino } from "@/components/camino/fuentes";
+import { Viaje } from "@/components/camino/viaje";
 import { caminoPath, textosCamino } from "@/data/camino";
 import { EMAIL, cvPath, type Locale } from "@/data/portfolio";
 import "../../app/camino.css";
@@ -26,19 +27,21 @@ export function PaginaCamino({ locale }: { locale: Locale }) {
         </nav>
       </header>
       <main>
-        <Escena>
-          <div className="cm-cabeza">
-            <h1 className="cm-titulo">
+        <Escena
+          titulo={
+            <h1 className="cm-titulo" aria-label={t.titulo.join(" ")}>
               {t.titulo.map((linea, i) => (
-                <span key={linea} style={{ animationDelay: `${i * 90}ms` }}>
-                  {linea}{" "}
+                <span key={linea} aria-hidden="true" style={{ "--w": t.anchos[i][0], "--wm": t.anchos[i][1] } as CSSProperties}>
+                  {[...linea].map((letra, k) => (
+                    <i key={k} style={{ animationDelay: `${120 + i * 160 + k * 38}ms` }}>
+                      {letra}
+                    </i>
+                  ))}
                 </span>
               ))}
             </h1>
-            <p className="cm-sello" lang="ja" aria-hidden="true">
-              ディエゴ・ピンタ
-            </p>
-          </div>
+          }
+        >
           <div className="cm-niebla">
             <p>{t.intro}</p>
             <div className="cm-acciones">
@@ -53,7 +56,7 @@ export function PaginaCamino({ locale }: { locale: Locale }) {
             </div>
           </div>
         </Escena>
-        <Historia locale={locale} />
+        <Viaje locale={locale} />
       </main>
     </div>
   );

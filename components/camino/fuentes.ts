@@ -1,7 +1,7 @@
-import { Dela_Gothic_One, Zen_Kaku_Gothic_New } from "next/font/google";
+import { Anybody, Zen_Kaku_Gothic_New } from "next/font/google";
 
-// Contrato «El camino», cláusula de tipografía. Dela Gothic One para titulares y Zen Kaku Gothic New para el texto.
-const dela = Dela_Gothic_One({ variable: "--font-dela", weight: "400", subsets: ["latin", "latin-ext"] });
+// Enmienda del 24-12-2026. Anybody va de muy estrecha a muy ancha con un solo archivo, y Zen Kaku Gothic New sigue en el texto.
+const anybody = Anybody({ variable: "--font-anybody", axes: ["wdth"], subsets: ["latin", "latin-ext"] });
 const zen = Zen_Kaku_Gothic_New({ variable: "--font-zen", weight: ["500", "700"], subsets: ["latin", "latin-ext"] });
 
-export const clasesFuentesCamino = `${dela.variable} ${zen.variable}`;
+export const clasesFuentesCamino = `${anybody.variable} ${zen.variable}`;

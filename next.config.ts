@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
     "/*": ["./assets/fuentes/**", "./public/retrato/**", "./public/projects/**"],
   },
   partialPrefetching: true,
+  // 85 y 90 son para el paisaje y las fotos de cámara de /camino.
+  images: { qualities: [75, 85, 90] },
   experimental: {
     // Needed because Spanish and English each have their own root layout.
     globalNotFound: true,

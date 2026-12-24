@@ -3,12 +3,15 @@
 import Image from "next/image";
 import { useEffect, useRef, type ReactNode } from "react";
 
+import { useAvance } from "@/components/camino/use-avance";
+
 /**
- * Escena de la portada: valle de día y de noche superpuestos, y el personaje en tres capas (mano, cuerpo y párpados).
- * Con ratón, el valle y el personaje se desplazan distinto. El valor va a variables CSS, nunca al estado de React.
+ * Portada en capas: cielo, título, tierra, personaje y ramas. El título queda detrás del volcán.
+ * Al bajar, la cámara entra al valle y el título se oculta tras la montaña.
  */
-export function Escena({ children }: { children: ReactNode }) {
+export function Escena({ titulo, children }: { titulo: ReactNode; children: ReactNode }) {
   const raiz = useRef<HTMLElement>(null);
+  useAvance(raiz);
 
   useEffect(() => {
     const el = raiz.current;
@@ -28,30 +31,44 @@ export function Escena({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  const ancho = "(max-width: 900px) 200vw, 112vw";
+  const figura = "(max-width: 900px) 260px, 340px";
   return (
     <section ref={raiz} className="cm-portada">
-      <div className="cm-cielo" aria-hidden="true">
-        <div className="cm-valle">
-          <Image src="/camino/valle-dia.webp" alt="" fill preload sizes="(max-width: 900px) 200vw, 108vw" quality={75} />
-          <Image className="cm-noche" src="/camino/valle-noche.webp" alt="" fill loading="eager" sizes="(max-width: 900px) 200vw, 108vw" quality={75} />
+      <div className="cm-toma">
+        <div className="cm-cielo" aria-hidden="true">
+          <Image src="/camino/cielo-dia.webp" alt="" fill preload sizes="150vw" />
+          <Image className="cm-noche" src="/camino/cielo-noche.webp" alt="" fill loading="eager" sizes="150vw" />
         </div>
-      </div>
-      <div className="cm-personaje" aria-hidden="true">
-        <div className="cm-respira">
-          <Image className="cm-mano" src="/camino/personaje-mano.webp" alt="" fill sizes="(max-width: 900px) 200px, 260px" />
-          <Image src="/camino/personaje-cuerpo.webp" alt="" fill preload sizes="(max-width: 900px) 200px, 260px" />
-          <Image className="cm-parpados" src="/camino/personaje-parpados.webp" alt="" fill sizes="(max-width: 900px) 200px, 260px" />
+        {titulo}
+        <div className="cm-tierra" aria-hidden="true">
+          <div className="cm-tierra-raton">
+            <Image src="/camino/tierra-dia.webp" alt="" fill preload sizes={ancho} quality={85} />
+            <Image className="cm-noche" src="/camino/tierra-noche.webp" alt="" fill loading="eager" sizes={ancho} quality={85} />
+          </div>
         </div>
+        <div className="cm-personaje" aria-hidden="true">
+          <div className="cm-personaje-raton">
+            <div className="cm-respira">
+              <Image className="cm-mano" src="/camino/personaje-mano.webp" alt="" fill loading="eager" sizes={figura} quality={85} />
+              <Image src="/camino/personaje-cuerpo.webp" alt="" fill preload sizes={figura} quality={85} />
+              <Image className="cm-parpados" src="/camino/personaje-parpados.webp" alt="" fill sizes={figura} />
+            </div>
+          </div>
+        </div>
+        <div className="cm-aire" aria-hidden="true">
+          {Array.from({ length: 14 }, (_, i) => (
+            <i key={i} style={{ "--n": (i * 5) % 14 } as React.CSSProperties} />
+          ))}
+        </div>
+        <div className="cm-rama cm-rama-der" aria-hidden="true">
+          <Image src="/camino/rama-cafe.webp" alt="" fill sizes="(max-width: 900px) 240px, 520px" quality={85} />
+        </div>
+        <div className="cm-rama cm-rama-izq" aria-hidden="true">
+          <Image src="/camino/rama-cafe.webp" alt="" fill sizes="(max-width: 900px) 240px, 520px" quality={85} />
+        </div>
+        {children}
       </div>
-      <div className="cm-aire" aria-hidden="true">
-        {Array.from({ length: 10 }, (_, i) => (
-          <i key={i} />
-        ))}
-      </div>
-      <div className="cm-rama" aria-hidden="true">
-        <Image src="/camino/rama-cafe.webp" alt="" fill sizes="(max-width: 900px) 240px, 480px" />
-      </div>
-      {children}
     </section>
   );
 }

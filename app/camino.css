@@ -1,6 +1,6 @@
-/* Dirección «El camino» (anexo 2026-12-23, contrato §8). Claro es el valle de día y oscuro el mismo valle de noche. */
+/* Dirección «El camino» (anexo 2026-12-23, contrato §8 con las enmiendas del 24-12-2026). Claro es el valle de día y oscuro el mismo valle de noche. */
 .camino {
-  --papel: #eef6f1; --tinta: #14264d; --tenue: #40527a; --cielo: #7dc0bd;
+  --papel: #eef6f1; --tinta: #14264d; --tenue: #40527a; --cielo: #73bdbc; --agua: #7dc0bd; --durazno: #ffb872; --titulo: #14264d; --tono: #ffffff;
   --lleno: #14264d; --lleno-texto: #ffffff; --foco: #14264d;
   --curva: cubic-bezier(0.16, 1, 0.3, 1);
   background: var(--papel); color: var(--tinta);
@@ -8,7 +8,7 @@
   overflow-x: clip;
 }
 [data-tema="oscuro"] .camino {
-  --papel: #0b1f38; --tinta: #fdf0d8; --tenue: #b9c8dc; --cielo: #04233f;
+  --papel: #0b1f38; --tinta: #fdf0d8; --tenue: #b9c8dc; --cielo: #002647; --agua: #0f3f5c; --durazno: #1b3a6b; --titulo: #fdf0d8; --tono: #3f78a8;
   --lleno: #ffb872; --lleno-texto: #14264d; --foco: #ffb872;
 }
 .camino a, .camino button { -webkit-tap-highlight-color: transparent; }
@@ -25,195 +25,233 @@
 .cm-sol, [data-tema="oscuro"] .cm-luna { opacity: 0; transform: translateY(26px) rotate(40deg); }
 [data-tema="oscuro"] .cm-sol { opacity: 1; transform: none; }
 
-/* Alto en svh: la barra de direcciones del celular no mueve nada al aparecer o esconderse. */
-.cm-portada { --mx: 0; --my: 0; position: relative; isolation: isolate; min-height: max(100svh, 620px); overflow: clip; }
-.cm-cielo { position: absolute; inset: 0; z-index: -2; background: var(--cielo); transition: background-color 1100ms ease !important; }
-.cm-valle {
-  position: absolute; left: -4%; width: 108%; top: 11%; bottom: -14%;
-  transform: translate3d(calc(var(--mx) * -22px), calc(var(--my) * -12px), 0); transition: transform 500ms var(--curva);
-  mask-image: linear-gradient(transparent, #000 16%);
+.cm-titulo, .cm-viaje h2, .cm-viaje h3, .cm-palabra, .cm-datos dd { font-family: var(--font-anybody), sans-serif; font-weight: 900; text-transform: uppercase; }
+
+/*
+  Portada. Todo sale de dos medidas: el cuerpo del título (--fs) y la cresta del volcán (--cresta).
+  La cresta está al 23,5 % del alto del dibujo de la tierra, y las dos líneas del título miden 5 em (3,92 em en celular).
+*/
+.cm-portada {
+  --mx: 0; --my: 0; --p: 0;
+  --lado: max(clamp(20px, 4vw, 56px), calc(50vw - 664px));
+  --fs: min(calc((100vw - 2 * var(--lado)) / 5), 29svh);
+  --cresta: calc(80px + var(--fs) * 1.5);
+  --alto: max(64vw, calc((100svh - var(--cresta)) / 0.74));
+  position: relative; height: 200svh; background: var(--papel);
 }
-.cm-valle img { object-fit: cover; object-position: 50% 0; }
+.cm-toma { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: clip; isolation: isolate; background: var(--cielo); transition: background-color 1100ms ease !important; }
+.cm-toma > * { will-change: transform; }
+.cm-cielo { position: absolute; inset: 0 -4%; height: calc(var(--cresta) * 2); animation: cm-funde 700ms ease both; transform: translate3d(calc(var(--mx) * -10px), calc(var(--p) * -5svh), 0); }
+.cm-cielo img { object-fit: cover; object-position: 78% 0; }
 .cm-noche { opacity: 0; transition: opacity 1100ms ease !important; }
 [data-tema="oscuro"] .cm-noche { opacity: 1; }
 
-.cm-cabeza { position: absolute; z-index: 1; left: max(clamp(20px, 4vw, 56px), calc(50vw - 664px)); top: 104px; display: flex; align-items: flex-start; gap: clamp(10px, 1.6vw, 24px); }
-.cm-titulo {
-  font-family: var(--font-dela), sans-serif; font-weight: 400; font-size: clamp(38px, 6.1vw, 92px); line-height: 1.06; letter-spacing: -0.025em;
-  transition: color 900ms ease !important;
-}
-.cm-titulo span { display: block; animation: cm-sube 900ms var(--curva) both; }
+.cm-titulo { position: absolute; left: var(--lado); top: 80px; margin: 0; font-size: var(--fs); line-height: 0.75; color: var(--titulo); transition: color 900ms ease !important; transform: translate3d(calc(var(--mx) * -16px), calc(var(--p) * 44svh), 0); }
+.cm-titulo span { display: block; white-space: nowrap; font-variation-settings: "wdth" var(--w); padding-top: 0.03em; }
+.cm-titulo i { display: inline-block; white-space: pre; font-style: normal; animation: cm-asoma 1000ms var(--curva) both; }
 
-.cm-personaje {
-  position: absolute; z-index: 1; right: max(9vw, calc(50vw - 560px)); bottom: 7%; height: 66svh; min-height: 400px; aspect-ratio: 410 / 1030;
-  transform: translate3d(calc(var(--mx) * 26px), 0, 0); transition: transform 500ms var(--curva);
-}
+.cm-tierra { position: absolute; left: 50%; top: calc(var(--cresta) - var(--alto) * 0.235); height: var(--alto); aspect-ratio: 16 / 9; transform-origin: 34% 52%; transform: translate3d(-50%, calc(var(--p) * -9svh), 0) scale(calc(1.02 + var(--p) * 0.8)); }
+.cm-tierra-raton { position: absolute; inset: 0; animation: cm-tierra 1100ms var(--curva) both; }
+.cm-tierra img { transform: translate3d(calc(var(--mx) * -24px), calc(var(--my) * -10px), 0); transition: transform 500ms var(--curva), opacity 1100ms ease !important; }
+
+.cm-personaje { position: absolute; right: max(7vw, calc(50vw - 600px)); bottom: 3svh; height: 51svh; aspect-ratio: 820 / 2060; transform-origin: 50% 100%; transform: translate3d(calc(var(--p) * 46vw), calc(var(--p) * 14svh), 0) scale(calc(1 + var(--p) * 0.9)); }
+.cm-personaje-raton { position: absolute; inset: 0; transform: translate3d(calc(var(--mx) * 28px), 0, 0); transition: transform 500ms var(--curva); }
 .cm-personaje::before { content: ""; position: absolute; left: 6%; right: -2%; bottom: -1%; height: 5%; border-radius: 50%; background: rgb(10 30 50 / 0.38); }
-.cm-respira { position: absolute; inset: 0; transform-origin: 50% 100%; animation: cm-entra 1000ms 200ms var(--curva) both, cm-respira 4.2s 1.3s ease-in-out infinite; }
+.cm-respira { position: absolute; inset: 0; transform-origin: 50% 100%; animation: cm-entra 1000ms 300ms var(--curva) both, cm-respira 4.2s 1.4s ease-in-out infinite; }
 .cm-respira img { transition: filter 1100ms ease !important; }
-[data-tema="oscuro"] .cm-respira img { filter: brightness(0.78) saturate(0.9) hue-rotate(-6deg); }
+[data-tema="oscuro"] .cm-respira img { filter: brightness(0.8) saturate(0.9) hue-rotate(-6deg); }
 /* Pivote en la muñeca, medido sobre el recorte: (55, 262) de 410 por 1030. */
 .cm-mano { transform-origin: 13.4% 25.4%; animation: cm-saluda 6.5s 1.1s ease-in-out infinite; }
 .cm-parpados { opacity: 0; animation: cm-parpadea 5.3s 2s linear infinite; }
 
-/* Franjas de niebla de los grabados (kasumi). Sostienen el texto y cierran la escena contra la sección siguiente. */
-.cm-niebla {
-  position: absolute; z-index: 1; left: 0; bottom: 0; width: min(660px, 56vw); box-sizing: border-box;
-  padding: 34px 48px 44px max(clamp(20px, 4vw, 56px), calc(50vw - 664px));
-  background: var(--papel); border-radius: 0 64px 0 0; animation: cm-niebla 1100ms var(--curva) both;
-}
-@media (min-width: 1440px) { .cm-niebla { width: calc(50vw - 664px + 600px); } }
-.cm-niebla::before, .cm-niebla::after { content: ""; position: absolute; background: var(--papel); border-radius: 999px; }
-.cm-niebla::before { height: 56px; left: -60px; width: 74%; top: -28px; }
-.cm-niebla::after { height: 64px; left: 30%; width: 130vw; bottom: -32px; }
-.cm-niebla > * { position: relative; z-index: 1; }
-.cm-niebla p { font-size: clamp(18px, 1.5vw, 21px); max-width: 34em; }
-.cm-acciones { display: flex; flex-wrap: wrap; gap: 12px 8px; margin-top: 22px; }
+/* Franja de niebla de los grabados (kasumi). Sostiene el texto. */
+.cm-niebla { position: absolute; left: 0; bottom: 0; width: calc(var(--lado) + min(560px, 46vw)); box-sizing: border-box; padding: 30px 40px 40px var(--lado); transform: translate3d(calc(var(--p) * -130%), 0, 0); }
+.cm-niebla::before, .cm-niebla::after { content: ""; position: absolute; z-index: -1; background: var(--papel); animation: cm-niebla 1100ms var(--curva) both; }
+.cm-niebla::before { inset: 0; border-radius: 0 64px 0 0; }
+.cm-niebla::after { height: 56px; left: -60px; width: 70%; top: -28px; border-radius: 999px; }
+.cm-niebla > * { animation: cm-sube 800ms 420ms var(--curva) both; }
+.cm-niebla p { font-size: clamp(18px, 1.5vw, 21px); max-width: 30em; }
+.cm-acciones { display: flex; flex-wrap: wrap; gap: 12px 8px; margin-top: 20px; }
 .cm-boton { min-height: 52px; padding: 0 24px; border-radius: 999px; display: inline-flex; align-items: center; gap: 10px; font-weight: 700; white-space: nowrap; transition: transform 200ms var(--curva); }
 .cm-boton-lleno { background: var(--lleno); color: var(--lleno-texto); }
 .cm-boton:active { transform: scale(0.97); }
 @media (hover: hover) { .cm-boton:hover { transform: translateY(-2px); } }
 
-@media (min-width: 768px) and (max-width: 1023px) { .cm-titulo { font-size: 62px; } }
-@media (max-width: 767px) {
-  .cm-cabeza { top: 84px; }
-  .cm-titulo { font-size: clamp(36px, 10.6vw, 60px); }
-  .cm-valle { left: -52%; width: 204%; top: 14%; bottom: 8%; }
-  .cm-personaje { right: 7vw; bottom: 252px; height: min(42svh, calc(100svh - 440px)); min-height: 170px; }
-  .cm-niebla { width: 100%; padding: 14px 20px 28px; border-radius: 0; }
-  .cm-niebla::before { width: 62%; }
-  .cm-niebla::after { display: none; }
-  .cm-acciones { gap: 4px; margin-top: 16px; }
-  .cm-boton { padding: 0 20px; }
-}
-
-/* Primer plano: rama de café y flores que caen de día o luciérnagas de noche. */
-.cm-rama {
-  position: absolute; z-index: 2; right: -130px; bottom: -130px; height: 56svh; min-height: 400px; aspect-ratio: 805 / 1000; pointer-events: none;
-  transform: translate3d(calc(var(--mx) * 60px), calc(var(--my) * 24px), 0); transition: transform 500ms var(--curva);
-}
+/* Primer plano: ramas que se abren al entrar, flores que caen de día y luciérnagas de noche. */
+.cm-rama { position: absolute; height: 58svh; aspect-ratio: 805 / 1000; pointer-events: none; }
+.cm-rama-der { right: -150px; bottom: -150px; transform: translate3d(calc(var(--mx) * 60px + var(--p) * 60vw), calc(var(--my) * 24px + var(--p) * 30svh), 0) scale(calc(1 + var(--p))); }
+.cm-rama-izq { left: -230px; top: 34svh; height: 44svh; transform: translate3d(calc(var(--mx) * 70px - var(--p) * 60vw), calc(var(--p) * -10svh), 0) scaleX(-1) scale(calc(1 + var(--p))); }
 .cm-rama img { transform-origin: 90% 100%; animation: cm-mece 7s ease-in-out infinite alternate; transition: filter 1100ms ease !important; }
 [data-tema="oscuro"] .cm-rama img { filter: brightness(0.6) saturate(0.8) hue-rotate(14deg); }
 .cm-aire { position: absolute; inset: 0; pointer-events: none; }
-.cm-aire i {
-  position: absolute; left: calc(var(--n) * 10% + 2%); top: calc(16% + var(--n) * 5%); width: 11px; height: 8px; border-radius: 80% 10% 80% 10%;
-  background: #fff6e2; opacity: 0; animation: cm-cae calc(9s + var(--n) * 1.1s) calc(var(--n) * -2.3s) linear infinite;
+.cm-aire i { position: absolute; left: calc(var(--n) * 7.4% + 1%); top: calc(6% + var(--n) * 4%); width: 12px; height: 9px; border-radius: 80% 10% 80% 10%; background: #fff6e2; opacity: 0; animation: cm-cae calc(8s + var(--n) * 0.9s) calc(var(--n) * -2.3s) linear infinite; }
+[data-tema="oscuro"] .cm-aire i { width: 7px; height: 7px; border-radius: 50%; background: #ffd98f; top: calc(48% + var(--n) * 3%); animation-name: cm-luciernaga; }
+
+/*
+  Viaje horizontal. Cada tramo declara su ancho (--w) y dónde empieza (--s) en centésimas de pantalla,
+  y de ahí sale su propio avance (--q), de 0 cuando asoma por la derecha a 1 cuando sale por la izquierda.
+*/
+.cm-viaje { --p: 0; --total: 432; --d: calc(var(--total) - 100); position: relative; z-index: 1; height: calc(100svh + var(--d) * 1vw); margin-top: -7vw; }
+.cm-ventana { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: clip; }
+.cm-pista { display: flex; height: 100%; width: calc(var(--total) * 1vw); transform: translate3d(calc(var(--p) * var(--d) * -1vw), 0, 0); will-change: transform; }
+.cm-tramo { --q: calc((var(--p) * var(--d) - var(--s) + 100) / (var(--w) + 100)); --corte: 7vw; position: relative; flex: none; box-sizing: border-box; width: calc(var(--w) * 1vw); height: 100%; }
+/* El fondo de cada tramo entra con borde inclinado sobre el anterior, como la calle de una página de manga. */
+.cm-tramo::before { content: ""; position: absolute; inset: 0 -1px 0 calc(var(--corte) * -1); background: var(--fondo); clip-path: polygon(var(--corte) 0, 100% 0, 100% 100%, 0 100%); transition: background-color 900ms ease !important; }
+.cm-tramo > * { position: absolute; }
+.cm-t-inicio { --s: 0; --w: 84; --fondo: var(--papel); }
+.cm-t-cafe { --s: 84; --w: 82; --fondo: var(--agua); --gigante: color-mix(in srgb, var(--fondo), var(--tono) 34%); }
+.cm-t-tarjeta { --s: 166; --w: 96; --fondo: var(--durazno); --gigante: color-mix(in srgb, var(--fondo), var(--tono) 42%); }
+.cm-t-gabinete { --s: 262; --w: 80; --fondo: var(--papel); --gigante: color-mix(in srgb, var(--fondo), var(--agua) 45%); }
+.cm-t-app { --s: 342; --w: 90; --fondo: var(--agua); --gigante: color-mix(in srgb, var(--fondo), var(--tono) 34%); }
+.cm-t-inicio::before { inset: 0 -1px 0 0; clip-path: polygon(0 7vw, 100% 0, 100% 100%, 0 100%); }
+
+.cm-t-cabeza { left: max(clamp(20px, 4vw, 56px), calc(50vw - 664px)); top: 50%; translate: 0 -46%; z-index: 1; }
+.cm-viaje h2 { font-size: min(9.6vw, 21svh); line-height: 0.8; }
+.cm-viaje h2 span { display: block; white-space: nowrap; font-variation-settings: "wdth" var(--w); }
+.cm-t-cabeza p { margin-top: 28px; font-size: clamp(18px, 1.5vw, 21px); max-width: 27em; }
+.cm-camina { right: 1vw; bottom: 5svh; height: 66svh; aspect-ratio: 984 / 1972; transform: translate3d(calc((var(--q) - 0.54) * 62vw), 0, 0); }
+.cm-camina::before { content: ""; position: absolute; left: 4%; right: 4%; bottom: -1.5%; height: 5%; border-radius: 50%; background: rgb(10 30 50 / 0.24); }
+/* El paso: sube y se inclina ocho veces mientras se recorre el tramo. Lo mueve el scroll, no un reloj. */
+.cm-camina img { position: relative; width: 100%; height: 100%; transform-origin: 50% 100%; transform: translateY(calc(sin(var(--q) * 50rad) * 1.1%)) rotate(calc(sin(var(--q) * 25rad) * 1.6deg)); transition: filter 900ms ease !important; }
+[data-tema="oscuro"] :is(.cm-camina, .cm-sentado, .cm-viaje) img { filter: brightness(0.9); }
+.cm-sello { left: 56vw; top: 15svh; white-space: nowrap; writing-mode: vertical-rl; padding: 14px 8px; background: #ffb872; color: #14264d; font-weight: 700; font-size: 18px; line-height: 1.2; letter-spacing: 0.08em; transform: translate3d(0, calc((0.5 - var(--q)) * 26svh), 0); }
+
+/* Palabra gigante detrás de cada foto. Va más lenta que la foto y da la profundidad. */
+.cm-palabra { inset: 0 0 0 calc(var(--corte) * -1); clip-path: polygon(var(--corte) 0, 100% 0, calc(100% - var(--corte)) 100%, 0 100%); pointer-events: none; }
+.cm-palabra b { position: absolute; left: 50%; top: 50%; font-weight: 900; font-size: min(88svh, 50vw); line-height: 0.75; white-space: nowrap; font-variation-settings: "wdth" 50; color: var(--gigante); transition: color 900ms ease !important; transform: translate3d(calc(-50% + (var(--q) - 0.5) * 60vw), -50%, 0); }
+
+.cm-foto { padding: 0; border: 0; overflow: hidden; background: var(--tinta); cursor: zoom-in; clip-path: var(--forma); }
+.cm-foto[data-cerca="true"] { cursor: zoom-out; }
+.cm-foto-lente { position: absolute; inset: 0; transition: transform 900ms var(--curva); }
+.cm-foto[data-cerca="true"] .cm-foto-lente { transform: scale(2.1); }
+.cm-foto img { position: absolute; left: -9%; top: 0; width: 118%; height: 100%; max-width: none; object-fit: cover; transform: translate3d(calc((var(--q) - 0.5) * 15%), 0, 0); transition: filter 900ms ease !important; }
+.cm-lupa { position: absolute; right: 26px; top: 26px; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; background: #ffb872; color: #14264d; transition: transform 300ms var(--curva); }
+.cm-lupa svg { grid-area: 1 / 1; transition: opacity 260ms ease, transform 500ms var(--curva); }
+.cm-lupa svg:last-child, [data-cerca="true"] .cm-lupa svg:first-child { opacity: 0; transform: rotate(-70deg) scale(0.6); }
+[data-cerca="true"] .cm-lupa svg:last-child { opacity: 1; transform: none; }
+@media (hover: hover) { .cm-foto:hover .cm-lupa { transform: scale(1.12); } }
+.cm-foto:focus-visible { outline: none; }
+.cm-foto:focus-visible .cm-lupa { outline: 4px solid #14264d; outline-offset: -8px; transform: scale(1.3); }
+.cm-t-cafe .cm-foto { left: 5vw; top: 11svh; width: 66vw; height: 74svh; --forma: polygon(5% 0, 100% 0, 95% 100%, 0 100%); }
+.cm-t-gabinete .cm-foto { left: 12vw; top: 7svh; width: min(38vw, 62svh); height: 84svh; --forma: polygon(9% 0, 100% 0, 91% 100%, 0 100%); }
+.cm-t-gabinete .cm-foto img { object-position: 50% 22%; }
+
+.cm-cartela { box-sizing: border-box; background: var(--papel); color: var(--tinta); padding: 24px 32px 26px; width: min(440px, 80vw); transition: background-color 900ms ease !important; }
+.cm-viaje h3 { font-size: clamp(30px, 3vw, 46px); line-height: 0.92; font-variation-settings: "wdth" 88; text-wrap: balance; }
+.cm-cartela p, .cm-t-texto p { margin-top: 12px; font-size: clamp(17px, 1.35vw, 20px); }
+.cm-t-cafe .cm-cartela { right: 6vw; bottom: 8svh; transform: translate3d(calc((0.52 - var(--q)) * 22vw), 0, 0); }
+.cm-t-gabinete .cm-cartela { left: calc(8vw + min(38vw, 62svh)); bottom: 13svh; width: min(360px, 25vw); background: #ffb872; color: #14264d; transform: translate3d(calc((0.5 - var(--q)) * 16vw), 0, 0); }
+
+/* La tarjeta y el teléfono giran en 3D mientras pasan. */
+.cm-giro { perspective: 1500px; }
+.cm-t-tarjeta .cm-giro { left: 7vw; top: 9svh; height: 82svh; aspect-ratio: 1712 / 2406; }
+.cm-placa { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(calc((0.5 - var(--q)) * 26deg)) rotateY(calc((var(--q) - 0.5) * -128deg)) rotateZ(calc((0.5 - var(--q)) * 16deg)); }
+.cm-placa img { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Canto de la placa: dos láminas verdes por detrás le dan grosor cuando se ve de lado. */
+.cm-placa::before, .cm-placa::after { content: ""; position: absolute; inset: 3.4% 2.3% 1.6%; border-radius: 3px; background: #0c4a2c; transform: translateZ(-7px); }
+.cm-placa::after { background: #1d7a49; transform: translateZ(-3px); }
+.cm-t-texto { z-index: 1; }
+.cm-t-tarjeta .cm-t-texto { left: calc(11vw + 82svh * 0.7116); top: 50%; translate: 0 -50%; width: min(420px, 34vw); }
+.cm-t-tarjeta h3, .cm-t-app h3 { font-size: clamp(40px, 5vw, 80px); font-variation-settings: "wdth" 70; line-height: 0.84; }
+.cm-datos { margin: 30px 0 0; display: grid; gap: 14px; }
+.cm-datos div { display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: center; gap: 18px; }
+.cm-datos dt { font-weight: 700; font-size: 20px; }
+.cm-datos dd { margin: 0; min-width: 0.9em; font-size: 72px; line-height: 0.8; font-variation-settings: "wdth" 130; }
+
+.cm-t-app .cm-giro { left: 13vw; top: 8svh; height: 84svh; aspect-ratio: 1080 / 2400; }
+.cm-telefono { position: absolute; inset: 0; width: 100%; height: 100%; box-sizing: border-box; border-radius: 5.2svh; border: 1.1svh solid #14264d; background: #14264d; transform: rotateY(calc((0.62 - var(--q)) * 90deg)) rotateX(calc((0.62 - var(--q)) * -16deg)); }
+[data-tema="oscuro"] .cm-telefono { border-color: #fdf0d8; }
+.cm-sentado { left: 31vw; bottom: 3svh; height: 46svh; width: auto; max-width: none; transform: translate3d(calc((0.62 - var(--q)) * 30vw), 0, 0); }
+.cm-t-app .cm-t-texto { left: 52vw; top: 40%; translate: 0 -50%; width: min(460px, 33vw); }
+.cm-t-app .cm-boton { margin-top: 26px; }
+
+@media (min-width: 768px) and (max-width: 1100px) {
+  .cm-t-cabeza { top: 13svh; translate: none; }
+  .cm-camina { height: 46svh; }
+  .cm-t-gabinete .cm-cartela { left: 42vw; bottom: 20svh; width: 32vw; padding: 20px 22px; }
+  .cm-t-tarjeta .cm-giro { height: 64svh; top: 18svh; max-width: 48vw; }
+  .cm-t-tarjeta .cm-t-texto { left: 58vw; }
+  .cm-t-app .cm-giro { height: 62svh; top: 10svh; left: 8vw; }
+  .cm-sentado { left: 26vw; height: 32svh; }
 }
-.cm-aire i:nth-child(1) { --n: 0; } .cm-aire i:nth-child(2) { --n: 7; } .cm-aire i:nth-child(3) { --n: 3; } .cm-aire i:nth-child(4) { --n: 9; } .cm-aire i:nth-child(5) { --n: 5; }
-.cm-aire i:nth-child(6) { --n: 1; } .cm-aire i:nth-child(7) { --n: 8; } .cm-aire i:nth-child(8) { --n: 4; } .cm-aire i:nth-child(9) { --n: 6; } .cm-aire i:nth-child(10) { --n: 2; }
-[data-tema="oscuro"] .cm-aire i { width: 7px; height: 7px; border-radius: 50%; background: #ffd98f; top: calc(48% + var(--n) * 4%); animation-name: cm-luciernaga; }
-
-/* Sello vertical con su nombre en katakana, como la cartela de los grabados. */
-.cm-sello {
-  margin-top: 8px; white-space: nowrap; writing-mode: vertical-rl;
-  padding: 14px 7px; background: #ffb872; color: #14264d; font-family: var(--font-dela), sans-serif; font-size: 17px; line-height: 1.2; letter-spacing: 0.06em;
-  animation: cm-sube 900ms 260ms var(--curva) both;
-}
-
-@media (min-width: 768px) and (max-width: 1023px) { .cm-sello { font-size: 14px; padding: 10px 6px; } }
-/* Página de viñetas. Cada una es un polígono y la calle entre ellas es inclinada, como en una plancha de manga. */
-.cm-historia { --borde: #14264d; --cartela: #fff6e2; --cartela-tinta: #14264d; position: relative; max-width: 1440px; margin: 0 auto; padding: clamp(72px, 9vw, 128px) clamp(20px, 4vw, 56px); }
-[data-tema="oscuro"] .cm-historia { --borde: #fdf0d8; --cartela: #14305a; --cartela-tinta: #fdf0d8; }
-.cm-historia header { margin-bottom: clamp(28px, 4vw, 56px); }
-.cm-historia h2 { font-family: var(--font-dela), sans-serif; font-weight: 400; font-size: clamp(32px, 4.6vw, 68px); line-height: 1.08; letter-spacing: -0.02em; max-width: 13em; text-wrap: balance; }
-.cm-historia header p { margin-top: 16px; font-size: clamp(18px, 1.5vw, 21px); max-width: 34em; }
-.cm-pagina { list-style: none; margin: 0 0 clamp(40px, 5vw, 72px); padding: 0; position: relative; aspect-ratio: 1328 / 1180; }
-.cm-v { position: absolute; }
-.cm-v-cafe { left: 0; top: 0; width: 61%; height: 43%; --forma: polygon(0 0, 100% 0, 90% 100%, 0 88%); }
-.cm-v-tarjeta { left: 56.2%; top: 0; width: 43.8%; height: 54%; --forma: polygon(14.6% 0, 100% 0, 100% 100%, 0 88%); }
-.cm-v-gabinete { left: 0; top: 39.4%; width: 40.5%; height: 60.6%; --forma: polygon(0 0, 100% 9.6%, 88% 100%, 0 100%); }
-.cm-v-panel { left: 37%; top: 45.4%; width: 63%; height: 54.6%; --forma: polygon(7.2% 0, 30% 2.6%, 100% 18.4%, 100% 100%, 0 100%); }
-.cm-v-marco { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: var(--borde); clip-path: var(--forma); cursor: pointer; transition: background-color 900ms ease !important; }
-.cm-v-lienzo { position: absolute; inset: 5px; overflow: hidden; clip-path: var(--forma); background: var(--cartela); }
-.cm-v-img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; transition: transform 900ms var(--curva), filter 900ms ease !important; }
-.cm-v-gabinete .cm-v-img { object-position: 40% 0; }
-.cm-v-tarjeta .cm-v-img { object-position: 50% 100%; }
-.cm-v-panel .cm-v-lienzo { background: #f4f7ef; }
-.cm-v-panel .cm-v-img { object-position: 0 100%; left: 5%; }
-[data-tema="oscuro"] .cm-v:not([data-real="true"]) .cm-v-img { filter: brightness(0.82); }
-.cm-v:focus-within .cm-v-marco { background: var(--foco); }
-.cm-v-marco:focus-visible { outline: none; }
-.cm-v:has(.cm-v-marco:focus-visible) .cm-v-chapa { outline: 4px solid var(--foco); outline-offset: 4px; }
-@media (hover: hover) { .cm-v-marco:hover .cm-v-img { transform: scale(1.035); } .cm-v-marco:hover ~ .cm-v-chapa { transform: scale(1.12) rotate(-6deg); } }
-
-/* El corte: el velo entra inclinado y su contenido se mueve al revés, así la foto no se desplaza. Solo transform. */
-.cm-v-corte { position: absolute; inset: 0 -22%; overflow: hidden; transform: translateX(-104%) skewX(-12deg); transition: transform 850ms var(--curva); }
-.cm-v-contra { position: absolute; inset: 0 calc(22% / 1.44); transform: skewX(12deg) translateX(calc(104% * 1.44)); transition: transform 850ms var(--curva); }
-.cm-v[data-real="true"] .cm-v-corte { transform: translateX(0) skewX(-12deg); }
-.cm-v[data-real="true"] .cm-v-contra { transform: skewX(12deg) translateX(0); }
-
-.cm-v-texto { position: absolute; z-index: 2; background: var(--cartela); color: var(--cartela-tinta); border: 4px solid var(--borde); padding: 12px 18px 14px; width: max-content; max-width: min(330px, 74%); pointer-events: none; transition: background-color 900ms ease, color 900ms ease, border-color 900ms ease !important; }
-.cm-v-texto h3 { font-family: var(--font-dela), sans-serif; font-weight: 400; font-size: clamp(18px, 1.6vw, 23px); line-height: 1.15; }
-.cm-v-texto p { margin-top: 6px; font-size: 16px; line-height: 1.4; }
-.cm-v-cafe .cm-v-texto { left: 22px; top: -20px; }
-.cm-v-tarjeta .cm-v-texto { right: -14px; bottom: 12%; }
-.cm-v-gabinete .cm-v-texto { left: -14px; bottom: 26px; }
-.cm-v-panel .cm-v-texto { right: 26px; top: 6%; }
-.cm-v-chapa { position: absolute; z-index: 2; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: #ffb872; color: #14264d; pointer-events: none; transition: transform 300ms var(--curva); }
-.cm-v-chapa svg { grid-area: 1 / 1; transition: opacity 260ms ease, transform 500ms var(--curva); }
-.cm-v-chapa svg:last-child, [data-real="true"] .cm-v-chapa svg:first-child { opacity: 0; transform: rotate(-70deg) scale(0.6); }
-[data-real="true"] .cm-v-chapa svg:last-child { opacity: 1; transform: none; }
-.cm-v-cafe .cm-v-chapa { left: 20px; bottom: 19%; } .cm-v-tarjeta .cm-v-chapa { right: 20px; top: 20px; } .cm-v-gabinete .cm-v-chapa { left: 20px; top: 26px; } .cm-v-panel .cm-v-chapa { left: 24px; bottom: 24px; }
-.cm-v-sonido { position: absolute; font-family: var(--font-dela), sans-serif; color: #ffb872; -webkit-text-stroke: 10px #14264d; paint-order: stroke fill; font-size: clamp(34px, 5vw, 76px); line-height: 1; transition: opacity 300ms ease; pointer-events: none; }
-.cm-v-cafe .cm-v-sonido { right: 15%; bottom: 20%; transform: rotate(-9deg); }
-.cm-v-gabinete .cm-v-sonido { left: 7%; top: 47%; transform: rotate(-12deg); }
-[data-real="true"] .cm-v-sonido { opacity: 0; }
-.cm-v-sale { position: absolute; z-index: 1; right: -1.5%; bottom: -5%; width: 34%; height: auto; pointer-events: none; transition: filter 900ms ease !important; }
-[data-tema="oscuro"] .cm-v-sale { filter: brightness(0.82) saturate(0.9); }
-
-/* Las viñetas llegan desde su lado mientras se baja. Sin soporte, aparecen quietas. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .cm-v { animation: cm-entra-v linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
-    .cm-v-cafe { --dx: -90px; } .cm-v-tarjeta { --dx: 90px; } .cm-v-gabinete { --dx: -70px; --dy: 60px; } .cm-v-panel { --dx: 80px; --dy: 60px; }
-  }
-  @media (prefers-reduced-motion: reduce) { .cm-v { animation: cm-funde linear both; animation-timeline: view(); animation-range: entry 0% entry 30%; } }
-}
-
 @media (max-width: 767px) {
-  .cm-rama { right: -72px; bottom: 196px; height: 190px; min-height: 0; }
-  .cm-sello { margin-top: 4px; font-size: 12px; padding: 8px 4px; }
-  .cm-historia { padding-inline: 14px; overflow: clip; }
-  .cm-historia header { padding-inline: 6px; }
-  .cm-pagina { aspect-ratio: auto; display: grid; gap: 14px; }
-  .cm-v { position: relative; left: auto; top: auto; width: 100%; height: auto; }
-  .cm-v-cafe { aspect-ratio: 362 / 300; --forma: polygon(0 0, 100% 0, 100% 92%, 0 100%); }
-  .cm-v-tarjeta { aspect-ratio: 362 / 430; margin-top: -24px; --forma: polygon(0 5.6%, 100% 0, 100% 100%, 0 94%); }
-  .cm-v-gabinete { aspect-ratio: 362 / 450; margin-top: -26px; --forma: polygon(0 0, 100% 5.8%, 100% 94%, 0 100%); }
-  .cm-v-panel { aspect-ratio: 362 / 440; margin-top: -26px; --forma: polygon(0 6%, 100% 0, 100% 100%, 0 100%); }
-  .cm-v-texto { max-width: 78%; padding: 10px 14px 12px; border-width: 3px; }
-  .cm-v-cafe .cm-v-texto { left: 12px; top: 12px; } .cm-v-tarjeta .cm-v-texto { right: 12px; bottom: 9%; } .cm-v-gabinete .cm-v-texto { left: 12px; bottom: 9%; } .cm-v-panel .cm-v-texto { right: 12px; top: 6%; }
-  .cm-v-cafe .cm-v-chapa { left: auto; right: 14px; bottom: 14%; } .cm-v-tarjeta .cm-v-chapa { right: 14px; top: 9%; } .cm-v-gabinete .cm-v-chapa { left: 14px; top: 7%; } .cm-v-panel .cm-v-chapa { left: 14px; bottom: 14px; }
-  .cm-v-panel .cm-v-img { object-position: 0 100%; left: 2%; }
-  .cm-v-cafe .cm-v-sonido { right: auto; left: 18px; bottom: 14%; }
-  .cm-v-sale { width: 52%; right: -2%; bottom: -2%; }
+  .cm-portada { --lado: 20px; --fs: calc((100vw - 40px) / 4.07); --alto: max(100vw, calc((100svh - var(--cresta)) / 0.8)); height: 180svh; }
+  .cm-titulo span { font-variation-settings: "wdth" var(--wm); letter-spacing: 0.014em; }
+  .cm-cielo img { object-position: 42% 0; }
+  .cm-tierra { transform-origin: 46% 52%; }
+  .cm-personaje { right: 8vw; bottom: 236px; height: min(44svh, calc(100svh - 236px - var(--cresta))); }
+  .cm-niebla { width: 100%; padding: 14px 20px 28px; }
+  .cm-niebla::before { border-radius: 0; }
+  .cm-niebla::after { width: 60%; }
+  .cm-acciones { gap: 4px; margin-top: 14px; }
+  .cm-boton { padding: 0 20px; }
+  .cm-rama-der { right: -84px; bottom: 170px; height: 210px; }
+  .cm-rama-izq { left: -96px; top: 38svh; height: 180px; }
+
+  .cm-viaje { --total: 530; }
+  .cm-tramo { --corte: 12vw; }
+  .cm-t-inicio { --w: 108; } .cm-t-cafe { --s: 108; --w: 104; } .cm-t-tarjeta { --s: 212; --w: 112; } .cm-t-gabinete { --s: 324; --w: 100; } .cm-t-app { --s: 424; --w: 106; }
+  .cm-t-cabeza { left: 20px; top: 13svh; translate: none; }
+  .cm-viaje h2 { font-size: 16.2vw; }
+  .cm-t-cabeza p { margin-top: 18px; width: 82vw; }
+  .cm-sello { display: none; }
+  .cm-camina { right: 8vw; bottom: 3svh; height: 38svh; transform: translate3d(calc((var(--q) - 0.48) * 90vw), 0, 0); }
+  .cm-palabra b { top: 38svh; font-size: 74svh; transform: translate3d(calc(-50% + (0.5 - var(--q)) * 70vw), -50%, 0); }
+  .cm-t-cafe .cm-foto { left: 4vw; top: 12svh; width: 88vw; height: 60svh; }
+  .cm-t-cafe .cm-cartela { right: auto; left: 13vw; bottom: 7svh; width: 78vw; transform: translate3d(calc((0.5 - var(--q)) * 40vw), 0, 0); }
+  .cm-cartela { padding: 18px 22px 20px; }
+  .cm-lupa { right: 22px; top: 16px; }
+  .cm-t-tarjeta .cm-giro { left: 50%; top: 7svh; height: 50svh; translate: -50% 0; }
+  .cm-t-tarjeta .cm-t-texto { left: 16vw; top: auto; bottom: 4svh; translate: none; width: 80vw; }
+  .cm-t-tarjeta h3, .cm-t-app h3 { font-size: 11vw; }
+  .cm-datos { grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+  .cm-datos div { flex-direction: column-reverse; align-items: flex-start; justify-content: flex-end; gap: 6px; }
+  .cm-datos dt { font-size: 16px; line-height: 1.2; }
+  .cm-datos dd { font-size: 48px; }
+  .cm-t-gabinete .cm-foto { left: 8vw; top: 8svh; width: 76vw; height: 66svh; }
+  .cm-t-gabinete .cm-cartela { left: 18vw; bottom: 6svh; width: 74vw; transform: translate3d(calc((0.5 - var(--q)) * 36vw), 0, 0); }
+  .cm-t-app .cm-giro { left: 14vw; top: 7svh; height: 54svh; }
+  .cm-sentado { left: 50vw; bottom: 36svh; height: 25svh; transform: translate3d(calc((0.5 - var(--q)) * 30vw), 0, 0); }
+  .cm-t-app .cm-t-texto { left: 13vw; top: auto; bottom: 4svh; translate: none; width: 82vw; }
+  .cm-t-app .cm-boton { margin-top: 14px; }
+}
+@media (max-width: 767px) and (max-height: 700px) {
+  .cm-rama { display: none; }
+  .cm-t-tarjeta .cm-giro { height: 42svh; }
+  .cm-t-app .cm-giro { height: 46svh; }
+  .cm-cartela p, .cm-t-texto p { margin-top: 8px; font-size: 16px; line-height: 1.4; }
 }
 
-/* Celular bajito: sin sello ni rama, que ahí chocan con el personaje y el texto. */
-@media (max-width: 767px) and (max-height: 700px) { .cm-sello, .cm-rama { display: none; } }
-
-@keyframes cm-sube { from { opacity: 0; transform: translateY(36px); } }
-@keyframes cm-niebla { from { opacity: 0; transform: translateX(-90px); } }
+@keyframes cm-asoma { from { transform: translateY(2.1em); } }
+@keyframes cm-tierra { from { transform: translateY(8svh) scale(1.06); } }
+@keyframes cm-sube { from { opacity: 0; transform: translateY(28px); } }
+@keyframes cm-niebla { from { transform: translateX(-100%); } }
 @keyframes cm-entra { from { opacity: 0; transform: translateX(120px); } }
 @keyframes cm-respira { 50% { transform: scaleY(1.008); } }
 @keyframes cm-saluda { 0%, 34%, 100% { transform: rotate(0); } 5%, 17%, 29% { transform: rotate(-13deg); } 11%, 23% { transform: rotate(10deg); } }
 @keyframes cm-parpadea { 0%, 96% { opacity: 0; } 97%, 99% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes cm-mece { from { transform: rotate(-1.6deg); } to { transform: rotate(2.2deg); } }
-@keyframes cm-cae { 0% { opacity: 0; transform: translate3d(0, -60px, 0) rotate(0); } 12%, 80% { opacity: 0.95; } 100% { opacity: 0; transform: translate3d(-160px, 46svh, 0) rotate(420deg); } }
+@keyframes cm-cae { 0% { opacity: 0; transform: translate3d(0, -60px, 0) rotate(0); } 12%, 80% { opacity: 0.95; } 100% { opacity: 0; transform: translate3d(-180px, 60svh, 0) rotate(520deg); } }
 @keyframes cm-luciernaga { 0%, 100% { opacity: 0; transform: translate3d(0, 0, 0); } 30% { opacity: 1; } 50% { opacity: 0.2; transform: translate3d(34px, -46px, 0); } 70% { opacity: 1; } }
-@keyframes cm-entra-v { from { opacity: 0; transform: translate3d(var(--dx, 0), var(--dy, 40px), 0); } }
 @keyframes cm-funde { from { opacity: 0; } }
 
-/* Movimiento reducido: quedan los fundidos cortos, sin viajes ni bucles. */
-@media (prefers-reduced-motion: reduce) {
-  .cm-titulo span, .cm-niebla, .cm-respira { animation: cm-funde 300ms ease both; }
-  .cm-mano, .cm-parpados, .cm-rama img, .cm-aire i { animation: none; }
-  .cm-sello { animation: cm-funde 300ms ease both; }
-  .cm-rama { transition: none; }
-  .cm-v-corte, .cm-v[data-real="true"] .cm-v-corte { transform: none; opacity: 0; transition: opacity 300ms ease; }
-  .cm-v-contra, .cm-v[data-real="true"] .cm-v-contra { inset: 0 calc(22% / 1.44); transform: none; transition: none; }
-  .cm-v[data-real="true"] .cm-v-corte { opacity: 1; }
-  .cm-valle, .cm-personaje, .cm-boton { transition: none; }
-  .cm-noche, .cm-cielo, .cm-titulo, .cm-respira img { transition-duration: 300ms !important; }
+/* Movimiento reducido, sin JavaScript o pantalla muy baja: los tramos se apilan y se leen hacia abajo. */
+@media (prefers-reduced-motion: reduce), (scripting: none), (max-height: 480px) {
+  .cm-portada { height: auto; }
+  .cm-toma { position: relative; }
+  .cm-viaje { height: auto; margin-top: 0; }
+  .cm-ventana { position: relative; height: auto; }
+  .cm-pista { display: block; width: 100%; height: auto; transform: none; }
+  .cm-tramo { --q: 0.5; --corte: 0px; width: 100%; height: 100vh; min-height: 640px; overflow: clip; }
+  .cm-t-app { --q: 0.62; }
+  .cm-t-inicio::before { clip-path: none; }
 }
-.cm-v-marco:disabled { cursor: default; }
+@media (prefers-reduced-motion: reduce) {
+  .cm-titulo i, .cm-tierra-raton, .cm-respira, .cm-niebla::before, .cm-niebla::after, .cm-niebla > * { animation: cm-funde 300ms ease both; }
+  .cm-mano, .cm-parpados, .cm-rama img, .cm-aire i { animation: none; }
+  .cm-personaje-raton, .cm-boton { transition: none; }
+  .cm-tierra img { transition: opacity 300ms ease !important; }
+  .cm-foto-lente { transition: none; }
+  .cm-foto[data-cerca="true"] .cm-foto-lente { animation: cm-funde 300ms ease both; }
+  .cm-noche, .cm-toma, .cm-titulo, .cm-respira img { transition-duration: 300ms !important; }
+}
