@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 import { Cinta } from "@/components/camino/cinta";
+import { Caminante } from "@/components/camino/personaje";
 import { useAvance } from "@/components/camino/use-avance";
 import { textosCamino } from "@/data/camino";
 import type { Locale } from "@/data/portfolio";
@@ -90,7 +91,7 @@ export function Trabajo({ locale }: { locale: Locale }) {
             </article>
           ))}
           <div className="cm-andante cm-andante-p" aria-hidden="true">
-            <Image src="/camino/personaje-camina.webp" alt="" width={984} height={1972} sizes="200px" quality={85} />
+            <Caminante sizes="200px" />
           </div>
         </div>
       </section>

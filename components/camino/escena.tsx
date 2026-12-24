@@ -5,6 +5,8 @@ import { useEffect, useRef, type ReactNode } from "react";
 
 import { useAvance } from "@/components/camino/use-avance";
 
+import { DeFrente } from "@/components/camino/personaje";
+
 /**
  * Portada en capas: cielo, título, tierra, personaje y ramas. El título queda detrás del volcán.
  * Al bajar, la cámara entra al valle y el título se oculta tras la montaña.
@@ -81,9 +83,7 @@ export function Escena({ titulo, children }: { titulo: ReactNode; children: Reac
         <div className="cm-personaje" aria-hidden="true">
           <div className="cm-personaje-raton">
             <div className="cm-respira">
-              <Image className="cm-mano" src="/camino/personaje-mano.webp" alt="" fill loading="eager" sizes={figura} quality={85} />
-              <Image data-hora="siempre" src="/camino/personaje-cuerpo.webp" alt="" fill preload sizes={figura} quality={85} />
-              <Image className="cm-parpados" src="/camino/personaje-parpados.webp" alt="" fill sizes={figura} />
+              <DeFrente sizes={figura} />
             </div>
           </div>
         </div>

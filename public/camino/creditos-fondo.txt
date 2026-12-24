@@ -37,3 +37,8 @@ Fotografías
 - «Laguna de la Cocha, soledad.jpg» de Daviid Poloche, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0), vía Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Laguna_de_la_Cocha,_soledad.jpg
 
 Relieve del volcán Galeras generado con AWS Terrain Tiles (Mapzen) y datos SRTM de la NASA.
+
+Videos de Navidad, fotografías adicionales
+
+- «San Juan de Pasto de noche.jpg», de Jorgelrm, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0), vía Wikimedia Commons: https://commons.wikimedia.org/wiki/File:San_Juan_de_Pasto_de_noche.jpg
+- «Iglesia San Juan Bautista de Pasto.JPG», de German Bolaños, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0), vía Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Iglesia_San_Juan_Bautista_de_Pasto.JPG

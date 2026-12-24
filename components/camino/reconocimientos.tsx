@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, type CSSProperties } from "react";
 
+import { Caminante } from "@/components/camino/personaje";
 import { useAvance } from "@/components/camino/use-avance";
 import { textosCamino } from "@/data/camino";
 import type { Locale } from "@/data/portfolio";
@@ -51,7 +52,7 @@ export function Reconocimientos({ locale }: { locale: Locale }) {
           </div>
         </div>
         <div className="cm-sube-loma" aria-hidden="true">
-          <Image src="/camino/personaje-camina.webp" alt="" width={984} height={1972} sizes="(max-width: 767px) 90px, 160px" quality={85} />
+          <Caminante sizes="(max-width: 767px) 90px, 160px" />
         </div>
         <div className="cm-honores">
           <h2 id="cm-mirador-titulo">

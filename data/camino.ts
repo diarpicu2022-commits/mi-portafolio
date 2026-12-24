@@ -16,6 +16,16 @@ export const textosCamino = {
     otroIdioma: "English",
     tema: "Cambiar entre día y noche",
     nav: "Principal",
+    menu: "Abrir el menú de secciones",
+    secciones: [["estudios", "Estudios"], ["trabajo", "Trabajo"], ["productos", "Proyectos"], ["reconocimientos", "Reconocimientos"], ["contacto", "Contacto"]],
+    contacto: {
+      titulo: "Escríbeme",
+      texto: "Vivo en Pasto, Colombia. En mis proyectos junto electrónica y software.",
+      correo: "Correo",
+      cv: "Descargar CV",
+      privacidad: "Política de privacidad",
+      inicio: "Volver al inicio",
+    },
     descripcion: "Portafolio de Diego Pinta, ingeniería electrónica y de software.",
     estudios: {
       titulo: ["Café antes", "que circuitos"],
@@ -27,6 +37,17 @@ export const textosCamino = {
         { ano: "Hoy", lomo: "Software", titulo: "Ingeniería de Software", lugar: "Universidad Cooperativa de Colombia, en curso", texto: "Estudio patrones, estructuras de datos, diseño de interfaces y desarrollo web.", alt: "Pantallas de CampusWatch, una agenda para el reloj." },
       ],
     },
+    certificados: {
+      titulo: "Cursos y certificados",
+      lista: [
+        ["2024", "Python y análisis de datos", "Universidad de Nariño, 40 horas"],
+        ["2024", "Eficiencia en inglés", "Universidad de Nariño"],
+        ["2022", "Inglés básico", "SENA, 48 horas"],
+        ["2022", "Crear empresa", "INETCOL, diplomado de 100 horas"],
+        ["2018", "Postcosecha de frutas", "SENA, 40 horas"],
+        ["2017", "Soporte de equipos", "SENA, 40 horas"],
+      ],
+    },
     trabajo: {
       titulo: ["Dónde he", "trabajado"],
       ver: "Ver",
@@ -35,7 +56,7 @@ export const textosCamino = {
       creditos: "Créditos de las fotos",
       sitios: [
         { ano: "2023", corto: "Televisión", titulo: "Televisión universitaria", lugar: "Monitor en el CECUN, Universidad de Nariño", fechas: "Junio de 2023 a diciembre de 2026", texto: "Grabé notas en campo y edité Chaski, el programa de la universidad. También hice su cabezote de 2026.", alt: "Cabezote 2026 de Chaski, con el logo sobre figuras de colores." },
-        { ano: "2024", corto: "Noticias", titulo: "Pasto Noticias", lugar: "Monitor del noticiero, Universidad de Nariño", fechas: "De 2024 a diciembre de 2026", texto: "Apoyé las grabaciones del noticiero. En 2026 diseñé sus plantillas editables y el fondo animado de la pantalla del estudio.", alt: "Fondo vertical animado con el logo de Pasto Noticias y fotos de la ciudad.", altFoto: "Plantilla horizontal de noticia en azul y rojo.", altFoto2: "Plantilla cuadrada de noticia con resumen y puntos clave." },
+        { ano: "2024", corto: "Noticias", titulo: "Pasto Noticias", lugar: "Monitor del noticiero, Universidad de Nariño", fechas: "De 2024 a diciembre de 2026", texto: "Apoyé las grabaciones del noticiero. En 2026 diseñé sus plantillas, los videos de la pantalla del estudio, la nueva página y la app.", alt: "Videos verticales para el estudio de Pasto Noticias, con fotos de la ciudad y la edición de Navidad.", altFoto: "Plantilla horizontal de noticia en azul y rojo.", altFoto2: "Plantilla cuadrada de noticia con resumen y puntos clave." },
         { ano: "2025", corto: "Gobernación", titulo: "Gobernación de Nariño", lugar: "Pasante de ingeniería", fechas: "Julio de 2025 a octubre de 2026", texto: "Diseñé la caja del sensor de suelo NPK, reparé su tarjeta y armé su página web. Después construí el secador de café.", alt: "Modelo 3D de la caja que diseñé para el sensor NPK, con seis patas de conexión.", altFoto: "Sensor NPK terminado, con la pantalla encendida." },
       ],
     },
@@ -52,11 +73,13 @@ export const textosCamino = {
     },
     productos: {
       titulo: ["Productos", "desarrollados"],
-      intro: "Una app para colegios, un videojuego, una agenda con reloj, un sistema para televisores y un portal de buses.",
+      intro: "Una app para colegios, un videojuego, una agenda con reloj, un sistema para televisores, un noticiero y un portal de buses.",
       ver: "Ver el proyecto",
+      verPagina: "Ver la página",
       lista: [
         { nombre: "NotaScan", texto: "Lee con IA la nota escrita en el examen de papel. El docente la revisa y el sistema la guarda.", alt: "Panel del docente con las evaluaciones por revisar." },
         { nombre: "Ecos de la Tierra", texto: "Juego de rol en pixel art hecho entre dos. Cada combate se gana curando el paisaje.", alt: "Mapa de la cuenca, primero seca y después con bosque y agua." },
+        { nombre: "Pasto Noticias", texto: "Diseñé la nueva página del noticiero y su app para Android, con la señal en vivo, el horario y el pico y placa.", alt: "Portada de la página de Pasto Noticias en computador y en celular." },
         { nombre: "CampusWatch", texto: "Avisa cuándo salir para llegar a clase o al trabajo. Funciona en el celular y en el reloj, con los datos cifrados.", alt: "Aviso de salida en el celular y en el reloj." },
         { nombre: "Señal Digital", texto: "Los televisores de un local muestran lo que se les manda desde el celular, sin Internet.", alt: "Televisor con la promoción de un almuerzo y el celular que la controla." },
         { nombre: "SETPasto+", texto: "Propuesta de rediseño para el portal de buses de Pasto, con textos claros y en cuatro idiomas.", alt: "Portada del portal con el buscador de rutas." },
@@ -93,6 +116,16 @@ export const textosCamino = {
     otroIdioma: "Español",
     tema: "Switch between day and night",
     nav: "Main",
+    menu: "Open the section menu",
+    secciones: [["estudios", "Studies"], ["trabajo", "Work"], ["productos", "Projects"], ["reconocimientos", "Awards"], ["contacto", "Contact"]],
+    contacto: {
+      titulo: "Write to me",
+      texto: "I live in Pasto, Colombia. My projects bring electronics and software together.",
+      correo: "Email",
+      cv: "Download CV",
+      privacidad: "Privacy policy",
+      inicio: "Back to top",
+    },
     descripcion: "Portfolio of Diego Pinta, electronic and software engineering.",
     estudios: {
       titulo: ["Coffee before", "circuits"],
@@ -104,6 +137,17 @@ export const textosCamino = {
         { ano: "Now", lomo: "Software", titulo: "Software Engineering", lugar: "Universidad Cooperativa de Colombia, in progress", texto: "I study patterns, data structures, interface design and web development.", alt: "CampusWatch screens, a schedule for the watch." },
       ],
     },
+    certificados: {
+      titulo: "Courses and certificates",
+      lista: [
+        ["2024", "Python and data analysis", "Universidad de Nariño, 40 hours"],
+        ["2024", "English proficiency", "Universidad de Nariño"],
+        ["2022", "Basic English", "SENA, 48 hours"],
+        ["2022", "Starting a business", "INETCOL, 100-hour diploma course"],
+        ["2018", "Fruit postharvest", "SENA, 40 hours"],
+        ["2017", "Computer support", "SENA, 40 hours"],
+      ],
+    },
     trabajo: {
       titulo: ["Where I", "have worked"],
       ver: "See",
@@ -112,7 +156,7 @@ export const textosCamino = {
       creditos: "Photo credits",
       sitios: [
         { ano: "2023", corto: "Television", titulo: "University television", lugar: "Assistant at CECUN, Universidad de Nariño", fechas: "June 2023 to December 2026", texto: "I shot field stories and edited Chaski, the university's show. I also made its 2026 opening.", alt: "2026 Chaski opening, with the logo over colorful shapes." },
-        { ano: "2024", corto: "News", titulo: "Pasto Noticias", lugar: "Newscast assistant, Universidad de Nariño", fechas: "2024 to December 2026", texto: "I helped record the newscast. In 2026 I designed its editable templates and the animated background for the studio screen.", alt: "Animated vertical background with the Pasto Noticias logo and city photos.", altFoto: "Horizontal news template in blue and red.", altFoto2: "Square news template with a summary and key points." },
+        { ano: "2024", corto: "News", titulo: "Pasto Noticias", lugar: "Newscast assistant, Universidad de Nariño", fechas: "2024 to December 2026", texto: "I helped record the newscast. In 2026 I designed its templates, the studio screen videos, the new website and the app.", alt: "Vertical studio videos for Pasto Noticias, with city photos and the Christmas edition.", altFoto: "Horizontal news template in blue and red.", altFoto2: "Square news template with a summary and key points." },
         { ano: "2025", corto: "Government", titulo: "Government of Nariño", lugar: "Engineering intern", fechas: "July 2025 to October 2026", texto: "I designed the case of the NPK soil sensor, repaired its board and built its web page. Then I built the coffee dryer.", alt: "3D model of the case I designed for the NPK sensor, with six connection legs.", altFoto: "Finished NPK sensor with its screen on." },
       ],
     },
@@ -129,11 +173,13 @@ export const textosCamino = {
     },
     productos: {
       titulo: ["Products", "I have built"],
-      intro: "A school app, a video game, a planner with a watch, a system for TVs and a bus portal.",
+      intro: "A school app, a video game, a planner with a watch, a system for TVs, a newscast and a bus portal.",
       ver: "See the project",
+      verPagina: "See the website",
       lista: [
         { nombre: "NotaScan", texto: "AI reads the grade written on the paper exam. The teacher checks it and the system stores it.", alt: "Teacher dashboard with the assessments to review." },
         { nombre: "Ecos de la Tierra", texto: "A pixel art role-playing game made by two people. You win each fight by healing the land.", alt: "Map of the basin, first dry and then with forest and water." },
+        { nombre: "Pasto Noticias", texto: "I designed the newscast's new website and its Android app, with the live signal, the schedule and traffic restrictions.", alt: "Home page of Pasto Noticias on a computer and a phone." },
         { nombre: "CampusWatch", texto: "It tells you when to leave for class or work. It runs on the phone and the watch, with encrypted data.", alt: "Departure alert on the phone and on the watch." },
         { nombre: "Señal Digital", texto: "The TVs in a restaurant or shop show whatever you send from your phone, with no Internet.", alt: "TV showing a lunch offer and the phone that controls it." },
         { nombre: "SETPasto+", texto: "A redesign proposal for the Pasto bus portal, with clear writing in four languages.", alt: "Portal home page with the route search." },

@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useRef, type CSSProperties, type FocusEvent } from "react";
 
 import { Foto } from "@/components/camino/foto";
+import { Caminante, Sentado } from "@/components/camino/personaje";
 import { useAvance } from "@/components/camino/use-avance";
 import { textosCamino } from "@/data/camino";
 import type { Locale } from "@/data/portfolio";
@@ -52,7 +53,7 @@ export function Viaje({ locale }: { locale: Locale }) {
               ディエゴ・ピンタ
             </p>
             <div className="cm-camina" aria-hidden="true">
-              <Image src="/camino/personaje-camina.webp" alt="" width={984} height={1972} sizes="(max-width: 767px) 200px, 320px" quality={85} />
+              <Caminante sizes="(max-width: 767px) 200px, 320px" />
             </div>
           </div>
 
@@ -100,7 +101,9 @@ export function Viaje({ locale }: { locale: Locale }) {
             <div className="cm-giro">
               <Image className="cm-telefono" src="/camino/app-siscan.webp" alt={app.alt} width={1080} height={2400} sizes="(max-width: 767px) 60vw, 30vw" quality={90} />
             </div>
-            <Image className="cm-sentado" src="/camino/personaje-portatil.webp" alt="" width={940} height={1242} sizes="(max-width: 767px) 50vw, 380px" quality={85} />
+            <div className="cm-sentado">
+              <Sentado sizes="(max-width: 767px) 50vw, 380px" />
+            </div>
             <div className="cm-t-texto">
               <h3>{app.titulo}</h3>
               <p>{app.texto}</p>

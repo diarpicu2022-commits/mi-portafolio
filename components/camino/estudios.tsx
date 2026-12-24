@@ -4,6 +4,7 @@ import { Desktop } from "@phosphor-icons/react";
 import Image from "next/image";
 import { useRef, type CSSProperties } from "react";
 
+import { Caminante } from "@/components/camino/personaje";
 import { useAvance } from "@/components/camino/use-avance";
 import { textosCamino } from "@/data/camino";
 import type { Locale } from "@/data/portfolio";
@@ -50,7 +51,7 @@ export function Estudios({ locale }: { locale: Locale }) {
             </button>
           ))}
           <div className="cm-andante" aria-hidden="true">
-            <Image src="/camino/personaje-camina.webp" alt="" width={984} height={1972} sizes="(max-width: 767px) 110px, 200px" quality={85} />
+            <Caminante sizes="(max-width: 767px) 110px, 200px" />
           </div>
         </div>
         <div className="cm-fichas">

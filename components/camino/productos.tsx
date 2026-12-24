@@ -1,16 +1,19 @@
 "use client";
 
-import { ArrowRight } from "@phosphor-icons/react";
+import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react";
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
+import { DeEspaldas } from "@/components/camino/personaje";
 import { useAvance } from "@/components/camino/use-avance";
 import { textosCamino } from "@/data/camino";
 import type { Locale } from "@/data/portfolio";
 
 // Avance de la sección en el que cada pantalla queda de frente. La vuelta 0 es el título.
-const paradas = [0.18, 0.37, 0.56, 0.75, 0.96];
-const casos = ["notascan", "ecos", "campuswatch", null, "setpasto"];
+const paradas = [0.16, 0.32, 0.48, 0.64, 0.8, 0.96];
+const casos = ["notascan", "ecos", null, "campuswatch", null, "setpasto"];
+// Productos con página propia ya publicada, por posición.
+const paginas: Record<number, string> = { 2: "https://pasto-noticias-senal.vercel.app/senal/" };
 const ancha = "(max-width: 767px) 88vw, 58vw";
 
 /** Los productos son pantallas alrededor de una sala. Al bajar, la sala gira y Diego las mira desde adentro. */
@@ -60,6 +63,10 @@ export function Productos({ locale }: { locale: Locale }) {
       <span className="cm-sana">{foto("ecos-sano", 1712, 1070, ancha)}</span>
       <span className="cm-partida">{foto("ecos-juego", 1280, 720, "(max-width: 767px) 50vw, 28vw")}</span>
     </span>,
+    <span key="pn" className="cm-dupla cm-dupla-tv">
+      <span className="cm-tv">{foto("pn-web", 2880, 1620, ancha)}</span>
+      <span className="cm-movil">{foto("pn-app", 780, 1688, "(max-width: 767px) 30vw, 16vw")}</span>
+    </span>,
     <span key="c" className="cm-dupla">
       <span className="cm-movil">{diaNoche("agenda", 1080, 2400, "(max-width: 767px) 50vw, 26vw")}</span>
       <span className="cm-reloj">{diaNoche("reloj", 454, 454, "227px")}</span>
@@ -74,7 +81,7 @@ export function Productos({ locale }: { locale: Locale }) {
   return (
     <>
       <section ref={raiz} id="productos" className="cm-productos" aria-labelledby="cm-productos-titulo">
-        {[0, 1, 2, 3, 4, 5].map((i) => (
+        {[0, 1, 2, 3, 4, 5, 6].map((i) => (
           <i key={i} className="cm-marca-v" data-i={i} aria-hidden="true" />
         ))}
         <div className="cm-sala">
@@ -102,12 +109,18 @@ export function Productos({ locale }: { locale: Locale }) {
                       <ArrowRight size={20} weight="bold" aria-hidden="true" />
                     </a>
                   )}
+                  {paginas[i] && (
+                    <a className="cm-boton cm-boton-lleno" href={paginas[i]} target="_blank" rel="noopener noreferrer" aria-label={`${t.verPagina}, ${p.nombre}`}>
+                      {t.verPagina}
+                      <ArrowUpRight size={20} weight="bold" aria-hidden="true" />
+                    </a>
+                  )}
                 </div>
               </div>
             </article>
           ))}
           <div className="cm-mirando" aria-hidden="true">
-            <Image src="/camino/personaje-espalda.webp" alt="" width={557} height={1966} sizes="(max-width: 767px) 80px, 180px" quality={85} />
+            <DeEspaldas sizes="(max-width: 767px) 80px, 180px" />
           </div>
         </div>
       </section>

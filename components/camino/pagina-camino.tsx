@@ -2,9 +2,12 @@ import { DownloadSimple, EnvelopeSimple } from "@phosphor-icons/react/dist/ssr";
 import type { CSSProperties } from "react";
 
 import { BotonTema } from "@/components/camino/boton-tema";
+import { Certificados } from "@/components/camino/certificados";
+import { Contacto } from "@/components/camino/contacto";
 import { Escena } from "@/components/camino/escena";
 import { Estudios } from "@/components/camino/estudios";
 import { clasesFuentesCamino } from "@/components/camino/fuentes";
+import { Menu } from "@/components/camino/menu";
 import { Productos } from "@/components/camino/productos";
 import { Reconocimientos } from "@/components/camino/reconocimientos";
 import { Trabajo } from "@/components/camino/trabajo";
@@ -29,6 +32,7 @@ export function PaginaCamino({ locale }: { locale: Locale }) {
               ピンタ
             </i>
           </a>
+          <Menu etiqueta={t.menu} enlaces={t.secciones} />
           <a className="cm-idioma" href={caminoPath[otro]} hrefLang={otro} lang={otro}>
             {t.otroIdioma}
           </a>
@@ -66,10 +70,12 @@ export function PaginaCamino({ locale }: { locale: Locale }) {
           </div>
         </Escena>
         <Estudios locale={locale} />
+        <Certificados locale={locale} />
         <Trabajo locale={locale} />
         <Viaje locale={locale} />
         <Productos locale={locale} />
         <Reconocimientos locale={locale} />
+        <Contacto locale={locale} />
       </main>
     </div>
   );
