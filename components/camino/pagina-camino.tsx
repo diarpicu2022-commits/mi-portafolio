@@ -3,9 +3,11 @@ import type { CSSProperties } from "react";
 
 import { BotonTema } from "@/components/camino/boton-tema";
 import { Escena } from "@/components/camino/escena";
+import { Estudios } from "@/components/camino/estudios";
 import { clasesFuentesCamino } from "@/components/camino/fuentes";
+import { Trabajo } from "@/components/camino/trabajo";
 import { Viaje } from "@/components/camino/viaje";
-import { caminoPath, textosCamino } from "@/data/camino";
+import { NOMBRE, caminoPath, textosCamino } from "@/data/camino";
 import { EMAIL, cvPath, type Locale } from "@/data/portfolio";
 import "../../app/camino.css";
 
@@ -17,8 +19,13 @@ export function PaginaCamino({ locale }: { locale: Locale }) {
     <div className={`camino ${clasesFuentesCamino}`}>
       <header className="cm-nav">
         <nav aria-label={t.nav}>
-          <a className="cm-marca" href={caminoPath[locale]}>
-            Diego Pinta
+          <a className="cm-firma" href={caminoPath[locale]} aria-label={NOMBRE}>
+            <span aria-hidden="true">
+              <b>{NOMBRE}</b>
+            </span>
+            <i lang="ja" aria-hidden="true">
+              ピンタ
+            </i>
           </a>
           <a className="cm-idioma" href={caminoPath[otro]} hrefLang={otro} lang={otro}>
             {t.otroIdioma}
@@ -42,7 +49,7 @@ export function PaginaCamino({ locale }: { locale: Locale }) {
             </h1>
           }
         >
-          <div className="cm-niebla">
+          <div className="cm-pie">
             <p>{t.intro}</p>
             <div className="cm-acciones">
               <a className="cm-boton cm-boton-lleno" href={`mailto:${EMAIL}`}>
@@ -56,6 +63,8 @@ export function PaginaCamino({ locale }: { locale: Locale }) {
             </div>
           </div>
         </Escena>
+        <Estudios locale={locale} />
+        <Trabajo locale={locale} />
         <Viaje locale={locale} />
       </main>
     </div>

@@ -1,5 +1,7 @@
 import type { Locale } from "@/data/portfolio";
 
+export const NOMBRE = "Diego Armando Pinta Cuasquen";
+
 /** Textos de la dirección «El camino» (anexo 2026-12-23). Cada clave existe en los dos idiomas. */
 export const caminoPath: Record<Locale, string> = { es: "/camino", en: "/en/camino" };
 
@@ -8,13 +10,35 @@ export const textosCamino = {
     titulo: ["Del sensor", "a la interfaz"],
     // Ancho de cada línea (eje wdth) para que las dos midan lo mismo, en computador y en celular.
     anchos: [[76.6, 60.6], [66, 52.8]],
-    intro: "Soy Diego Pinta. Diseño el circuito, escribo el firmware y construyo la interfaz para quien la va a usar.",
+    intro: "Hago electrónica y software. Busco trabajo y proyectos donde se necesiten las dos cosas.",
     escribeme: "Escríbeme",
     cv: "Descargar CV",
     otroIdioma: "English",
     tema: "Cambiar entre día y noche",
     nav: "Principal",
     descripcion: "Portafolio de Diego Pinta, ingeniería electrónica y de software.",
+    estudios: {
+      titulo: ["Café antes", "que circuitos"],
+      intro: "Mis estudios empezaron en el SENA, con cafés especiales. Después vinieron los sistemas y dos ingenierías.",
+      tomos: [
+        { ano: "2020", lomo: "Café", titulo: "Producción de cafés especiales", lugar: "Técnico, SENA Regional Nariño", texto: "Aprendí el proceso del grano, desde la mata hasta el secado. Años después construí un secador.", alt: "Cafetal con granos verdes." },
+        { ano: "2022", lomo: "Sistemas", titulo: "Soporte, sistemas e informática", lugar: "Técnico, INETCOL", texto: "Cuatro semestres de formación técnica en equipos y sistemas.", alt: "" },
+        { ano: "2025", lomo: "Electrónica", titulo: "Ingeniería Electrónica", lugar: "Universidad de Nariño, 2021 a 2025", texto: "Profundicé en automatización y control. Mi trabajo de grado, el secador de café, fue aprobado como Meritorio.", alt: "Tarjeta electrónica con dos módulos ESP32 montados." },
+        { ano: "Hoy", lomo: "Software", titulo: "Ingeniería de Software", lugar: "Universidad Cooperativa de Colombia, en curso", texto: "Estudio patrones, estructuras de datos, diseño de interfaces y desarrollo web.", alt: "Pantallas de CampusWatch, una agenda para el reloj." },
+      ],
+    },
+    trabajo: {
+      titulo: ["Dónde he", "trabajado"],
+      ver: "Ver",
+      reproducir: "Reproducir el video",
+      pausar: "Pausar el video",
+      creditos: "Créditos de las fotos",
+      sitios: [
+        { ano: "2023", corto: "Televisión", titulo: "Televisión universitaria", lugar: "Monitor en el CECUN, Universidad de Nariño", fechas: "Junio de 2023 a hoy", texto: "Grabo notas en campo y edito Chaski, el programa de la universidad. También hice su cabezote de 2026.", alt: "Cabezote 2026 de Chaski, con el logo sobre figuras de colores." },
+        { ano: "2025", corto: "Gobernación", titulo: "Gobernación de Nariño", lugar: "Pasante de ingeniería", fechas: "Julio de 2025 a octubre de 2026", texto: "Diseñé la caja del sensor de suelo NPK, reparé su tarjeta y armé su página web. Después construí el secador de café.", alt: "Modelo 3D de la caja que diseñé para el sensor NPK, con seis patas de conexión.", altFoto: "Sensor NPK terminado, con la pantalla encendida." },
+        { ano: "2026", corto: "Noticias", titulo: "Pasto Noticias", lugar: "Monitor de diseño y animación", fechas: "Octubre de 2026 a hoy", texto: "Diseñé plantillas editables para redes y transmisión, y el fondo animado para la pantalla del estudio.", alt: "Fondo vertical animado con el logo de Pasto Noticias y fotos de la ciudad.", altFoto: "Plantilla horizontal de noticia en azul y rojo.", altFoto2: "Plantilla cuadrada de noticia con resumen y puntos clave." },
+      ],
+    },
     historia: {
       titulo: ["El café", "se seca", "con datos"],
       anchos: [112, 104, 78],
@@ -31,13 +55,35 @@ export const textosCamino = {
   en: {
     titulo: ["From sensor", "to interface"],
     anchos: [[64.2, 50], [67.9, 54]],
-    intro: "I'm Diego Pinta. I design the circuit, write the firmware and build the interface for whoever will use it.",
+    intro: "I work in electronics and software. I'm looking for jobs and projects that need both.",
     escribeme: "Write to me",
     cv: "Download CV",
     otroIdioma: "Español",
     tema: "Switch between day and night",
     nav: "Main",
     descripcion: "Portfolio of Diego Pinta, electronic and software engineering.",
+    estudios: {
+      titulo: ["Coffee before", "circuits"],
+      intro: "My studies began at SENA, with specialty coffee. Then came IT support and two engineering degrees.",
+      tomos: [
+        { ano: "2020", lomo: "Coffee", titulo: "Specialty coffee production", lugar: "Technician, SENA Nariño", texto: "I learned how the bean is processed, from the plant to the drying bed. Years later I built a dryer.", alt: "Coffee plants with green cherries." },
+        { ano: "2022", lomo: "Systems", titulo: "IT support and systems", lugar: "Technician, INETCOL", texto: "Four semesters of technical training in computers and systems.", alt: "" },
+        { ano: "2025", lomo: "Electronics", titulo: "Electronic Engineering", lugar: "Universidad de Nariño, 2021 to 2025", texto: "I specialized in automation and control. My degree project, the coffee dryer, was graded Meritorious.", alt: "Circuit board with two ESP32 modules mounted." },
+        { ano: "Now", lomo: "Software", titulo: "Software Engineering", lugar: "Universidad Cooperativa de Colombia, in progress", texto: "I study patterns, data structures, interface design and web development.", alt: "CampusWatch screens, a schedule for the watch." },
+      ],
+    },
+    trabajo: {
+      titulo: ["Where I", "have worked"],
+      ver: "See",
+      reproducir: "Play the video",
+      pausar: "Pause the video",
+      creditos: "Photo credits",
+      sitios: [
+        { ano: "2023", corto: "Television", titulo: "University television", lugar: "Assistant at CECUN, Universidad de Nariño", fechas: "June 2023 to today", texto: "I shoot field stories and edit Chaski, the university's show. I also made its 2026 opening.", alt: "2026 Chaski opening, with the logo over colorful shapes." },
+        { ano: "2025", corto: "Government", titulo: "Government of Nariño", lugar: "Engineering intern", fechas: "July 2025 to October 2026", texto: "I designed the case of the NPK soil sensor, repaired its board and built its web page. Then I built the coffee dryer.", alt: "3D model of the case I designed for the NPK sensor, with six connection legs.", altFoto: "Finished NPK sensor with its screen on." },
+        { ano: "2026", corto: "News", titulo: "Pasto Noticias", lugar: "Design and animation assistant", fechas: "October 2026 to today", texto: "I designed editable templates for social media and broadcast, and the animated background for the studio screen.", alt: "Animated vertical background with the Pasto Noticias logo and city photos.", altFoto: "Horizontal news template in blue and red.", altFoto2: "Square news template with a summary and key points." },
+      ],
+    },
     historia: {
       titulo: ["Coffee", "dried", "with data"],
       anchos: [112, 150, 86],
