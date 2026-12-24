@@ -31,7 +31,7 @@ flowchart LR
     A[Portada<br/>quién soy en una frase] --> B[Proyectos<br/>captura y reto]
     B --> C[Caso de estudio<br/>problema, solución y resultado]
     C --> D[Código en GitHub]
-    B --> E[Habilidades y experiencia<br/>con cifras reales]
+    B --> E[Tecnologías<br/>y dónde usé cada una]
     E --> F[Contacto o<br/>hoja de vida]
 ```
 
@@ -39,11 +39,11 @@ flowchart LR
 
 <div align="center">
 
-<img src="docs/readme/portada.webp" width="820" alt="Portada del portafolio con el titular Del sensor a la interfaz, con la foto tipo sticker sobre el bloque rojo" />
+<img src="docs/readme/portada.webp" width="820" alt="Portada con el titular Del sensor a la interfaz sobre un valle ilustrado, con Diego saludando" />
 
-| Proyectos | Habilidades | Experiencia |
+| Proyectos | Tecnologías | Contacto de noche |
 |:---:|:---:|:---:|
-| <img src="docs/readme/proyectos.webp" width="270" alt="Sección de proyectos en negro con el carrusel" /> | <img src="docs/readme/habilidades.webp" width="270" alt="Habilidades y stack técnico con logos" /> | <img src="docs/readme/experiencia.webp" width="270" alt="Experiencia con la pasantía en la Gobernación de Nariño" /> |
+| <img src="docs/readme/proyectos.webp" width="270" alt="Sala de proyectos con la pantalla de Pasto Noticias" /> | <img src="docs/readme/habilidades.webp" width="270" alt="Tecnologías en una caja bento, con el proyecto donde se usó cada una" /> | <img src="docs/readme/contacto.webp" width="270" alt="Poste de señales con correo, LinkedIn y GitHub, en modo oscuro" /> |
 | **Caso de estudio** | **Celular** | |
 | <img src="docs/readme/caso.webp" width="270" alt="Caso de estudio de NotaScan" /> | <img src="docs/readme/portada-movil.webp" width="130" alt="Portada en el celular" /> | |
 
@@ -53,13 +53,15 @@ flowchart LR
 
 ### Lo que ve quien entra
 
-- **Portada** con el titular, la foto tipo sticker sobre el bloque rojo y las cifras contadas desde los datos.
-- **Once proyectos** en carrusel, del firmware al frontend, con un visor a pantalla completa para ver todas las capturas.
+- **Portada** con un valle ilustrado que se abre con el scroll. El modo claro es el día y el oscuro, la noche.
+- **Un personaje** que recorre la página conmigo. Camina, corre, celebra y escribe en el portátil.
+- **Estudios, cursos y recorrido profesional**, con fechas.
+- **Once proyectos**, del firmware al frontend. Seis se ven en una sala que gira y todos tienen caso de estudio.
 - **Caso de estudio** de cada proyecto en `/proyectos/<id>`, con el reto, lo que hice, la galería y el código.
-- **Franja Hardware / Software** que se mueve con el scroll.
-- **Habilidades** con los logos reales de cada tecnología y cuántos proyectos la usan.
-- **Experiencia** con la pasantía en la Gobernación de Nariño, la monitoría de televisión en la Universidad de Nariño y Pasto Noticias.
+- **Tecnologías** en una caja bento. Al tocar una se ve en qué proyectos la usé, con enlace al caso.
+- **Reconocimientos** del trabajo de grado.
 - **Testimonios**, contacto y la hoja de vida en PDF en español y en inglés.
+- **La portada anterior** sigue en `/clasico` y `/en/classic`, fuera de los buscadores.
 - **El mapa en pixel art** de la versión anterior sigue en `/quest`, por si alguien lo quiere recorrer como juego.
 
 ### Lo que no se ve
@@ -94,7 +96,9 @@ portafolio-diego
 
 ## Cómo lo diseñamos
 
-La primera versión salió correcta pero plana, y la rehice siguiendo mis referentes (Abdullah Tariq, Axel Morgan, Tetsuo, Cuong Nguyen y Timothy Ronald). El proceso completo, con usuarios, referentes, direcciones, el contrato de diseño y la verificación de cada paso, está en [`docs/ux/anexos/2026-11-10-rediseno-portafolio.md`](docs/ux/anexos/2026-11-10-rediseno-portafolio.md).
+La portada actual es de estilo japonés. Cada sección es un objeto. Los estudios son tomos en una repisa, los cursos cuelgan como tablillas de templo, las tecnologías van en una caja bento, los testimonios en un biombo y el contacto en un poste de señales. Los títulos van en Anybody y el texto en Zen Kaku Gothic New.
+
+Antes hubo otro rediseño, que hoy se ve en los casos de estudio y en `/clasico`. La primera versión salió correcta pero plana, y la rehice siguiendo mis referentes (Abdullah Tariq, Axel Morgan, Tetsuo, Cuong Nguyen y Timothy Ronald). El proceso completo, con usuarios, referentes, direcciones, el contrato de diseño y la verificación de cada paso, está en [`docs/ux/anexos/2026-11-10-rediseno-portafolio.md`](docs/ux/anexos/2026-11-10-rediseno-portafolio.md).
 
 ## Correrlo en local
 
@@ -154,9 +158,9 @@ Para añadir una captura:
 3. Anota en un comentario de dónde salió la captura.
 4. Si el proyecto tenía `ilustracion` o `esquema`, puedes dejarlos, porque la captura manda. Los proyectos con captura van primero en la lista (enmienda 10), así que muévelo arriba en `base`.
 
-## Cambiar la foto de la portada
+## Cambiar la foto de la portada anterior
 
-La portada lee el retrato de `retrato` en `data/portfolio.ts`. Para cambiar la foto:
+La portada de `/clasico` lee el retrato de `retrato` en `data/portfolio.ts`. Para cambiar la foto:
 
 1. Copia el archivo nuevo en `public/retrato/`. Mejor en WebP, recortado y con fondo transparente.
 2. En `data/portfolio.ts` cambia `src` por la ruta nueva y pon en `ancho` y `alto` las medidas reales del archivo en píxeles.
@@ -174,7 +178,7 @@ npm run build
 
 `npm test` ejecuta las pruebas unitarias y de componentes (Vitest). `npm run e2e` compila, levanta el sitio y ejecuta Playwright en escritorio y móvil.
 
-Lighthouse local del rediseño da 100 en accesibilidad, buenas prácticas y SEO, 99 en rendimiento de escritorio y entre 66 y 73 en rendimiento móvil, que es lo que falta mejorar.
+Lighthouse local de la portada da 100 en accesibilidad, buenas prácticas y SEO, 100 en rendimiento de escritorio y 94 en rendimiento móvil.
 
 Las fuentes estáticas de `assets/fuentes` (para la imagen social y el CV) se regeneran con `npm run build && python scripts/fuentes-estaticas.py`.
 

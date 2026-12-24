@@ -61,8 +61,20 @@ export const sectionAnchors: Record<Locale, Record<AnchorId, string>> = {
   },
 };
 
+/** Secciones de la portada nueva, iguales en los dos idiomas. El mapa y el perfil llevan al inicio. */
+const portada: Record<AnchorId, string> = {
+  about: "",
+  projects: "#productos",
+  skills: "#tecnologias",
+  experience: "#trabajo",
+  education: "#estudios",
+  testimonials: "#testimonios",
+  quest: "",
+  contact: "#contacto",
+};
+
 /** Enlace a una sección de la página de inicio desde cualquier otra página. */
-export const sectionHref = (locale: Locale, id: AnchorId) => `${homePath[locale]}#${sectionAnchors[locale][id]}`;
+export const sectionHref = (locale: Locale, id: AnchorId) => `${homePath[locale]}${portada[id]}`;
 
 /** El mapa 2D, que salió de la portada (decisión 3 del anexo). */
 export const questPath: Record<Locale, string> = { es: "/quest", en: "/en/quest" };
@@ -469,7 +481,7 @@ const localized = {
         rotulo: "Medios · diseño gráfico y motion",
         cargo: "Monitor",
         lugar: "Pasto Noticias",
-        periodo: "oct 2026 – actualidad",
+        periodo: "2024 – dic 2026",
         logros: [
           "Tres plantillas editables en Photoshop para redes y transmisión (1920×1080 y 1080×1080), con capas de texto reales, recortes para fotos y el contraste corregido a AA.",
           "Fondo animado vertical 9:16 en 4K y en loop para la pantalla del estudio, hecho con 31 fotos reales de Pasto con licencia libre y sus créditos.",
@@ -484,7 +496,7 @@ const localized = {
         rotulo: "Monitoría · televisión universitaria",
         cargo: "Monitor de televisión",
         lugar: "Universidad de Nariño, CECUN",
-        periodo: "jun 2023 – actualidad",
+        periodo: "jun 2023 – dic 2026",
         logros: [
           "Edité capítulos del programa Chaski de la Universidad de Nariño en Premiere Pro, entre ellos los de la temporada 4.",
           "Hice el cabezote 2026 de Chaski, la animación de entrada del programa.",
@@ -526,11 +538,11 @@ const localized = {
           "Patrones de software, estructuras de datos, diseño de software, diseño de interfaces y frameworks web.",
       },
       {
-        period: "2021 – 2025",
+        period: "2021 – 2026",
         title: "Ingeniería Electrónica",
         place: "Universidad de Nariño",
         detail:
-          "Profundización en Automatización y Control. Trabajo de grado por pasantía, un secador de café solar-eléctrico con control automatizado, aprobado como Meritorio (90/100). Ceremonia de grado en diciembre de 2026.",
+          "Profundización en Automatización y Control. Trabajo de grado por pasantía, un secador de café solar-eléctrico con control automatizado, aprobado como Meritorio. Grado el 18 de diciembre de 2026.",
       },
       {
         period: "2020",
@@ -629,7 +641,7 @@ const localized = {
         rotulo: "Media · graphic and motion design",
         cargo: "Monitor",
         lugar: "Pasto Noticias",
-        periodo: "Oct 2026 – present",
+        periodo: "2024 – Dec 2026",
         logros: [
           "Three editable Photoshop templates for social and broadcast (1920×1080 and 1080×1080), with live text layers, photo clipping masks and contrast fixed to AA.",
           "A vertical 9:16 4K looping animated background for the studio screen, built with 31 openly licensed photos of Pasto and their credits.",
@@ -644,7 +656,7 @@ const localized = {
         rotulo: "Teaching assistantship · university TV",
         cargo: "Television assistant",
         lugar: "Universidad de Nariño, CECUN",
-        periodo: "Jun 2023 – present",
+        periodo: "Jun 2023 – Dec 2026",
         logros: [
           "Edited episodes of Chaski, the Universidad de Nariño TV show, in Premiere Pro, including season 4.",
           "Made the 2026 Chaski opening sequence.",
@@ -686,11 +698,11 @@ const localized = {
           "Software patterns, data structures, software design, interface design and web frameworks.",
       },
       {
-        period: "2021 – 2025",
+        period: "2021 – 2026",
         title: "Electronic Engineering",
         place: "Universidad de Nariño",
         detail:
-          "Specialization track in Automation and Control. Degree project through an internship, a solar-electric coffee dryer with automated control, graded Meritorious (90/100). Graduation ceremony in December 2026.",
+          "Specialization track in Automation and Control. Degree project through an internship, a solar-electric coffee dryer with automated control, graded Meritorious. Graduated on 18 December 2026.",
       },
       {
         period: "2020",

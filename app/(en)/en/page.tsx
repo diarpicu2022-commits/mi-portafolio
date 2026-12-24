@@ -1,5 +1,5 @@
-import { PaginaInicio } from "@/components/editorial/pagina-inicio";
+import { PaginaCamino } from "@/components/camino/pagina-camino";
 
-export default function EnglishHome() {
-  return <PaginaInicio locale="en" />;
+export default function Home() {
+  return <PaginaCamino locale="en" />;
 }

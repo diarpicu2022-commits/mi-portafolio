@@ -38,9 +38,14 @@ export type Project = {
   esquema?: Esquema;
   /** Ilustración cuando no hay captura. Manda sobre el esquema en selector, experiencia e imagen para redes. */
   ilustracion?: ProjectIlustracion;
+  /** Demo en video con sonido (anexo 2026-12-15, §8). Mientras no exista, la tarjeta muestra el póster y «Demo en preparación». */
+  video?: ProjectVideo;
 } & CaseStudy;
 
 export type ProjectImage = { src: string; width: number; height: number; alt: string };
+
+/** Video de demostración: archivo propio (sin reproductores de terceros), con póster y subtítulos en VTT. */
+export type ProjectVideo = { src: string; poster: string; duracion: string; subtitulos?: string; vistaPrevia?: string };
 
 /** Texto en los dos idiomas. Los nombres técnicos (ESP32, Spring Boot) se repiten igual en ambos. */
 type Bilingue = Record<Locale, string>;

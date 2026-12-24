@@ -10,18 +10,41 @@ import { clasesFuentesCamino } from "@/components/camino/fuentes";
 import { Menu } from "@/components/camino/menu";
 import { Productos } from "@/components/camino/productos";
 import { Reconocimientos } from "@/components/camino/reconocimientos";
+import { Tecnologias } from "@/components/camino/tecnologias";
+import { Testimonios } from "@/components/camino/testimonios";
 import { Trabajo } from "@/components/camino/trabajo";
 import { Viaje } from "@/components/camino/viaje";
 import { NOMBRE, caminoPath, textosCamino } from "@/data/camino";
-import { EMAIL, cvPath, type Locale } from "@/data/portfolio";
+import { siteUrl } from "@/app/site-metadata";
+import { EMAIL, GITHUB_PROFILE, LINKEDIN_PROFILE, cvPath, getPortfolio, type Locale } from "@/data/portfolio";
 import "../../app/camino.css";
 
 export function PaginaCamino({ locale }: { locale: Locale }) {
   const t = textosCamino[locale];
+  const { identity, education } = getPortfolio(locale);
   const otro: Locale = locale === "es" ? "en" : "es";
 
   return (
     <div className={`camino ${clasesFuentesCamino}`}>
+      <a className="cm-salto" href="#contenido">
+        {t.salto}
+      </a>
+      <script
+        type="application/ld+json"
+        // Datos públicos que ya están en la página. Sin teléfono.
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Person",
+            name: NOMBRE,
+            email: `mailto:${EMAIL}`,
+            url: `${siteUrl}${caminoPath[locale]}`,
+            sameAs: [GITHUB_PROFILE, LINKEDIN_PROFILE],
+            jobTitle: identity.role,
+            alumniOf: education.map((e) => ({ "@type": "CollegeOrUniversity", name: e.place })),
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
       <header className="cm-nav">
         <nav aria-label={t.nav}>
           <a className="cm-firma" href={caminoPath[locale]} aria-label={NOMBRE}>
@@ -39,7 +62,7 @@ export function PaginaCamino({ locale }: { locale: Locale }) {
           <BotonTema etiqueta={t.tema} />
         </nav>
       </header>
-      <main>
+      <main id="contenido" tabIndex={-1}>
         <Escena
           titulo={
             <h1 className="cm-titulo" aria-label={t.titulo.join(" ")}>
@@ -74,7 +97,9 @@ export function PaginaCamino({ locale }: { locale: Locale }) {
         <Trabajo locale={locale} />
         <Viaje locale={locale} />
         <Productos locale={locale} />
+        <Tecnologias locale={locale} />
         <Reconocimientos locale={locale} />
+        <Testimonios locale={locale} />
         <Contacto locale={locale} />
       </main>
     </div>

@@ -1,13 +1,17 @@
 "use client";
 
 import { scroll } from "motion";
-import { useEffect, type RefObject } from "react";
+import { useEffect, useRef, type RefObject } from "react";
+
+type Tramo = NonNullable<NonNullable<Parameters<typeof scroll>[1]>["offset"]>;
+const ENTERO: Tramo = ["start start", "end end"];
 
 /**
  * Escribe en `--p` cuánto se ha recorrido de una sección alta con marco fijo, de 0 a 1.
  * Con ratón el valor persigue al scroll para que la rueda no dé tirones. Con el dedo va directo.
  */
-export function useAvance(ref: RefObject<HTMLElement | null>) {
+export function useAvance(ref: RefObject<HTMLElement | null>, tramo: Tramo = ENTERO) {
+  const inicial = useRef(tramo);
   useEffect(() => {
     const el = ref.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -25,7 +29,7 @@ export function useAvance(ref: RefObject<HTMLElement | null>) {
         meta = p;
         if (!cuadro) cuadro = requestAnimationFrame(pintar);
       },
-      { target: el, offset: ["start start", "end end"] },
+      { target: el, offset: inicial.current },
     );
     return () => {
       parar();

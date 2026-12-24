@@ -20,7 +20,7 @@ export function Contacto({ locale }: { locale: Locale }) {
     { nombre: "GitHub", detalle: "diarpicu2022-commits", href: GITHUB_PROFILE, Icono: GithubLogo },
   ];
   return (
-    <section ref={raiz} id="contacto" className="cm-contacto" aria-labelledby="cm-contacto-titulo">
+    <section ref={raiz} id="contacto" style={{ backgroundColor: "var(--agua)" }} className="cm-contacto" aria-labelledby="cm-contacto-titulo">
       <div className="cm-llegada">
         <div className="cm-llegada-cielo" aria-hidden="true">
           <Image src="/camino/cielo-dia.webp" alt="" fill sizes="110vw" />

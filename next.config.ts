@@ -8,7 +8,12 @@ const nextConfig: NextConfig = {
     "/*": ["./assets/fuentes/**", "./public/retrato/**", "./public/projects/**"],
   },
   partialPrefetching: true,
-  // 85 y 90 son para el paisaje y las fotos de cámara de /camino.
+  // 85 y 90 son para el paisaje y las fotos de cámara de la portada.
+  // La dirección de la vista previa sigue sirviendo.
+  redirects: async () => [
+    { source: "/camino", destination: "/", permanent: false },
+    { source: "/en/camino", destination: "/en", permanent: false },
+  ],
   images: { qualities: [75, 85, 90] },
   experimental: {
     // Needed because Spanish and English each have their own root layout.

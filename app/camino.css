@@ -14,6 +14,9 @@
 .camino a, .camino button { -webkit-tap-highlight-color: transparent; }
 .camino :focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
 
+.cm-salto { position: absolute; z-index: 4; left: 12px; top: 12px; min-height: 44px; padding: 0 20px; display: inline-flex; align-items: center; border-radius: 999px; background: var(--lleno); color: var(--lleno-texto); font-weight: 700; transform: translateY(-80px); transition: transform 200ms var(--curva); }
+.cm-salto:focus { transform: none; }
+.camino main:focus { outline: none; }
 .cm-nav { position: absolute; inset: 0 0 auto; z-index: 3; }
 .cm-nav nav { max-width: 1440px; margin: 0 auto; height: 72px; padding: 0 clamp(20px, 4vw, 56px); display: flex; align-items: center; gap: 8px; }
 .cm-firma, .cm-idioma { min-height: 44px; display: inline-flex; align-items: center; padding: 0 8px; }
@@ -651,6 +654,73 @@
   .cm-cartela p, .cm-t-texto p { margin-top: 8px; font-size: 16px; line-height: 1.4; }
 }
 
+/* Tecnologías. Caja bento vista desde arriba. Sin JavaScript queda abierta (--p en 1). */
+.cm-tecnologias { --caja: #14264d; position: relative; z-index: 1; margin-top: -7vw; padding: calc(7vw + 11svh) max(clamp(20px, 4vw, 56px), calc(50vw - 664px)) calc(7vw + 11svh); background: var(--papel); clip-path: polygon(0 0, 100% 7vw, 100% 100%, 0 100%); transition: background-color 900ms ease !important; }
+[data-tema="oscuro"] .cm-tecnologias { --caja: #2c5a82; }
+.cm-tecnologias h2, .cm-testimonios h2 { font-size: min(7.4vw, 112px); line-height: 0.86; font-variation-settings: "wdth" 72; text-wrap: balance; }
+.cm-tecnologias > p { margin-top: 18px; font-size: clamp(17px, 1.4vw, 21px); }
+.cm-bento { --p: 1; --al: 168px; container-type: inline-size; position: relative; margin-top: 176px; }
+.cm-destapa { --fase: calc(var(--p) * 25.13rad); --paso: clamp(0, (1 - var(--p)) * 12, 1); position: absolute; z-index: 1; left: 0; bottom: calc(100% - 7px); height: var(--al); aspect-ratio: 984 / 1972; pointer-events: none; transform: translate3d(calc(var(--p) * (100cqi - 100% - 12px)), 0, 0); }
+.cm-bento-caja { position: relative; overflow: clip; display: grid; grid-template-columns: repeat(12, 1fr); gap: 12px; padding: 16px; border-radius: 26px; background: var(--caja); transition: background-color 900ms ease !important; }
+.cm-bento-puesto { min-width: 0; grid-column: span 4; padding: 22px 20px 20px; border-radius: 14px; background: var(--papel); transition: background-color 900ms ease !important; }
+.cm-bento-puesto:nth-child(1) { grid-column: span 5; } .cm-bento-puesto:nth-child(1) button { font-size: 20px; } .cm-bento-puesto:nth-child(1) ul { gap: 2px 8px; } .cm-bento-puesto:nth-child(3) { grid-column: span 3; }
+.cm-bento-puesto:nth-child(7) { grid-column: span 7; } .cm-bento-puesto:nth-child(8) { grid-column: span 5; }
+.cm-bento-puesto:is(:nth-child(1), :nth-child(6)) { background: var(--durazno); } .cm-bento-puesto:is(:nth-child(2), :nth-child(4), :nth-child(8)) { background: var(--agua); }
+.cm-bento h3 { font-size: clamp(22px, 1.9vw, 28px); line-height: 1; font-variation-settings: "wdth" 76; }
+.cm-bento ul { list-style: none; margin: 14px 0 0 -8px; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 4px; }
+.cm-bento button { min-height: 44px; padding: 0 12px; display: inline-flex; align-items: center; gap: 9px; border-radius: 999px; font-size: 17px; font-weight: 700; white-space: nowrap; cursor: pointer; transition: transform 200ms var(--curva), background-color 200ms, color 200ms !important; }
+.cm-bento button[aria-pressed="true"] { background: var(--lleno); color: var(--lleno-texto); }
+.cm-bento button:active { transform: scale(0.96); }
+@media (hover: hover) { .cm-bento button:hover { transform: translateY(-3px); } }
+.cm-bento button svg { flex: none; }
+.cm-bento-uso { grid-column: 1 / -1; position: sticky; bottom: 0; margin: 0 -16px -16px; padding: 10px 32px 14px; background: var(--caja); color: #fdf0d8; transition: background-color 900ms ease !important; }
+.cm-bento-uso p { min-height: 52px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; animation: cm-funde 300ms ease both; }
+.cm-bento-uso b { font-family: var(--font-anybody), sans-serif; font-weight: 900; text-transform: uppercase; font-size: 26px; font-variation-settings: "wdth" 76; }
+.cm-bento-uso a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.cm-bento :is(.cm-bento-uso a):focus-visible { outline-color: #fdf0d8; }
+.cm-bento-tapa { position: absolute; z-index: 1; inset: 0; border-radius: 26px; background: radial-gradient(circle at 50% 50%, #ffb872 0 min(19cqi, 190px), transparent calc(min(19cqi, 190px) + 1px)) #7dc0bd; pointer-events: none; transform: translate3d(calc(var(--p) * 102%), 0, 0); }
+[data-tema="oscuro"] .cm-bento-tapa { background: radial-gradient(circle at 50% 50%, #fdf0d8 0 min(19cqi, 190px), transparent calc(min(19cqi, 190px) + 1px)) #1b3a6b; }
+
+/* Testimonios. Biombo de tres hojas. El valle es una sola pintura repartida en las tres. */
+.cm-testimonios { position: relative; z-index: 1; margin-top: -7vw; padding: calc(7vw + 11svh) max(clamp(20px, 4vw, 56px), calc(50vw - 664px)) calc(7vw + 12svh); background: var(--durazno); clip-path: polygon(0 0, 100% 7vw, 100% 100%, 0 100%); transition: background-color 900ms ease !important; }
+.cm-testimonios h2 { max-width: 9.6em; }
+.cm-biombo { list-style: none; margin: 7svh 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
+.cm-biombo { perspective: 1800px; }
+.cm-biombo li { --p: 1; --giro: calc((1 - var(--p)) * 62deg); --junta: calc((1 - cos(var(--giro))) * -200%); display: grid; transform-style: preserve-3d; }
+.cm-biombo figure { position: relative; margin: 0; min-height: 640px; box-sizing: border-box; padding: 34px 30px 190px; display: flex; flex-direction: column; overflow: clip; background: var(--cielo); border: 7px solid var(--caja, #14264d); transform-origin: 0 50%; transform: rotateY(var(--giro)); transition: background-color 900ms ease !important; }
+.cm-biombo li:nth-child(even) figure { transform-origin: 100% 50%; transform: translateX(var(--junta)) rotateY(calc(var(--giro) * -1)); }
+.cm-biombo li:nth-child(3) figure { transform: translateX(var(--junta)) rotateY(var(--giro)); }
+.cm-biombo li:nth-child(n + 2) figure { border-left-width: 0; }
+[data-tema="oscuro"] .cm-biombo { --caja: #ffb872; }
+.cm-biombo-valle { position: absolute; left: calc(var(--i) * -100%); bottom: -150px; width: 300%; height: 420px; }
+.cm-biombo-valle img { object-fit: cover; object-position: 50% 0; }
+.cm-biombo blockquote { position: relative; margin: 0; display: grid; gap: 18px; }
+.cm-biombo blockquote p:last-child { font-size: clamp(22px, 1.85vw, 27px); line-height: 1.28; font-weight: 700; text-wrap: pretty; }
+.cm-biombo figcaption { position: relative; margin-top: 22px; display: grid; font-size: 16px; line-height: 1.4; }
+.cm-biombo figcaption :is(a, b) { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; justify-self: start; font-size: 19px; font-weight: 700; }
+.cm-biombo figcaption a { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 1100px) {
+  .cm-bento-puesto:nth-child(n):not(.cm-bento-uso) { grid-column: span 6; } .cm-bento-uso p { min-height: 78px; align-content: center; }
+}
+@media (max-width: 1023px) {
+  .cm-biombo { grid-template-columns: 1fr; perspective: 1200px; } .cm-biombo li { --junta: 0px; --giro: calc((1 - var(--p)) * 34deg); }
+  .cm-biombo figure { min-height: 0; padding: 30px 24px 170px; }
+  .cm-biombo li:nth-child(n) figure { border-left-width: 7px; } .cm-biombo li:nth-child(n + 2) figure { border-top-width: 0; }
+  .cm-biombo-valle { left: calc(var(--i) * -80%); width: 260%; height: 300px; bottom: -110px; }
+}
+@media (max-width: 767px) {
+  .cm-tecnologias h2, .cm-testimonios h2 { font-size: 13.4vw; }
+  .cm-bento { --al: 132px; margin-top: 142px; }
+  .cm-bento-caja { gap: 8px; padding: 8px; border-radius: 20px; } .cm-bento-tapa { border-radius: 20px; }
+  .cm-bento-puesto:nth-child(n):not(.cm-bento-uso) { grid-column: 1 / -1; padding: 18px 14px 12px; }
+  .cm-bento-uso { margin: 0 -8px -8px; padding: 8px 18px 12px; } .cm-bento-uso b { font-size: 22px; } .cm-bento-uso p { min-height: 124px; align-content: center; }
+  .cm-bento-puesto:nth-child(1) button { font-size: 18px; }
+}
+@media (max-width: 350px) {
+  .cm-bento-uso p { min-height: 152px; }
+  .cm-nav nav { padding: 0 12px; } .cm-firma b { font-size: 16px; } .cm-idioma { padding: 0 4px; }
+}
+
 /* Contacto. El valle vuelve y el camino termina en un poste de señales. Cada tabla gira sobre el poste al llegar. */
 .cm-contacto { --p: 0; --lado: max(clamp(20px, 4vw, 56px), calc(50vw - 664px)); position: relative; z-index: 1; height: 210svh; margin-top: -7vw; clip-path: polygon(0 7vw, 100% 0, 100% 100%, 0 100%); background: var(--agua); transition: background-color 900ms ease !important; }
 .cm-llegada { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: clip; }
@@ -684,12 +754,12 @@
 /* Menú. Una fila en pantalla ancha y un panel en las demás. */
 .cm-menu a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 700; }
 .camino [id][tabindex="-1"]:focus { outline: none; }
-@media (min-width: 1101px) {
+@media (min-width: 1200px) {
   .cm-menu-boton { display: none; }
   .cm-menu { position: static; display: flex; gap: 4px; margin: 0; padding: 0; border: 0; background: none; color: inherit; overflow: visible; }
   .cm-menu a { padding: 0 11px; font-size: 16px; }
 }
-@media (max-width: 1100px) {
+@media (max-width: 1199px) {
   .cm-menu { position: fixed; inset: 0 0 auto; width: 100%; max-width: none; max-height: 100svh; box-sizing: border-box; margin: 0; padding: 84px var(--lado-m, 24px) 40px; border: 0; color: var(--titulo); background: var(--papel); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 7vw)); opacity: 0; transform: translateY(-40px); transition: opacity 260ms ease, transform 380ms var(--curva), overlay 380ms allow-discrete, display 380ms allow-discrete !important; }
   .cm-menu:popover-open { opacity: 1; transform: none; }
   @starting-style { .cm-menu:popover-open { opacity: 0; transform: translateY(-40px); } }
@@ -783,6 +853,7 @@
   .cm-honores article { position: relative; opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .cm-bento-uso p, .cm-bento button { animation: none; transition: none !important; }
   .cm-ema { animation: none; transform: rotate(calc((mod(var(--i), 2) - 0.5) * 2deg)); }
   .cm-titulo i, .cm-firma span, .cm-firma i, .cm-respira, .cm-rama, .cm-pie > * { animation: cm-funde 300ms ease both; }
   .cm-pj-camina, .cm-pj-teclea, .cm-pj-sentado .cm-pj-cabeza, .cm-pj-cabeza-frente > span, .cm-mano, .cm-parpados, .cm-rama img, .cm-aire i, .cm-firma b { animation: none; }

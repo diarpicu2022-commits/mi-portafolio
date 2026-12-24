@@ -1,9 +1,9 @@
-import type { Locale } from "@/data/portfolio";
+import { homePath, type Locale } from "@/data/portfolio";
 
 export const NOMBRE = "Diego Armando Pinta Cuasquen";
 
 /** Textos de la dirección «El camino» (anexo 2026-12-23). Cada clave existe en los dos idiomas. */
-export const caminoPath: Record<Locale, string> = { es: "/camino", en: "/en/camino" };
+export const caminoPath = homePath;
 
 export const textosCamino = {
   es: {
@@ -15,9 +15,10 @@ export const textosCamino = {
     cv: "Descargar CV",
     otroIdioma: "English",
     tema: "Cambiar entre día y noche",
+    salto: "Saltar al contenido",
     nav: "Principal",
     menu: "Abrir el menú de secciones",
-    secciones: [["estudios", "Estudios"], ["trabajo", "Trabajo"], ["productos", "Proyectos"], ["reconocimientos", "Reconocimientos"], ["contacto", "Contacto"]],
+    secciones: [["estudios", "Estudios"], ["trabajo", "Trabajo"], ["productos", "Proyectos"], ["tecnologias", "Tecnologías"], ["reconocimientos", "Reconocimientos"], ["contacto", "Contacto"]],
     contacto: {
       titulo: "Escríbeme",
       texto: "Vivo en Pasto, Colombia. En mis proyectos junto electrónica y software.",
@@ -26,6 +27,8 @@ export const textosCamino = {
       privacidad: "Política de privacidad",
       inicio: "Volver al inicio",
     },
+    tecnologias: { titulo: "Con qué trabajo", intro: "Toca una tecnología para ver en qué proyectos la usé.", usada: "La usé en" },
+    testimonios: { titulo: "Lo que dicen de mi trabajo" },
     descripcion: "Portafolio de Diego Pinta, ingeniería electrónica y de software.",
     estudios: {
       titulo: ["Café antes", "que circuitos"],
@@ -115,9 +118,10 @@ export const textosCamino = {
     cv: "Download CV",
     otroIdioma: "Español",
     tema: "Switch between day and night",
+    salto: "Skip to content",
     nav: "Main",
     menu: "Open the section menu",
-    secciones: [["estudios", "Studies"], ["trabajo", "Work"], ["productos", "Projects"], ["reconocimientos", "Awards"], ["contacto", "Contact"]],
+    secciones: [["estudios", "Studies"], ["trabajo", "Work"], ["productos", "Projects"], ["tecnologias", "Skills"], ["reconocimientos", "Awards"], ["contacto", "Contact"]],
     contacto: {
       titulo: "Write to me",
       texto: "I live in Pasto, Colombia. My projects bring electronics and software together.",
@@ -126,6 +130,8 @@ export const textosCamino = {
       privacidad: "Privacy policy",
       inicio: "Back to top",
     },
+    tecnologias: { titulo: "What I work with", intro: "Tap a technology to see the projects where I used it.", usada: "Used in" },
+    testimonios: { titulo: "What they say about my work" },
     descripcion: "Portfolio of Diego Pinta, electronic and software engineering.",
     estudios: {
       titulo: ["Coffee before", "circuits"],

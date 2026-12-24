@@ -16,7 +16,7 @@ test("visitor can open a zone from the map and reach contact", async ({ page, is
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 
-  await page.goto("/");
+  await page.goto("/clasico");
   await (await enlaceNav(page, "Contacto", isMobile)).click();
   await expect(page).toHaveURL(/#contacto$/);
   await expect(page.getByRole("region", { name: "Contacto" }).getByRole("link", { name: "diarpicu2022@gmail.com" })).toBeInViewport();
@@ -30,7 +30,7 @@ test("touch controls move the player and open a zone", async ({ page }) => {
 });
 
 test("page has no horizontal scroll and the CV is downloadable", async ({ page, request }) => {
-  await page.goto("/");
+  await page.goto("/clasico");
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(0);
 
@@ -39,13 +39,12 @@ test("page has no horizontal scroll and the CV is downloadable", async ({ page, 
   expect(cv.headers()["content-type"]).toContain("pdf");
 });
 
-test("English version works end to end", async ({ page, request, isMobile }) => {
+test("English version works end to end", async ({ page, request }) => {
   await page.goto("/");
-  await (await enlaceNav(page, "English", isMobile)).click();
+  await page.getByRole("link", { name: "English" }).click();
   await expect(page).toHaveURL(/\/en$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await page.getByRole("link", { name: "Enter the map" }).click();
-  await expect(page).toHaveURL(/\/en\/quest$/);
+  await page.goto("/en/quest");
   await page.getByRole("button", { name: "Open Laboratory" }).click();
   await expect(page.getByRole("dialog", { name: "Laboratory" })).toBeVisible();
 
@@ -78,7 +77,7 @@ test("unknown pages show the themed 404 and social image exists", async ({ page,
 });
 
 test("case studies are reachable from the project list and keep the language", async ({ page, isMobile }) => {
-  await page.goto("/");
+  await page.goto("/clasico");
   await page.waitForLoadState("networkidle");
   // AgroPulse va en el abanico de cartas ilustradas.
   await page.locator("#proyecto-agropulse").getByRole("link", { name: "Ver caso de estudio: AgroPulse" }).click();
@@ -101,7 +100,7 @@ test("content stays visible with reduced motion", async ({ browser }) => {
 });
 
 test("navigation reaches every section and the skip link comes first", async ({ page, isMobile }) => {
-  await page.goto("/");
+  await page.goto("/clasico");
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Saltar al contenido" })).toBeFocused();
   for (const [name, hash] of [
@@ -121,7 +120,7 @@ test("navigation reaches every section and the skip link comes first", async ({ 
 
 test("mobile menu opens, closes with Escape and returns focus", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
+  await page.goto("/clasico");
   const boton = page.getByRole("button", { name: "Menú" });
   await boton.click();
   await expect(boton).toHaveAttribute("aria-expanded", "true");
@@ -142,14 +141,14 @@ test("the 2D map loads at /quest and links back to the portfolio", async ({ page
   await page.goto("/quest");
   await expect(page.getByRole("application", { name: /mapa/i })).toBeVisible();
   await page.getByRole("link", { name: /volver al portafolio/i }).click();
-  await expect(page).toHaveURL(/\/#mapa$/);
+  await expect(page).toHaveURL(/3100\/$/);
   await page.goto("/en/quest");
   await expect(page.getByRole("application")).toBeVisible();
   expect(errores).toEqual([]);
 });
 
 test("projects show as collage and illustrated cards with working links", async ({ page }) => {
-  await page.goto("/#proyectos");
+  await page.goto("/clasico#proyectos");
   await expect(page.locator(".collage-item")).toHaveCount(10);
   await expect(page.locator(".carta")).toHaveCount(1);
   await expect(page.locator("#proyecto-hidromon")).toContainText("Ilustración");
@@ -162,14 +161,14 @@ test("projects show as collage and illustrated cards with working links", async 
 test("without JavaScript the eleven projects are listed with their links", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  await page.goto("/");
+  await page.goto("/clasico");
   await expect(page.locator('#proyectos a[aria-label^="Ver caso de estudio:"]')).toHaveCount(11);
   await expect(page.locator(".hero2-titular")).toBeVisible();
   await context.close();
 });
 
 test("the hardware / software band flips colour across the diagonal", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/clasico");
   const franja = page.getByRole("region", { name: "Dos ingenierías" });
   await expect(franja).toBeVisible();
   const recorte = await franja.locator(".franja-capa-negra").evaluate((el) => getComputedStyle(el).clipPath);
@@ -182,7 +181,7 @@ test("the hardware / software band flips colour across the diagonal", async ({ p
 test("the contact form explains empty fields and never posts to a server", async ({ page }) => {
   let peticiones = 0;
   page.on("request", (r) => r.method() === "POST" && peticiones++);
-  await page.goto("/");
+  await page.goto("/clasico");
   await page.getByRole("button", { name: "Abrir en mi correo" }).click();
   await expect(page.getByLabel("Tu nombre")).toBeFocused();
   await expect(page.getByLabel("Tu nombre")).toHaveAttribute("aria-invalid", "true");
@@ -192,7 +191,7 @@ test("the contact form explains empty fields and never posts to a server", async
 });
 
 test("the extra section shows the real map and enters /quest", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/clasico");
   const mapa = page.getByRole("region", { name: "Explora el mapa" });
   await expect(mapa.locator("img")).toBeVisible();
   await mapa.getByRole("link", { name: "Entrar al mapa" }).click();
@@ -204,7 +203,7 @@ test("privacy page is linked from the footer and deletes the map progress", asyn
   await page.getByRole("button", { name: "Abrir Posada" }).click();
   await page.keyboard.press("Escape");
   expect(await page.evaluate(() => localStorage.getItem("diecu-visited"))).not.toBeNull();
-  await page.goto("/");
+  await page.goto("/clasico");
   await page.getByRole("contentinfo").getByRole("link", { name: "Política de privacidad" }).click();
   await expect(page).toHaveURL(/\/privacidad$/);
   await expect(page.getByRole("heading", { level: 1, name: "Política de privacidad" })).toBeVisible();
@@ -219,7 +218,7 @@ test("privacy page is linked from the footer and deletes the map progress", asyn
 });
 
 test("skills show technology logos and experience shows each project's image", async ({ page }) => {
-  await page.goto("/#habilidades");
+  await page.goto("/clasico#habilidades");
   expect(await page.locator(".skills2-logo svg").count()).toBeGreaterThan(20);
   await expect(page.locator(".skills2")).not.toContainText("%");
 });
@@ -251,7 +250,7 @@ const tema = (page: Page) => page.evaluate(() => [document.documentElement.datas
 test("theme menu works with the keyboard, saves the choice and returns focus", async ({ page, isMobile }) => {
   test.skip(isMobile, "En celular el selector va en el panel del menú.");
   await page.emulateMedia({ colorScheme: "light" });
-  await page.goto("/");
+  await page.goto("/clasico");
   const boton = page.getByRole("button", { name: "Tema: Sistema" });
   const menu = page.getByRole("menu", { name: "Tema" });
   await expect(boton).toHaveAttribute("aria-expanded", "false");
@@ -271,7 +270,7 @@ test("theme menu works with the keyboard, saves the choice and returns focus", a
   await expect(page.getByRole("button", { name: "Tema: Oscuro" })).toBeFocused();
 
   // La elección sobrevive a la recarga y ya está puesta antes de que cargue React.
-  await page.goto("/", { waitUntil: "commit" });
+  await page.goto("/clasico", { waitUntil: "commit" });
   await page.waitForSelector("html[data-tema]", { state: "attached" });
   expect(await page.evaluate(() => document.documentElement.dataset.tema)).toBe("oscuro");
   await page.waitForLoadState("networkidle");
@@ -303,7 +302,7 @@ test("theme menu works with the keyboard, saves the choice and returns focus", a
 });
 
 test("theme selector targets are at least 44 px and English labels work", async ({ page, isMobile }) => {
-  await page.goto("/en");
+  await page.goto("/en/classic");
   if (isMobile) {
     await page.getByRole("button", { name: "Menu" }).click();
     const radios = page.locator(".tema-radio span");
@@ -332,7 +331,7 @@ test("theme selector targets are at least 44 px and English labels work", async 
 
 test("the header stays on one line at 1024 px with the theme selector", async ({ browser }) => {
   const page = await browser.newPage({ viewport: { width: 1024, height: 800 } });
-  for (const ruta of ["/", "/en", "/proyectos/siscan"]) {
+  for (const ruta of ["/clasico", "/en/classic", "/proyectos/siscan"]) {
     await page.goto(ruta);
     const medida = await page.evaluate(() => {
       const fila = document.querySelector(".nav-ed nav > div") as HTMLElement;
@@ -358,7 +357,7 @@ test("the header stays on one line at 1024 px with the theme selector", async ({
 test("without JavaScript the theme selector is hidden and the system theme applies", async ({ browser }) => {
   const contexto = await browser.newContext({ javaScriptEnabled: false, colorScheme: "dark" });
   const page = await contexto.newPage();
-  await page.goto("/");
+  await page.goto("/clasico");
   await expect(page.locator(".tema")).toBeHidden();
   expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe("rgb(38, 36, 32)");
   await contexto.close();

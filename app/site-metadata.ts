@@ -15,8 +15,8 @@ const titulos: Record<Locale, string> = {
 export function descripcion(locale: Locale) {
   const { projects } = getPortfolio(locale);
   return locale === "es"
-    ? `Portafolio de ${NAME}, estudiante de Ingeniería de Software (UCC) con formación en Ingeniería Electrónica (Universidad de Nariño). ${projects.length} proyectos de IoT, backend, apps y videojuegos, cada uno con caso de estudio y código.`
-    : `Portfolio of ${NAME}, Software Engineering student (UCC) with an Electronic Engineering background (Universidad de Nariño). ${projects.length} IoT, backend, app and game projects, each with a case study and code.`;
+    ? `Portafolio de ${NAME}. Ingeniería Electrónica (Universidad de Nariño) e Ingeniería de Software en curso (UCC). ${projects.length} proyectos de IoT, backend, apps y videojuegos, cada uno con caso de estudio y código.`
+    : `Portfolio of ${NAME}. Electronic Engineering (Universidad de Nariño) and Software Engineering in progress (UCC). ${projects.length} IoT, backend, app and game projects, each with a case study and code.`;
 }
 
 /** Tecnologías que aparecen en dos proyectos o más, en orden de uso. */
