@@ -23,7 +23,7 @@ export const textosCamino = {
       tomos: [
         { ano: "2020", lomo: "Café", titulo: "Producción de cafés especiales", lugar: "Técnico, SENA Regional Nariño", texto: "Aprendí el proceso del grano, desde la mata hasta el secado. Años después construí un secador.", alt: "Cafetal con granos verdes." },
         { ano: "2022", lomo: "Sistemas", titulo: "Soporte, sistemas e informática", lugar: "Técnico, INETCOL", texto: "Cuatro semestres de formación técnica en equipos y sistemas.", alt: "" },
-        { ano: "2025", lomo: "Electrónica", titulo: "Ingeniería Electrónica", lugar: "Universidad de Nariño, 2021 a 2025", texto: "Profundicé en automatización y control. Mi trabajo de grado, el secador de café, fue aprobado como Meritorio.", alt: "Tarjeta electrónica con dos módulos ESP32 montados." },
+        { ano: "2026", lomo: "Electrónica", titulo: "Ingeniería Electrónica", lugar: "Universidad de Nariño, 2021 a 2026", texto: "Profundicé en automatización y control. Me gradué el 18 de diciembre de 2026, con trabajo de grado Meritorio.", alt: "Tarjeta electrónica con dos módulos ESP32 montados." },
         { ano: "Hoy", lomo: "Software", titulo: "Ingeniería de Software", lugar: "Universidad Cooperativa de Colombia, en curso", texto: "Estudio patrones, estructuras de datos, diseño de interfaces y desarrollo web.", alt: "Pantallas de CampusWatch, una agenda para el reloj." },
       ],
     },
@@ -34,9 +34,20 @@ export const textosCamino = {
       pausar: "Pausar el video",
       creditos: "Créditos de las fotos",
       sitios: [
-        { ano: "2023", corto: "Televisión", titulo: "Televisión universitaria", lugar: "Monitor en el CECUN, Universidad de Nariño", fechas: "Junio de 2023 a hoy", texto: "Grabo notas en campo y edito Chaski, el programa de la universidad. También hice su cabezote de 2026.", alt: "Cabezote 2026 de Chaski, con el logo sobre figuras de colores." },
+        { ano: "2023", corto: "Televisión", titulo: "Televisión universitaria", lugar: "Monitor en el CECUN, Universidad de Nariño", fechas: "Junio de 2023 a diciembre de 2026", texto: "Grabé notas en campo y edité Chaski, el programa de la universidad. También hice su cabezote de 2026.", alt: "Cabezote 2026 de Chaski, con el logo sobre figuras de colores." },
+        { ano: "2024", corto: "Noticias", titulo: "Pasto Noticias", lugar: "Monitor del noticiero, Universidad de Nariño", fechas: "De 2024 a diciembre de 2026", texto: "Apoyé las grabaciones del noticiero. En 2026 diseñé sus plantillas editables y el fondo animado de la pantalla del estudio.", alt: "Fondo vertical animado con el logo de Pasto Noticias y fotos de la ciudad.", altFoto: "Plantilla horizontal de noticia en azul y rojo.", altFoto2: "Plantilla cuadrada de noticia con resumen y puntos clave." },
         { ano: "2025", corto: "Gobernación", titulo: "Gobernación de Nariño", lugar: "Pasante de ingeniería", fechas: "Julio de 2025 a octubre de 2026", texto: "Diseñé la caja del sensor de suelo NPK, reparé su tarjeta y armé su página web. Después construí el secador de café.", alt: "Modelo 3D de la caja que diseñé para el sensor NPK, con seis patas de conexión.", altFoto: "Sensor NPK terminado, con la pantalla encendida." },
-        { ano: "2026", corto: "Noticias", titulo: "Pasto Noticias", lugar: "Monitor de diseño y animación", fechas: "Octubre de 2026 a hoy", texto: "Diseñé plantillas editables para redes y transmisión, y el fondo animado para la pantalla del estudio.", alt: "Fondo vertical animado con el logo de Pasto Noticias y fotos de la ciudad.", altFoto: "Plantilla horizontal de noticia en azul y rojo.", altFoto2: "Plantilla cuadrada de noticia con resumen y puntos clave." },
+      ],
+    },
+    reconocimientos: {
+      titulo: ["Reconocido", "tres veces"],
+      aro: "Trabajo de grado Meritorio. Trabajo de grado Meritorio. ",
+      altPlaca: "Placa de la Gala de Interacción Social de la Universidad de Nariño, categoría Gestión Social del Conocimiento, 9 de diciembre de 2026.",
+      altMencion: "Mención Especial en Innovación Social y Metodología a nombre de Diego Armando Pinta Cuasquen.",
+      lista: [
+        ["Gestión Social del Conocimiento", "La Universidad de Nariño reconoció el secador de café en su Gala de Interacción Social, el 9 de diciembre de 2026."],
+        ["Mención Especial", "En la misma gala, por Innovación Social y Metodología."],
+        ["Trabajo de grado Meritorio", "Sustenté el secador el 5 de noviembre de 2026 para graduarme de Ingeniería Electrónica."],
       ],
     },
     productos: {
@@ -89,7 +100,7 @@ export const textosCamino = {
       tomos: [
         { ano: "2020", lomo: "Coffee", titulo: "Specialty coffee production", lugar: "Technician, SENA Nariño", texto: "I learned how the bean is processed, from the plant to the drying bed. Years later I built a dryer.", alt: "Coffee plants with green cherries." },
         { ano: "2022", lomo: "Systems", titulo: "IT support and systems", lugar: "Technician, INETCOL", texto: "Four semesters of technical training in computers and systems.", alt: "" },
-        { ano: "2025", lomo: "Electronics", titulo: "Electronic Engineering", lugar: "Universidad de Nariño, 2021 to 2025", texto: "I specialized in automation and control. My degree project, the coffee dryer, was graded Meritorious.", alt: "Circuit board with two ESP32 modules mounted." },
+        { ano: "2026", lomo: "Electronics", titulo: "Electronic Engineering", lugar: "Universidad de Nariño, 2021 to 2026", texto: "I specialized in automation and control. I graduated on December 18, 2026, with a Meritorious degree project.", alt: "Circuit board with two ESP32 modules mounted." },
         { ano: "Now", lomo: "Software", titulo: "Software Engineering", lugar: "Universidad Cooperativa de Colombia, in progress", texto: "I study patterns, data structures, interface design and web development.", alt: "CampusWatch screens, a schedule for the watch." },
       ],
     },
@@ -100,9 +111,20 @@ export const textosCamino = {
       pausar: "Pause the video",
       creditos: "Photo credits",
       sitios: [
-        { ano: "2023", corto: "Television", titulo: "University television", lugar: "Assistant at CECUN, Universidad de Nariño", fechas: "June 2023 to today", texto: "I shoot field stories and edit Chaski, the university's show. I also made its 2026 opening.", alt: "2026 Chaski opening, with the logo over colorful shapes." },
+        { ano: "2023", corto: "Television", titulo: "University television", lugar: "Assistant at CECUN, Universidad de Nariño", fechas: "June 2023 to December 2026", texto: "I shot field stories and edited Chaski, the university's show. I also made its 2026 opening.", alt: "2026 Chaski opening, with the logo over colorful shapes." },
+        { ano: "2024", corto: "News", titulo: "Pasto Noticias", lugar: "Newscast assistant, Universidad de Nariño", fechas: "2024 to December 2026", texto: "I helped record the newscast. In 2026 I designed its editable templates and the animated background for the studio screen.", alt: "Animated vertical background with the Pasto Noticias logo and city photos.", altFoto: "Horizontal news template in blue and red.", altFoto2: "Square news template with a summary and key points." },
         { ano: "2025", corto: "Government", titulo: "Government of Nariño", lugar: "Engineering intern", fechas: "July 2025 to October 2026", texto: "I designed the case of the NPK soil sensor, repaired its board and built its web page. Then I built the coffee dryer.", alt: "3D model of the case I designed for the NPK sensor, with six connection legs.", altFoto: "Finished NPK sensor with its screen on." },
-        { ano: "2026", corto: "News", titulo: "Pasto Noticias", lugar: "Design and animation assistant", fechas: "October 2026 to today", texto: "I designed editable templates for social media and broadcast, and the animated background for the studio screen.", alt: "Animated vertical background with the Pasto Noticias logo and city photos.", altFoto: "Horizontal news template in blue and red.", altFoto2: "Square news template with a summary and key points." },
+      ],
+    },
+    reconocimientos: {
+      titulo: ["Honored", "three times"],
+      aro: "Meritorious degree project. Meritorious degree project. ",
+      altPlaca: "Plaque from the Social Interaction Gala of Universidad de Nariño, Social Management of Knowledge category, December 9, 2026.",
+      altMencion: "Special Mention in Social Innovation and Methodology, awarded to Diego Armando Pinta Cuasquen.",
+      lista: [
+        ["Social Management of Knowledge", "Universidad de Nariño honored the coffee dryer at its Social Interaction Gala on December 9, 2026."],
+        ["Special Mention", "At the same gala, for Social Innovation and Methodology."],
+        ["Meritorious degree project", "I defended the dryer on November 5, 2026 to graduate in Electronic Engineering."],
       ],
     },
     productos: {

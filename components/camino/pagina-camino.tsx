@@ -6,6 +6,7 @@ import { Escena } from "@/components/camino/escena";
 import { Estudios } from "@/components/camino/estudios";
 import { clasesFuentesCamino } from "@/components/camino/fuentes";
 import { Productos } from "@/components/camino/productos";
+import { Reconocimientos } from "@/components/camino/reconocimientos";
 import { Trabajo } from "@/components/camino/trabajo";
 import { Viaje } from "@/components/camino/viaje";
 import { NOMBRE, caminoPath, textosCamino } from "@/data/camino";
@@ -68,6 +69,7 @@ export function PaginaCamino({ locale }: { locale: Locale }) {
         <Trabajo locale={locale} />
         <Viaje locale={locale} />
         <Productos locale={locale} />
+        <Reconocimientos locale={locale} />
       </main>
     </div>
   );

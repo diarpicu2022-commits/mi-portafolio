@@ -16,7 +16,7 @@ export function Trabajo({ locale }: { locale: Locale }) {
   useAvance(raiz);
   const [activa, setActiva] = useState(-1);
   const t = textosCamino[locale].trabajo;
-  const [tv, gob, pn] = t.sitios;
+  const [tv, pn, gob] = t.sitios;
 
   // Tres marcas repartidas por la sección dicen qué viñeta está abierta. Solo la abierta reproduce su video.
   useEffect(() => {
@@ -40,16 +40,16 @@ export function Trabajo({ locale }: { locale: Locale }) {
     <div key="tv" className="cm-tele">
       <Cinta src="/camino/chaski.mp4" alt={tv.alt} ancho={1280} alto={720} reproducir={t.reproducir} pausar={t.pausar} activa={activa === 0} />
     </div>,
+    <div key="pn" className="cm-noticias">
+      <Image className="cm-plantilla-h" src="/camino/plantilla-horizontal.webp" alt={pn.altFoto} width={1600} height={900} sizes="(max-width: 767px) 70vw, 34vw" quality={90} />
+      <Image className="cm-plantilla-c" src="/camino/plantilla-cuadrada.webp" alt={pn.altFoto2} width={1080} height={1080} sizes="(max-width: 767px) 44vw, 22vw" quality={90} />
+      <Cinta src="/camino/fondo.mp4" alt={pn.alt} ancho={720} alto={1280} reproducir={t.reproducir} pausar={t.pausar} activa={activa === 1} />
+    </div>,
     <div key="gob" className="cm-caja">
       <div className="cm-caja-giro" role="img" aria-label={gob.alt}>
         <Image src="/camino/npk-giro.webp" alt="" width={3120} height={2080} sizes="(max-width: 767px) 300vw, 190vw" quality={85} />
       </div>
       <Image className="cm-caja-foto" src="/camino/npk-real.webp" alt={gob.altFoto} width={760} height={900} sizes="(max-width: 767px) 34vw, 300px" quality={90} />
-    </div>,
-    <div key="pn" className="cm-noticias">
-      <Image className="cm-plantilla-h" src="/camino/plantilla-horizontal.webp" alt={pn.altFoto} width={1600} height={900} sizes="(max-width: 767px) 70vw, 34vw" quality={90} />
-      <Image className="cm-plantilla-c" src="/camino/plantilla-cuadrada.webp" alt={pn.altFoto2} width={1080} height={1080} sizes="(max-width: 767px) 44vw, 22vw" quality={90} />
-      <Cinta src="/camino/fondo.mp4" alt={pn.alt} ancho={720} alto={1280} reproducir={t.reproducir} pausar={t.pausar} activa={activa === 2} />
     </div>,
   ];
 
@@ -79,7 +79,7 @@ export function Trabajo({ locale }: { locale: Locale }) {
                   <p className="cm-lugar">{s.lugar}</p>
                   <p className="cm-fechas">{s.fechas}</p>
                   <p>{s.texto}</p>
-                  {i === 2 && (
+                  {i === 1 && (
                     <a className="cm-creditos" href="/camino/creditos-fondo.txt">
                       {t.creditos}
                     </a>
