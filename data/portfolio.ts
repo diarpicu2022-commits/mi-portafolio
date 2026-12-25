@@ -549,7 +549,7 @@ const localized = {
         title: "Técnico en Producción de Cafés Especiales",
         place: "SENA, Regional Nariño",
         detail:
-          "Formación técnica en el proceso del café especial. Cursos cortos del SENA en soporte técnico de equipos de cómputo (2017), postcosecha de frutas y hortalizas (2018) e inglés básico (2022).",
+          "Formación técnica en el proceso del café especial. Cursos cortos del SENA en soporte técnico de equipos de cómputo (2017), postcosecha de frutas y hortalizas (2018), procesos básicos de construcción (2020), fotografía digital (2020) e inglés básico (2022).",
       },
       {
         period: "2022",
@@ -709,7 +709,7 @@ const localized = {
         title: "Technician in Specialty Coffee Production",
         place: "SENA, Nariño",
         detail:
-          "Technical training in the specialty coffee process. Short SENA courses in computer maintenance (2017), fruit and vegetable post-harvest (2018) and basic English (2022).",
+          "Technical training in the specialty coffee process. Short SENA courses in computer maintenance (2017), fruit and vegetable post-harvest (2018), basic construction processes (2020), digital photography (2020) and basic English (2022).",
       },
       {
         period: "2022",

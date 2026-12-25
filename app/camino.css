@@ -203,7 +203,7 @@
 /* Certificados. Tablillas ema colgadas de una vara. El cordón cambia de largo y cada una se mece a su ritmo. */
 .cm-certificados { --hueco: 20px; position: relative; z-index: 1; margin-top: -7vw; padding: calc(7vw + 11svh) max(clamp(20px, 4vw, 56px), calc(50vw - 664px)) calc(7vw + 12svh); background: var(--durazno); clip-path: polygon(0 7vw, 100% 0, 100% 100%, 0 100%); transition: background-color 900ms ease !important; }
 .cm-certificados h2 { font-size: min(7.4vw, 112px); line-height: 0.86; font-variation-settings: "wdth" 72; text-wrap: balance; }
-.cm-certificados ul { list-style: none; margin: 7svh 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 34px var(--hueco); }
+.cm-certificados ul { list-style: none; margin: 7svh 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px var(--hueco); }
 .cm-certificados li { position: relative; }
 .cm-certificados li::before { content: ""; position: absolute; z-index: 1; left: calc(var(--hueco) / -2); right: calc(var(--hueco) / -2); top: 0; height: 14px; background: var(--titulo); }
 .cm-ema { --cordon: calc(34px + mod(var(--i) * 5, 3) * 26px); position: relative; padding-top: var(--cordon); transform-origin: 50% 7px; animation: cm-viento calc(4.2s + var(--i) * 0.37s) ease-in-out calc(var(--i) * -1.3s) infinite alternate; }
@@ -448,7 +448,6 @@
 .cm-honores h3 { font-size: clamp(21px, min(2.05vw, 3.7svh), 32px); line-height: 1; font-variation-settings: "wdth" 84; }
 .cm-honores article p { margin-top: 6px; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.42; }
 
-@media (max-width: 1100px) { .cm-certificados ul { grid-template-columns: repeat(3, 1fr); } }
 @media (min-width: 768px) and (max-width: 1100px) and (orientation: portrait) {
   .cm-mirador { --pw: min(42vw, 29svh); --cx: 33vw; --suelo: 36svh; }
   .cm-sol-alto { --d: min(78vw, 40svh); left: calc(54vw - var(--d) / 2); bottom: calc(var(--suelo) - 3svh); }
