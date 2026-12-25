@@ -1,8 +1,8 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { PortfolioWorld } from "@/components/portfolio-world";
+import { PortfolioWorld } from "@/components/mapa/portfolio-world";
 
 async function setup(locale: "es" | "en" = "es") {
   const user = userEvent.setup();
@@ -59,7 +59,7 @@ describe("PortfolioWorld", () => {
     const dialog = screen.getByRole("dialog", { name: /invernadero iot/i });
     expect(dialog).toHaveTextContent("SISCAN");
     expect(dialog).toHaveTextContent("AgroPulse");
-    expect(dialog).toHaveTextContent("Demo no disponible");
+    expect(within(dialog).getByRole("link", { name: /SISCAN/ })).toHaveAttribute("href", "/proyectos/siscan");
   });
 
   it("tracks visited zones, persists them and unlocks the achievement", async () => {

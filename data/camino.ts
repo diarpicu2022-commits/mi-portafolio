@@ -19,7 +19,21 @@ export const textosCamino = {
     nav: "Principal",
     menu: "Abrir el menú de secciones",
     lugares: { servicios: ["secador", "Secador"], estudios: ["certificados", "Cursos"], reconocimientos: ["testimonios", "Testimonios"] },
-    barra: { barra: "Música, menú y correo", musica: "Música", callar: "Silenciar", menu: "Secciones", fallo: "No cargó. Reintentar" },
+    barra: { barra: "Música, menú y correo", musica: "Música", elige: "Elige una canción", suena: "Cambiar o pausar", menu: "Secciones", fallo: "Esa canción no cargó. Inténtalo otra vez." },
+    lugarHobbies: ["hobbies", "Hobbies"] as const,
+    hobbies: {
+      titulo: "Fuera del trabajo",
+      musica: "Elegir una canción",
+      lista: [
+        { id: "caminatas", nombre: "Caminatas", texto: "Me gusta caminar por la montaña y conocer pueblos de Nariño. Casi siempre vuelvo con fotos.", alt: "Ladera verde y montañas de Nariño bajo un cielo nublado, foto de Diego." },
+        { id: "fotografia", nombre: "Foto y video", texto: "Tomo fotos de paisajes, como esta, y edito mis propios videos. Hice el curso de fotografía digital del SENA.", alt: "Rayo de luz que cae sobre un valle al amanecer, foto de Diego." },
+        { id: "videojuegos", nombre: "Videojuegos", texto: "Juego Zelda, Pokémon y Fortnite. También ayudé a hacer uno, Ecos de la Tierra, que es el de la imagen.", alt: "Ecos de la Tierra, con el Guardián del Bosque purificado." },
+        { id: "anime", nombre: "Anime y cine", texto: "Veo anime, series y películas. De ahí viene el estilo de esta página.", alt: "Dibujo del valle y el volcán que abre esta página." },
+        { id: "musica", nombre: "Música y baile", texto: "Escucho música andina, lofi y música para bailar. Esta página tiene cuatro canciones.", alt: "Comparsa con ruanas y sombreros blancos, vista de espaldas." },
+        { id: "cafe", nombre: "Café", texto: "Me gusta tanto que lo estudié. Soy técnico en cafés especiales.", alt: "Café pergamino extendido en una marquesina para secarse." },
+        { id: "armar", nombre: "Armar cosas", texto: "Diseño tarjetas, conecto sensores e imprimo piezas en 3D.", alt: "Tarjeta electrónica verde con dos módulos ESP32." },
+      ],
+    },
     servicios: {
       titulo: "Qué puedo hacer por ti",
       ejemplos: "Ejemplos",
@@ -101,6 +115,7 @@ export const textosCamino = {
         { nombre: "SETPasto+", texto: "Propuesta de rediseño para el portal de buses de Pasto, con textos claros y en cuatro idiomas.", alt: "Portada del portal con el buscador de rutas." },
       ],
       otrosTitulo: "También hice",
+      mapa: ["El mapa", "Este portafolio como videojuego"],
       otros: [
         ["agropulse", "AgroPulse", "Invernadero con sensores"],
         ["hidromon", "HidroMon", "API de humedad para cultivos"],
@@ -135,7 +150,21 @@ export const textosCamino = {
     nav: "Main",
     menu: "Open the section menu",
     lugares: { servicios: ["secador", "Dryer"], estudios: ["certificados", "Courses"], reconocimientos: ["testimonios", "Testimonials"] },
-    barra: { barra: "Music, menu and email", musica: "Music", callar: "Mute", menu: "Sections", fallo: "It didn't load. Retry" },
+    barra: { barra: "Music, menu and email", musica: "Music", elige: "Pick a song", suena: "Change or pause", menu: "Sections", fallo: "That song didn't load. Try again." },
+    lugarHobbies: ["hobbies", "Hobbies"] as const,
+    hobbies: {
+      titulo: "Outside work",
+      musica: "Pick a song",
+      lista: [
+        { id: "caminatas", nombre: "Hiking", texto: "I like walking in the mountains and getting to know the towns of Nariño. I almost always come back with photos.", alt: "Green slope and mountains of Nariño under a cloudy sky, photo by Diego." },
+        { id: "fotografia", nombre: "Photo and video", texto: "I take landscape photos, like this one, and edit my own videos. I took SENA's digital photography course.", alt: "Ray of light falling over a valley at dawn, photo by Diego." },
+        { id: "videojuegos", nombre: "Video games", texto: "I play Zelda, Pokémon and Fortnite. I also helped make one, Ecos de la Tierra, the one in the picture.", alt: "Ecos de la Tierra, with the Forest Guardian purified." },
+        { id: "anime", nombre: "Anime and film", texto: "I watch anime, series and movies. That is where the style of this page comes from.", alt: "Drawing of the valley and the volcano that opens this page." },
+        { id: "musica", nombre: "Music and dance", texto: "I listen to Andean music, lofi and dance music. This page has four songs.", alt: "Parade group with white ponchos and hats, seen from behind." },
+        { id: "cafe", nombre: "Coffee", texto: "I like it so much that I studied it. I am a specialty coffee technician.", alt: "Parchment coffee spread out to dry under a cover." },
+        { id: "armar", nombre: "Building things", texto: "I design boards, connect sensors and 3D print parts.", alt: "Green circuit board with two ESP32 modules." },
+      ],
+    },
     servicios: {
       titulo: "What I can do for you",
       ejemplos: "Examples",
@@ -217,6 +246,7 @@ export const textosCamino = {
         { nombre: "SETPasto+", texto: "A redesign proposal for the Pasto bus portal, with clear writing in four languages.", alt: "Portal home page with the route search." },
       ],
       otrosTitulo: "I also made",
+      mapa: ["The map", "This portfolio as a video game"],
       otros: [
         ["agropulse", "AgroPulse", "Greenhouse with sensors"],
         ["hidromon", "HidroMon", "Humidity API for crops"],

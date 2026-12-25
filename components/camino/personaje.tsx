@@ -99,3 +99,19 @@ export function DeFrente({ sizes }: { sizes: string }) {
     </>
   );
 }
+
+/** De cuerpo entero y de frente, saludando. Para despedidas y bienvenidas fuera de la portada. */
+export function Saluda({ sizes }: { sizes: string }) {
+  return (
+    <span className="cm-pj cm-pj-saluda" data-fuera="" aria-hidden="true">
+      <Pieza n="mano" sizes={sizes} className="cm-mano" />
+      <Pieza n="f-cuerpo" sizes={sizes} />
+      <span className="cm-pj-cabeza cm-pj-cabeza-frente">
+        <span>
+          <Pieza n="f-cabeza" sizes={sizes} />
+          <Pieza n="parpados" sizes={sizes} className="cm-parpados" />
+        </span>
+      </span>
+    </span>
+  );
+}

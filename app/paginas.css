@@ -1,0 +1,79 @@
+/* Privacidad y mapa con el lenguaje de «El camino» (anexo 2026-12-23, §20). Se carga después de caso.css. */
+
+/* Privacidad. Título en grande, cuatro frases que se leen de paso y el texto completo con su índice al lado. */
+.cm-priv-cabeza { position: relative; padding: 96px var(--lado) calc(7vw + 5svh); display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 4vw; isolation: isolate; }
+.cm-priv-cabeza::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--banda); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7vw), 0 100%); transition: background-color 900ms ease; }
+.cm-privacidad h1 { font-size: clamp(52px, 11vw, 168px); max-width: 6em; }
+.cm-priv-diego { --al: min(48svh, 34vw); height: var(--al); aspect-ratio: 820 / 2060; position: relative; margin-bottom: -5svh; }
+.cm-priv-breve { list-style: none; margin: 0; padding: 2svh var(--lado) 0; display: flex; flex-wrap: wrap; gap: 10px 4vw; font-family: var(--font-anybody), sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(26px, 3vw, 46px); line-height: 1; font-variation-settings: "wdth" 66; color: var(--titulo); }
+.cm-priv-cuerpo { padding: 9svh var(--lado) calc(7vw + 6svh); display: grid; grid-template-columns: minmax(200px, 3fr) 9fr; gap: 6vw; align-items: start; }
+.cm-priv-cuerpo nav { position: sticky; top: 28px; } .cm-priv-cuerpo nav ul { list-style: none; margin: 0; padding: 0; } .cm-priv-cuerpo nav a { min-height: 44px; display: flex; align-items: center; font-weight: 700; } .cm-priv-cuerpo nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+.cm-caso .cm-priv-cuerpo section { padding: 0 0 52px; max-width: 40em; scroll-margin-top: 32px; } .cm-caso .cm-priv-cuerpo h2 { font-size: clamp(28px, 3vw, 42px); line-height: 0.95; }
+.cm-priv-cuerpo section p { margin: 16px 0 0; } .cm-priv-cuerpo section ul { margin: 16px 0 0; padding-left: 22px; list-style: disc; display: grid; gap: 12px; } .cm-priv-cuerpo section a { text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; font-weight: 700; }
+.cm-caso .cm-borra { padding: calc(7vw + 7svh) var(--lado) calc(110px + 5svh); background: var(--durazno); clip-path: polygon(0 7vw, 100% 0, 100% 100%, 0 100%); display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 4vw; transition: background-color 900ms ease; }
+.cm-borra h2 { max-width: 11em; } .cm-borra p { margin: 20px 0 0; max-width: 32em; } .cm-borra [role="status"] { min-height: 3em; font-weight: 700; } .cm-borra button { border: 0; cursor: pointer; }
+.cm-borra-diego { --paso: 0; position: relative; height: min(40svh, 340px); aspect-ratio: 984 / 1972; transform: scaleX(-1); }
+
+/* Mapa. La consola es el objeto de la página. El juego ocupa la pantalla y los controles quedan a los lados, como en una portátil. */
+.cm-mapa main { position: relative; min-height: 100svh; box-sizing: border-box; padding: 88px var(--lado) 96px; isolation: isolate; }
+.cm-mapa main::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--banda); clip-path: polygon(0 0, 100% 0, 100% 58%, 0 calc(58% + 7vw)); transition: background-color 900ms ease; }
+.cm-mapa h1 { margin: 4px 0 0; font-size: min(5.4vw, 9svh, 76px); } .cm-mapa-mesa { position: relative; width: min(100%, calc((100svh - 330px) * 1.667 + 400px)); min-width: min(100%, 860px); margin: 3svh auto 0; }
+.cm-mapa-diego { --al: clamp(120px, 19svh, 170px); position: absolute; z-index: 1; right: 8%; top: calc(var(--al) * -0.94); height: var(--al); aspect-ratio: 940 / 1242; pointer-events: none; }
+.cm-consola { --cuerpo: #ffb872; --cuerpo2: #e2974f; --mando: #14264d; --mando-texto: #fdf0d8; display: grid; grid-template-columns: 176px minmax(0, 1fr) 176px; grid-template-areas: ". arriba ." "cruz pantalla entrar" ". estado ."; align-items: center; gap: 14px 0; padding: 18px 8px 16px; border-radius: 64px; background: var(--cuerpo); color: #14264d; box-shadow: inset 0 -9px 0 var(--cuerpo2), 0 30px 44px rgb(20 30 60 / 0.26); transition: background-color 900ms ease; }
+[data-tema="oscuro"] .cm-consola { --cuerpo: #2a5290; --cuerpo2: #1b3a6b; --mando: #ffb872; --mando-texto: #14264d; color: #fdf0d8; }
+.cm-caso .cm-consola { padding: 18px 8px 22px; }
+.cm-consola-arriba { grid-area: arriba; display: flex; align-items: center; gap: 8px; } .cm-consola-avance { margin-right: auto; font-weight: 700; font-size: 16px; line-height: 1.2; } .cm-consola-avance [role="progressbar"] { display: flex; gap: 3px; margin-top: 3px; } .cm-consola-avance svg { opacity: 0.32; transition: opacity 400ms ease, transform 500ms var(--curva); } .cm-consola-avance svg[data-llena] { opacity: 1; transform: rotate(72deg); }
+.cm-consola-arriba button { min-height: 44px; padding: 0 16px; display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 999px; background: none; color: inherit; font-weight: 700; font-size: 16px; cursor: pointer; transition: background-color 260ms ease, color 260ms ease, transform 200ms var(--curva); } .cm-consola-arriba button[aria-pressed="true"] { background: var(--mando); color: var(--mando-texto); }
+.cm-consola button:active { transform: scale(0.94); }
+.cm-consola-pantalla { grid-area: pantalla; position: relative; overflow: hidden; border: 12px solid #14264d; border-radius: 26px; background: #2f7f4d; } [data-tema="oscuro"] .cm-consola-pantalla { border-color: #0b1f38; }
+.camino .cm-consola-pantalla:focus-visible { outline-offset: 2px; }
+.cm-consola-estado { grid-area: estado; min-height: 3.1em; font-weight: 700; font-size: 17px; line-height: 1.4; text-align: center; } .cm-consola-estado p { margin: 0; } .cm-consola-logro { display: flex; justify-content: center; align-items: center; gap: 8px; animation: cm-funde 500ms ease both; }
+.cm-cruz { grid-area: cruz; justify-self: center; display: grid; grid-template: repeat(3, 48px) / repeat(3, 48px); } .cm-cruz::before { content: ""; grid-area: 2 / 2; background: var(--mando); }
+.cm-cruz button { display: grid; place-items: center; border: 0; background: var(--mando); color: var(--mando-texto); cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; }
+.cm-cruz [data-hacia="up"] { grid-area: 1 / 2; border-radius: 14px 14px 0 0; } .cm-cruz [data-hacia="left"] { grid-area: 2 / 1; border-radius: 14px 0 0 14px; } .cm-cruz [data-hacia="right"] { grid-area: 2 / 3; border-radius: 0 14px 14px 0; } .cm-cruz [data-hacia="down"] { grid-area: 3 / 2; border-radius: 0 0 14px 14px; }
+.cm-consola .cm-cruz button:active { transform: none; } .cm-cruz button svg { transition: transform 160ms var(--curva); } .cm-cruz button:active svg { transform: scale(0.7); }
+.cm-consola-entrar { grid-area: entrar; justify-self: center; width: 112px; height: 112px; border: 0; border-radius: 50%; background: var(--mando); color: var(--mando-texto); font-family: var(--font-anybody), sans-serif; font-weight: 900; text-transform: uppercase; font-size: 22px; font-variation-settings: "wdth" 72; cursor: pointer; transition: transform 300ms var(--curva), opacity 300ms ease; } .cm-consola-entrar:disabled { opacity: 0.7; transform: scale(0.88); cursor: not-allowed; }
+
+/* El mundo. En celular la pantalla muestra una parte y la cámara sigue al jugador. */
+.world-grid { --ve: var(--ancho); --veo: var(--alto); position: relative; display: grid; width: calc(100% * var(--ancho) / var(--ve)); aspect-ratio: var(--ancho) / var(--alto); image-rendering: pixelated; transform: translate(calc(clamp(0, var(--px) - (var(--ve) - 1) / 2, var(--ancho) - var(--ve)) / var(--ancho) * -100%), calc(clamp(0, var(--py) - (var(--veo) - 1) / 2, var(--alto) - var(--veo)) / var(--alto) * -100%)); transition: transform 170ms linear; }
+.tile { position: relative; } .tile > svg, .zone-building svg, .player > svg { width: 100%; height: 100%; display: block; }
+.tile-grass { background: linear-gradient(45deg, rgb(255 255 255 / 0.06) 25%, transparent 25% 75%, rgb(255 255 255 / 0.06) 75%) 0 0 / 50% 50% #3f9b5f; }
+.tile-path { background: radial-gradient(rgb(91 58 30 / 0.25) 12%, transparent 13%) 0 0 / 33% 33% #d9b779; }
+.tile-tree, .tile-rock { background: #3f9b5f; } .tile-water { background: #1d5f8c; } .tile-crops { background: #6b4423; }
+.night-overlay { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(circle at 50% 40%, rgb(40 60 120 / 0.35), rgb(10 20 50 / 0.65)); opacity: 0; transition: opacity 400ms; } .is-night .night-overlay { opacity: 1; }
+.is-night { --window: #ffd166; } .is-night .zone-building svg { position: relative; z-index: 2; filter: brightness(0.8) drop-shadow(0 0 4px rgb(255 209 102 / 0.6)); }
+.zone-building { position: relative; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; } .zone-building.is-near > svg { filter: drop-shadow(0 0 3px #ffb872) drop-shadow(0 0 2px #ffb872); }
+.zone-label { position: absolute; left: 50%; bottom: calc(100% + 3px); z-index: 4; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; padding: 2px 8px; border-radius: 6px; background: #14264d; color: #fdf0d8; font-weight: 700; font-size: 14px; line-height: 1.35; pointer-events: none; } .zone-label svg { width: 13px !important; height: 13px !important; position: static !important; filter: none !important; }
+.zone-building:hover .zone-label, .is-near .zone-label { background: #ffb872; color: #14264d; }
+.player { position: absolute; z-index: 3; left: 0; top: 0; width: calc(100% / var(--ancho)); height: calc(100% / var(--alto)); transform: translate(calc(var(--px) * 100%), calc(var(--py) * 100%)); transition: transform 130ms linear; pointer-events: none; }
+.interact-hint { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); padding: 0 7px; border-radius: 5px; background: #ffb872; color: #14264d; font-weight: 700; font-size: 14px; animation: cm-pista 700ms ease-in-out infinite alternate; } @keyframes cm-pista { to { transform: translate(-50%, -4px); } }
+
+/* Ventana de cada edificio. */
+.cm-zona { position: fixed; inset: 0; z-index: 4; display: grid; place-items: center; padding: 16px; background: rgb(8 20 40 / 0.72); animation: cm-funde 240ms ease both; }
+.cm-zona > div { width: min(760px, 100%); max-height: calc(100svh - 32px); overflow: auto; overscroll-behavior: contain; box-sizing: border-box; padding: clamp(22px, 4vw, 40px); border-radius: 26px; background: var(--papel); color: var(--tinta); animation: cm-caso-sube 420ms var(--curva) both; }
+.cm-zona-cabeza { display: flex; justify-content: space-between; align-items: start; gap: 16px; } .cm-zona-cabeza h2 { font-size: clamp(38px, 6vw, 64px); } .cm-zona p { margin: 12px 0 0; }
+.cm-zona-cierra, .cm-zona-habla button { flex: none; width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--lleno); color: var(--lleno-texto); cursor: pointer; }
+.cm-zona-habla { margin: 22px 0; min-height: 84px; padding: 14px 18px; display: flex; align-items: center; gap: 16px; border-radius: 18px; background: var(--agua); font-weight: 700; } .cm-zona-habla > svg { flex: none; width: 56px; height: 56px; } .cm-zona-habla p { flex: 1; margin: 0; } .cm-zona-habla button { width: 44px; height: 44px; }
+.cm-zona ul { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 18px; } .cm-zona li b { display: block; } .cm-zona-lista q { display: block; margin-bottom: 6px; } .cm-zona-lista span { font-size: 16px; }
+.cm-zona-proyectos a { display: grid; grid-template-columns: 132px 1fr; gap: 18px; align-items: center; } .cm-zona-proyectos img { width: 132px; height: 92px; object-fit: cover; object-position: 50% 0; border-radius: 12px; transition: transform 400ms var(--curva); } .cm-zona-proyectos a > span { font-size: 16px; line-height: 1.4; } .cm-zona-proyectos b { font-family: var(--font-anybody), sans-serif; font-weight: 900; text-transform: uppercase; font-size: 28px; line-height: 1; margin-bottom: 4px; font-variation-settings: "wdth" 66; color: var(--titulo); } @media (hover: hover) { .cm-zona-proyectos a:hover img { transform: scale(1.05); } }
+.cm-zona .cm-boton:not(.cm-boton-lleno) { background: var(--agua); }
+.cm-zona-seccion { margin-top: 22px; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; font-weight: 700; text-decoration: underline; text-underline-offset: 5px; }
+
+@media (max-width: 1023px) {
+  .cm-consola { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "arriba arriba" "pantalla pantalla" "estado estado" "cruz entrar"; border-radius: 40px; gap: 12px 0; } .cm-caso .cm-consola { padding: 14px 14px 26px; }
+  .cm-mapa-mesa { width: min(100%, 720px); min-width: 0; }
+  .cm-priv-cuerpo { grid-template-columns: 1fr; gap: 40px; } .cm-priv-cuerpo nav { position: static; } .cm-priv-cuerpo nav ul { display: flex; flex-wrap: wrap; gap: 0 22px; }
+}
+@media (max-width: 767px) {
+  .cm-mapa main { padding: 76px 12px 40px; } .cm-mapa-cabeza { padding: 0 8px; } .cm-mapa h1 { font-size: 10.4vw; max-width: 6.4em; } .cm-mapa-mesa { margin-top: 14px; } .cm-mapa-diego { --al: 100px; right: 7%; }
+  .cm-consola-pantalla { border-width: 8px; border-radius: 20px; aspect-ratio: 1; } .world-grid { --ve: 8; --veo: 8; }
+  .cm-consola-arriba { flex-wrap: wrap; gap: 2px 4px; } .cm-consola .cm-consola-avance { flex: 1 0 100%; display: flex; align-items: center; justify-content: space-between; } .cm-consola-avance [role="progressbar"] { margin: 0; } .cm-consola-arriba button { padding: 0 11px; } .cm-consola-avance + button { margin-left: -11px; }
+  .zone-building::after { content: ""; position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; translate: -50% -50%; } .cm-consola-estado { font-size: 16px; }
+  .zone-label { font-size: 13px; }
+  .cm-priv-cabeza { grid-template-columns: 1fr; padding-bottom: calc(7vw + 66px); } .cm-priv-diego { --al: 142px; position: absolute; right: 20px; bottom: 4vw; margin: 0; } .cm-priv-cabeza .cm-caso-textos p { max-width: calc(100% - 96px); }
+  .cm-privacidad h1 { font-size: 14.6vw; } .cm-priv-breve { flex-direction: column; font-size: 9vw; padding-top: 28px; }
+  .cm-caso .cm-borra { grid-template-columns: 1fr; padding-bottom: 260px; } .cm-borra-diego { position: absolute; right: 24px; bottom: 84px; height: 168px; }
+  .cm-zona-proyectos a { grid-template-columns: 92px 1fr; gap: 14px; } .cm-zona-proyectos img { width: 92px; height: 76px; }
+}
+@media (prefers-reduced-motion: reduce) { .world-grid, .player { transition: none; } .interact-hint { animation: none; } .cm-zona > div { animation-name: cm-funde; } }
+@media (scripting: none) { .cm-borra .cm-acciones, .cm-cruz, .cm-consola-entrar, .cm-consola-arriba button { display: none; } }

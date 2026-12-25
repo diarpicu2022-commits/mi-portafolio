@@ -4,7 +4,7 @@ import { EnvelopeSimple, GithubLogo, LinkedinLogo } from "@phosphor-icons/react"
 import Image from "next/image";
 import { useRef, type CSSProperties } from "react";
 
-import { Caminante } from "@/components/camino/personaje";
+import { Caminante, Saluda } from "@/components/camino/personaje";
 import { useAvance } from "@/components/camino/use-avance";
 import { NOMBRE, caminoPath, textosCamino } from "@/data/camino";
 import { EMAIL, GITHUB_PROFILE, LINKEDIN_PROFILE, cvPath, type Locale } from "@/data/portfolio";
@@ -49,7 +49,8 @@ export function Contacto({ locale }: { locale: Locale }) {
           ))}
         </ul>
         <div className="cm-corre">
-          <Caminante sizes="(max-width: 767px) 120px, 260px" />
+          <div className="cm-corre-anda"><Caminante sizes="(max-width: 767px) 120px, 260px" /></div>
+          <div className="cm-corre-llega"><Saluda sizes="(max-width: 767px) 120px, 260px" /></div>
         </div>
         <footer className="cm-final">
           <span>{NOMBRE}</span>

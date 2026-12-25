@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { alternativas } from "@/app/site-metadata";
-import { PaginaPrivacidad } from "@/components/editorial/pagina-privacidad";
+import { PaginaPrivacidad } from "@/components/camino/pagina-privacidad";
 
 export const metadata: Metadata = {
   alternates: alternativas("es", "/privacidad", "/en/privacy"),

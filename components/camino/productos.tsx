@@ -4,10 +4,10 @@ import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react";
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
-import { Caminante, DeEspaldas } from "@/components/camino/personaje";
+import { Caminante, DeEspaldas, Sentado } from "@/components/camino/personaje";
 import { useAvance } from "@/components/camino/use-avance";
 import { textosCamino } from "@/data/camino";
-import type { Locale } from "@/data/portfolio";
+import { questPath, type Locale } from "@/data/portfolio";
 
 // Avance de la sección en el que cada pantalla queda de frente. La vuelta 0 es el título.
 const paradas = [0.16, 0.32, 0.48, 0.64, 0.8, 0.96];
@@ -140,9 +140,15 @@ export function Productos({ locale }: { locale: Locale }) {
               </a>
             </li>
           ))}
+          <li>
+            <a href={questPath[locale]}>
+              <b>{t.mapa[0]}</b>
+              <span>{t.mapa[1]}</span>
+            </a>
+          </li>
         </ul>
         <div className="cm-salta-otros">
-          <Caminante sizes="(max-width: 767px) 90px, 150px" />
+          <Sentado sizes="(max-width: 767px) 130px, 240px" />
         </div>
       </section>
     </>

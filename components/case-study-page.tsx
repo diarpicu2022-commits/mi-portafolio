@@ -172,7 +172,7 @@ export function CaseStudyPage({ locale, id }: { locale: Locale; id: string }) {
           </nav>
         </article>
       </main>
-      <Barra t={{ ...t.barra, escribeme: t.escribeme }} enlaces={t.secciones} base={inicio} />
+      <Barra locale={locale} t={{ ...t.barra, escribeme: t.escribeme }} enlaces={t.secciones} base={inicio} />
       <Vida />
     </div>
   );

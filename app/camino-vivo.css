@@ -9,13 +9,13 @@
 .cm-mirador { --sube: clamp(0, (var(--p) + 0.2) / 0.32, 1); --h0: clamp(0, var(--p) / 0.1, 1); --h1: clamp(0, (var(--p) - 0.36) / 0.14, 1); --h2: clamp(0, (var(--p) - 0.66) / 0.14, 1); height: 300svh; }
 
 /* Todos los que acompañan una sección usan este marco. --al es el alto. */
-.cm-tras-noren, .cm-en-vara, .cm-tras-biombo, .cm-en-cartela, .cm-cuelga, .cm-senala, .cm-salta-otros { --paso: 0; position: absolute; height: var(--al); aspect-ratio: 984 / 1972; pointer-events: none; }
+.cm-tras-noren, .cm-en-vara, .cm-tras-biombo, .cm-en-cartela, .cm-senala, .cm-salta-otros { --paso: 0; position: absolute; height: var(--al); aspect-ratio: 984 / 1972; pointer-events: none; }
 
 /* Los que aún no se ven esperan quietos. Vida les quita la marca cuando entran en pantalla. */
-.cm-tras-biombo:has([data-fuera]), .cm-cuelga:has([data-fuera]) { animation-play-state: paused !important; }
+.cm-tras-biombo:has([data-fuera]) { animation-play-state: paused !important; }
 
 /* Portada. Lo tocan y salta. */
-.cm-personaje-raton[data-brinca] { animation: cm-brinco-entero 900ms cubic-bezier(0.4, 0, 0.3, 1) both; transform-origin: 50% 100%; }
+:is(.cm-personaje-raton, .cm-pj-sentado, .cm-pj-saluda)[data-brinca] { animation: cm-brinco-entero 900ms cubic-bezier(0.4, 0, 0.3, 1) both; transform-origin: 50% 100%; }
 @keyframes cm-brinco-entero { 0%, 100% { transform: none; } 20% { transform: scale(1.03, 0.95); } 50% { transform: translateY(-9%) scale(0.985, 1.02); } 78% { transform: scale(1.02, 0.97); } }
 
 /* Servicios. El noren es una tela por servicio colgada de una vara. Las telas llevan ojales y se mecen. */
@@ -38,7 +38,7 @@
 .cm-ejemplos a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 .cm-tela :focus-visible { outline-color: currentColor; }
 /* Pasa por detrás de las telas, se le ven las piernas, sale por la derecha y las muestra. */
-.cm-tras-noren { --muestra: clamp(0, (var(--p) - 0.88) / 0.08, 1); --fase: calc(var(--u) * 31.4rad); --paso: clamp(0, (1 - var(--u)) * 16, 1); --hombro: calc(var(--muestra) * -82deg); --codo: calc(var(--muestra) * -14deg); --acomoda: calc(1 - var(--muestra)); left: 0; bottom: -17svh; transform: translate3d(calc(var(--u) * (100cqi - 100%)), 0, 0) scaleX(calc(1 - 2 * var(--muestra))); }
+.cm-tras-noren { --muestra: clamp(0, (var(--p) - 0.88) / 0.08, 1); --fase: calc(var(--u) * 31.4rad); --paso: clamp(0, (1 - var(--u)) * 16, 1); --hombro: calc(var(--muestra) * -82deg); --codo: calc(var(--muestra) * -14deg); --acomoda: calc(1 - var(--muestra)); left: 0; bottom: -17svh; transform: translate3d(calc(var(--u) * (100cqi - 100%)), 0, 0) scaleX(clamp(-1, (0.5003 - var(--muestra)) * 9999, 1)); }
 
 /* Cursos. Está sentado en la vara y balancea los pies. */
 .cm-vara { --al: clamp(150px, 25svh, 220px); position: relative; margin-top: calc(var(--al) * 0.5 + 10px); }
@@ -46,25 +46,24 @@
 .cm-en-vara { --senta: 1; --hombro: 16deg; --codo: -22deg; --hombro-l: 6deg; z-index: 2; right: 3%; top: calc(var(--al) * -0.552); }
 
 /* Secador. Se agacha a mirar el grano, se cuelga junto a la tarjeta y muestra el gabinete. */
-.cm-en-cartela { --al: 26svh; --agacha: 1; --cab: 14deg; right: 26px; bottom: calc(100% - 0.4svh); transform: scaleX(-1); }
-.cm-t-tarjeta .cm-cuelga { --al: 25svh; --hombro: -168deg; --hombro-l: -160deg; --encoge: 0.16; --acomoda: 0; right: 9vw; top: 1.5svh; transform-origin: 46% 0; animation: cm-columpia 3.1s ease-in-out infinite alternate; }
-@keyframes cm-columpia { from { transform: rotate(-9deg); --encoge: 0.02; } to { transform: rotate(9deg); --encoge: 0.34; } }
+.cm-en-cartela { --al: 32svh; --t: 0; right: 26px; bottom: calc(100% - 0.4svh); } .cm-cartela .cm-en-cartela { aspect-ratio: 557 / 1966; }
 .cm-t-gabinete .cm-senala { --al: 42svh; --llega: clamp(0, (var(--q) - 0.22) / 0.2, 1); --paso: clamp(0, (1 - var(--llega)) * 9, 1); --fase: calc(var(--llega) * 9.42rad); --hombro: calc(clamp(0, (var(--llega) - 0.85) * 7, 1) * -96deg); --acomoda: 0; right: 24px; bottom: calc(100% - 6px); transform: translate3d(calc((1 - var(--llega)) * 18vw), 0, 0) scaleX(-1); }
 
-/* Productos. Mientras la sala gira, camina. Cuando para, mira la pantalla de espaldas o la señala. */
+/* El personaje nunca se estrecha para girar: cambia de lado en un solo cuadro, con una flexión leve que tapa el cambio.
+   Productos. Mientras la sala gira, camina. Cuando para, mira la pantalla de espaldas o la señala. */
 .cm-mirando { --f: calc(var(--t) - round(nearest, var(--t), 1)); --mov: clamp(0, max(var(--f), var(--f) * -1) * 7, 1); --turno: 0; --es: 0; transition: --es 420ms ease; }
 @property --es { syntax: "<number>"; inherits: true; initial-value: 0; }
 .cm-mirando[data-pose="senala"] { --es: 1; }
 .cm-mirando > div { position: absolute; inset: 0; }
-.cm-mirando .cm-mirando-espalda { --vuelta: max(var(--mov), var(--es)); opacity: clamp(0, (0.5 - var(--vuelta)) * 999, 1); transform: scaleX(clamp(0.05, 1 - var(--vuelta) * 1.9, 1)); }
-.cm-mirando .cm-mirando-anda { --vuelta: max(var(--mov), var(--es)); --quien: calc((1 - var(--mov)) * var(--es)); --paso: calc(var(--mov) * 1.15); --fase: calc(var(--t) * 18.85rad); --hombro: calc(var(--quien) * -88deg); --codo: calc(var(--quien) * -10deg); --acomoda: calc(1 - var(--quien)); inset: 0 auto 0 50%; height: 100%; aspect-ratio: 984 / 1972; translate: -50% 0; opacity: clamp(0, (var(--vuelta) - 0.5) * 999, 1); transform: scaleX(calc((1 - 2 * var(--quien)) * clamp(0.05, var(--vuelta) * 2 - 1, 1))); }
+.cm-mirando .cm-mirando-espalda { --vuelta: max(var(--mov), var(--es)); opacity: clamp(0, (0.5 - var(--vuelta)) * 999, 1); transform-origin: 50% 100%; transform: scaleY(calc(1 - 0.2 * var(--vuelta) * (1 - var(--vuelta)))); }
+.cm-mirando .cm-mirando-anda { --vuelta: max(var(--mov), var(--es)); --quien: calc((1 - var(--mov)) * var(--es)); --paso: calc(var(--mov) * 1.15); --fase: calc(var(--t) * 18.85rad); --hombro: calc(var(--quien) * -88deg); --codo: calc(var(--quien) * -10deg); --acomoda: calc(1 - var(--quien)); inset: 0 auto 0 50%; height: 100%; aspect-ratio: 984 / 1972; translate: -50% 0; opacity: clamp(0, (var(--vuelta) - 0.5) * 999, 1); transform-origin: 50% 100%; transform: scaleX(clamp(-1, (0.5003 - var(--quien)) * 9999, 1)) scaleY(calc(1 - 0.2 * var(--vuelta) * (1 - var(--vuelta)))); }
 .cm-pj-espalda { animation: cm-aire 3.4s ease-in-out infinite, cm-mira 9.5s ease-in-out infinite, cm-peso 6.3s ease-in-out infinite; transform: scaleX(-1) translateY(calc(var(--brinco) * -9%)) rotate(calc(sin(var(--t) * 180deg) * 2.4deg + var(--peso) * 1.1deg + var(--vel, 0) * -4deg)) scaleY(calc(1 + var(--aire) * 0.006 - var(--toma) * 0.05 - var(--ritmo) * 0.018)); }
-[data-musica] .cm-pj-espalda { animation: cm-aire 3.4s ease-in-out infinite, cm-mira 9.5s ease-in-out infinite, cm-peso 1.43s ease-in-out infinite, cm-ritmo 0.714s ease-in-out infinite; }
+[data-musica] .cm-pj-espalda { animation: cm-aire 3.4s ease-in-out infinite, cm-mira 9.5s ease-in-out infinite, cm-peso calc(var(--pulso, 0.714s) * 2) ease-in-out infinite, cm-ritmo var(--pulso, 0.714s) ease-in-out infinite; }
 .cm-pj-espalda[data-brinca] { animation: cm-brinca 900ms cubic-bezier(0.4, 0, 0.3, 1) both; }
 .cm-pj-espalda .cm-pj-cabeza { transform: rotate(calc(sin(var(--t) * 360deg) * 7deg + var(--mira) * 6deg + var(--ojo, 0) * 5deg + var(--ritmo) * 4deg)); }
 
 /* También hice. Salta cuando el puntero o el teclado se paran en un proyecto. */
-.cm-salta-otros { --al: 27svh; right: max(clamp(20px, 4vw, 56px), calc(50vw - 664px)); bottom: 1vw; transform: scaleX(-1); }
+.cm-salta-otros { --al: 25svh; right: max(clamp(20px, 4vw, 56px), calc(50vw - 664px)); bottom: 1vw; } div.cm-salta-otros { aspect-ratio: 940 / 1242; }
 .cm-otros:has(a:hover, a:focus-visible) .cm-salta-otros { --fiesta: 1; --sube-brazo: 1; }
 
 /* Estudios. Brinca de un tomo al siguiente. */
@@ -72,7 +71,7 @@
 .cm-tomos .cm-andante .cm-pj { translate: 0 calc(var(--aireado) * -16%); }
 
 /* Trabajo. Corre entre viñetas, salta la línea que las separa, muestra las plantillas y se agacha a ver el sensor. */
-.cm-andante-p { --s1: calc(4 * var(--t1) * (1 - var(--t1))); --s2: calc(4 * var(--t2) * (1 - var(--t2))); --hay: clamp(0, (var(--s1) + var(--s2)) * 3, 1); --paso: calc(var(--hay) * 1.35); --inclina: calc(var(--hay) * 6deg); --encoge: calc((var(--s1) + var(--s2)) * 0.5); --dos: calc(clamp(0, (var(--t1) - 0.9) * 10, 1) * clamp(0, (0.1 - var(--t2)) * 10, 1)); --hombro: calc(var(--dos) * -98deg); --agacha: clamp(0, (var(--t2) - 0.9) * 10, 1); --acomoda: calc(1 - var(--dos)); height: 27svh; }
+.cm-andante-p { --s1: calc(4 * var(--t1) * (1 - var(--t1))); --s2: calc(4 * var(--t2) * (1 - var(--t2))); --hay: clamp(0, (var(--s1) + var(--s2)) * 3, 1); --paso: calc(var(--hay) * 1.35); --inclina: calc(var(--hay) * 6deg); --encoge: calc((var(--s1) + var(--s2)) * 0.5); height: 27svh; }
 .cm-andante-p .cm-pj { translate: 0 calc((var(--s1) + var(--s2)) * -17%); }
 
 /* Entrada de Trabajo. Cruza corriendo por debajo del título. */
@@ -89,7 +88,8 @@
 @property --encoge { syntax: "<number>"; inherits: true; initial-value: 0; }
 
 /* Contacto. Llega corriendo, frena y señala el poste. */
-.cm-corre { --llego: clamp(0, (var(--p) - 0.88) / 0.08, 1); --hombro: calc(var(--llego) * -100deg); --acomoda: calc(1 - var(--llego)); --torso: calc(clamp(0, (var(--p) - 0.78) / 0.08, 1) * clamp(0, (0.96 - var(--p)) / 0.08, 1) * -9deg); }
+.cm-corre > div { position: absolute; inset: 0; } .cm-corre-anda { opacity: clamp(0, (0.5 - var(--llego)) * 9999, 1); } .cm-corre .cm-corre-llega { inset: 0 auto 0 50%; aspect-ratio: 820 / 2060; translate: -50% 0; opacity: clamp(0, (var(--llego) - 0.5) * 9999, 1); }
+.cm-corre { --llego: clamp(0, (var(--p) - 0.88) / 0.08, 1); --torso: calc(clamp(0, (var(--p) - 0.78) / 0.08, 1) * clamp(0, (0.96 - var(--p)) / 0.08, 1) * -9deg); }
 
 /* La línea que dice dónde usé cada tecnología queda por encima de la barra. */
 .cm-bento .cm-bento-uso { bottom: 78px; }
@@ -104,15 +104,24 @@
 .cm-barra:not([data-lugar="camino"]) .cm-barra-correo { opacity: 0; transform: translateX(-60%) scale(0.7); pointer-events: none; }
 .cm-barra > :active { transform: scale(0.96); }
 @media (hover: hover) { .cm-barra[data-lugar="camino"] > :hover, .cm-barra-musica:hover { transform: translateY(-3px); } }
-.cm-barra-musica { display: grid !important; grid-template-columns: 22px auto; } .cm-barra-musica svg { grid-area: 1 / 1; transition: transform 500ms var(--curva), opacity 260ms ease !important; } .cm-barra-musica span { grid-area: 1 / 2; min-width: 4.6em; text-align: center; }
-.cm-barra-musica svg:nth-of-type(2), .cm-barra-musica[aria-pressed="true"] svg:nth-of-type(1) { opacity: 0; transform: rotate(-50deg) scale(0.5); }
-.cm-barra-musica[aria-pressed="true"] svg:nth-of-type(2) { opacity: 1; transform: none; }
-.cm-barra-musica[aria-busy="true"] svg:first-of-type { animation: cm-nota 700ms ease-in-out infinite alternate; }
 @keyframes cm-nota { to { transform: translateY(-5px) rotate(10deg); } }
+.cm-barra-musica span { min-width: 4.6em; text-align: center; animation: cm-funde 320ms ease both; }
+.cm-barra-musica[data-suena] svg { animation: cm-nota var(--pulso, 0.7s) ease-in-out infinite alternate; }
 .cm-barra-panel { position: fixed; inset: auto 0 82px; width: min(560px, calc(100vw - 32px)); max-height: calc(100svh - 120px); overflow: auto; box-sizing: border-box; margin: 0 auto; padding: 22px 28px; border: 0; border-radius: 26px; background: var(--papel); color: var(--titulo); box-shadow: 0 24px 60px rgb(10 25 55 / 0.34); opacity: 0; transform: translateY(30px); transition: opacity 240ms ease, transform 420ms var(--curva), overlay 420ms allow-discrete, display 420ms allow-discrete !important; }
 .cm-barra-panel:popover-open { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; opacity: 1; transform: none; }
 @starting-style { .cm-barra-panel:popover-open { opacity: 0; transform: translateY(30px); } }
 .cm-barra-panel a { min-height: 58px; display: flex; align-items: center; font-family: var(--font-anybody), sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(22px, 5.4vw, 30px); line-height: 1; font-variation-settings: "wdth" 66; }
+/* Canciones. Cada una es un botón que la pone o la pausa. */
+.cm-canciones:popover-open { grid-template-columns: 1fr; gap: 4px; } .cm-canciones p { margin: 0 0 6px; font-weight: 700; } .cm-canciones .cm-canciones-fallo:empty { display: none; }
+.cm-canciones button { min-height: 72px; padding: 8px 14px 8px 8px; display: grid; grid-template-columns: 56px 1fr; column-gap: 16px; align-content: center; text-align: left; border: 0; border-radius: 18px; background: none; color: var(--titulo); cursor: pointer; transition: background-color 260ms ease, color 260ms ease; }
+.cm-canciones i { grid-row: 1 / 3; width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%; background: var(--lleno); color: var(--lleno-texto); }
+.cm-canciones svg { grid-area: 1 / 1; transition: transform 400ms var(--curva), opacity 240ms ease; }
+.cm-canciones svg:last-child, .cm-canciones [aria-pressed="true"] svg:first-child { opacity: 0; transform: rotate(-60deg) scale(0.5); } .cm-canciones [aria-pressed="true"] svg:last-child { opacity: 1; transform: none; }
+.cm-canciones [aria-busy="true"] i { animation: cm-nota 420ms ease-in-out infinite alternate; }
+.cm-canciones b { font-family: var(--font-anybody), sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(22px, 5.4vw, 28px); line-height: 1; font-variation-settings: "wdth" 66; } .cm-canciones button span { font-size: 16px; line-height: 1.3; }
+.cm-canciones [aria-pressed="true"] { background: #ffb872; color: #14264d; } .cm-canciones [aria-pressed="true"] i { background: #14264d; color: #fdf0d8; }
+@media (hover: hover) { .cm-canciones button:hover i { transform: scale(1.06); } } .cm-canciones i { transition: transform 300ms var(--curva); }
+
 .cm-barra-panel a[aria-current] { text-decoration: underline; text-decoration-thickness: 5px; text-underline-offset: 6px; }
 
 @media (max-width: 1023px) {
@@ -130,10 +139,8 @@
   .cm-tomos .cm-andante { height: 13svh; } .cm-tomos .cm-andante .cm-pj { translate: 0 calc(var(--aireado) * -8%); }
   .cm-mirando { height: 25svh; }
   .cm-barra > * { padding: 0 18px; } .cm-barra-lugar, .cm-barra-musica { width: 52px; padding: 0 !important; justify-content: center; }
-  .cm-barra-lugar span, .cm-barra-musica:not(:has(span:empty)) span { position: absolute; width: 1px; height: 1px; min-width: 0; overflow: hidden; clip-path: inset(50%); }
-  .cm-barra-musica { grid-template-columns: 22px; }
+  .cm-barra-lugar span, .cm-barra-musica span { position: absolute; width: 1px; height: 1px; min-width: 0; overflow: hidden; clip-path: inset(50%); }
   .cm-en-cartela { --al: 21svh; }
-  .cm-t-tarjeta .cm-cuelga { --al: 18svh; right: 12vw; }
   .cm-t-gabinete .cm-senala { --al: 24svh; }
   .cm-salta-otros { --al: 150px; }
   /* Las pestañas de Trabajo suben para que la barra no tape la de más abajo. */
@@ -159,8 +166,40 @@
   .cm-t-titulo { padding-bottom: 9svh; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cm-noren li, .cm-t-tarjeta .cm-cuelga, .cm-tras-biombo, .cm-pj-espalda, .cm-personaje-raton[data-brinca], .cm-barra-musica svg { animation: none !important; }
+  .cm-noren li, .cm-tras-biombo, .cm-pj-espalda, .cm-personaje-raton[data-brinca], .cm-barra-musica svg, .cm-canciones i { animation: none !important; }
   .cm-tras-biombo { transform: scaleX(-1); }
   .cm-barra, .cm-barra > *, .cm-barra-panel { transition: opacity 300ms ease !important; }
 }
 @media (scripting: none) { .cm-barra { display: none; } }
+
+/* Hobbies. A la derecha la foto llena la pantalla y se funde con el papel. A la izquierda los nombres en grande. */
+.cm-hobbies { --lado: max(clamp(20px, 4vw, 56px), calc(50vw - 664px)); position: relative; min-height: calc(100svh + 7vw); margin-bottom: -1px; padding: 9svh var(--lado) calc(7vw + 9svh); box-sizing: border-box; display: grid; align-items: center; background: var(--papel); isolation: isolate; overflow: clip; transition: background-color 900ms ease !important; }
+.cm-hobbies-foto { position: absolute; inset: 0 0 0 34%; z-index: -1; }
+.cm-hobbies-foto > span { position: absolute; inset: 0; opacity: 0; transform: scale(1.05); transition: opacity 700ms ease, transform 1400ms var(--curva); } .cm-hobbies-foto > span[data-activa] { opacity: 1; transform: none; }
+.cm-hobbies-foto img { object-fit: cover; } .cm-hobbies-foto > span img[src*="tierra"] { object-position: 34% 0; top: 12% !important; height: 88% !important; }
+.cm-hobbies-foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--papel) 0, color-mix(in srgb, var(--papel) 86%, transparent) 16%, transparent 46%); pointer-events: none; }
+.cm-hobbies h2 { font-size: clamp(30px, 3.4vw, 52px); line-height: 0.92; font-variation-settings: "wdth" 84; color: var(--titulo); }
+.cm-hobbies ul { list-style: none; margin: 2.4svh 0 0; padding: 0; } .cm-hobbies li { width: fit-content; }
+.cm-hobbies li button { padding: 0; min-height: 44px; border: 0; background: none; cursor: pointer; font-family: var(--font-anybody), sans-serif; font-weight: 900; text-transform: uppercase; font-size: min(5.6vw, 8.6svh, 84px); line-height: 0.94; font-variation-settings: "wdth" 62; color: var(--titulo); opacity: 0.62; transform-origin: 0 60%; transition: opacity 300ms ease, transform 500ms var(--curva); }
+.cm-hobbies li button[aria-pressed="true"] { opacity: 1; transform: translateX(0.28em); text-decoration: underline; text-decoration-color: #ffb872; text-decoration-thickness: 0.1em; text-underline-offset: 0.08em; }
+.cm-hobbies-detalle { display: grid; margin-top: 2.6svh; max-width: 23em; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.4; } .cm-hobbies-detalle p { grid-area: 1 / 1; margin: 0; opacity: 0; transform: translateY(12px); transition: opacity 300ms ease, transform 500ms var(--curva); } .cm-hobbies-detalle p[data-activa] { opacity: 1; transform: none; transition-delay: 140ms; }
+.cm-hobbies-musica { margin-top: 2svh; border: 0; cursor: pointer; transition: opacity 300ms ease, transform 300ms var(--curva), visibility 300ms; } .cm-hobbies:not([data-hobby="musica"]) .cm-hobbies-musica { opacity: 0; transform: translateY(10px); visibility: hidden; }
+/* Cada hobby tiene su dibujo. Se cruzan con un fundido, sin doblar ni estirar ninguno. */
+.cm-hobbies-diego { --al: 46svh; --t: 0; position: absolute; z-index: 1; right: 7%; bottom: calc(7vw + 1svh); height: var(--al); width: calc(var(--al) * 0.72); }
+.cm-hobbies-diego > div { position: absolute; bottom: 0; left: 0; right: 0; margin-inline: auto; height: 100%; aspect-ratio: 984 / 1972; opacity: 0; transform: translateY(14px); transition: opacity 340ms ease, transform 520ms var(--curva); }
+.cm-hobbies-diego [data-pose="mira"] { aspect-ratio: 557 / 1966; } .cm-hobbies-diego [data-pose="sentado"] { height: 78%; aspect-ratio: 940 / 1242; } .cm-hobbies-diego [data-pose="saluda"] { aspect-ratio: 820 / 2060; } .cm-hobbies-diego [data-pose="anda"] .cm-pj { transform: scaleX(-1); }
+:is([data-diego="anda"] [data-pose="anda"], [data-diego="mira"] [data-pose="mira"], [data-diego="sentado"] [data-pose="sentado"], [data-diego="saluda"] [data-pose="saluda"]) { opacity: 1; transform: none; }
+.cm-hobbies-diego::before { content: ""; position: absolute; left: 18%; right: 18%; bottom: -1%; height: 4.6%; border-radius: 50%; background: rgb(10 30 50 / 0.34); }
+.cm-hobbies-diego [data-pose="anda"] .cm-pj-camina { animation-name: cm-salta, cm-aire, cm-mira, cm-peso, cm-gesto, cm-anda; animation-duration: 1.9s, 3.4s, 9.5s, 6.3s, 11s, 1.5s; animation-timing-function: ease-in-out, ease-in-out, ease-in-out, ease-in-out, ease-in-out, linear; }
+@property --fase { syntax: "<angle>"; inherits: true; initial-value: 0rad; } @keyframes cm-anda { from { --fase: 0rad; } to { --fase: 6.2832rad; } }
+@media (max-width: 1023px) {
+  .cm-hobbies { padding-top: calc(46svh + 28px); align-items: start; min-height: 0; padding-bottom: calc(7vw + 110px); }
+  .cm-hobbies-foto { inset: 0 0 auto 0; height: 46svh; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7vw), 0 100%); } .cm-hobbies-foto::after { content: none; }
+  .cm-hobbies-diego { --al: 30svh; right: 7%; bottom: 5vw; }
+  .cm-hobbies-texto { display: flex; flex-direction: column; align-items: flex-start; } .cm-hobbies ul { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: 18px; order: 3; } .cm-hobbies-detalle { margin-top: 12px; order: 2; } .cm-hobbies-musica { display: none; }
+  .cm-hobbies li button { font-size: min(9.4vw, 54px); } .cm-hobbies li button[aria-pressed="true"] { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cm-hobbies-foto > span, .cm-hobbies-detalle p, .cm-hobbies-musica { transform: none !important; transition: opacity 300ms ease !important; } .cm-hobbies-diego > div { transform: none; transition: opacity 300ms ease; }
+}
+@media (scripting: none) { .cm-hobbies-detalle { display: block; } .cm-hobbies-detalle p { opacity: 1; transform: none; margin-bottom: 8px; } .cm-hobbies-musica { display: none; } }

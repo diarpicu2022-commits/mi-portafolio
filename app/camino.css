@@ -106,7 +106,7 @@
   --ge: calc(var(--gesto) * var(--quieto) * var(--acomoda, 1));
   animation: cm-salta 1.9s ease-in-out infinite, cm-aire 3.4s ease-in-out infinite, cm-mira 9.5s ease-in-out infinite, cm-peso 6.3s ease-in-out infinite, cm-gesto 11s 1.5s ease-in-out infinite, cm-patea 2.2s ease-in-out infinite;
 }
-[data-musica] .cm-pj-camina { animation: cm-salta 1.9s ease-in-out infinite, cm-aire 3.4s ease-in-out infinite, cm-mira 9.5s ease-in-out infinite, cm-peso 2.86s ease-in-out infinite, cm-gesto 11s 1.5s ease-in-out infinite, cm-patea 1.43s ease-in-out infinite, cm-ritmo 0.714s ease-in-out infinite; }
+[data-musica] .cm-pj-camina { animation: cm-salta 1.9s ease-in-out infinite, cm-aire 3.4s ease-in-out infinite, cm-mira 9.5s ease-in-out infinite, cm-peso calc(var(--pulso, 0.714s) * 4) ease-in-out infinite, cm-gesto 11s 1.5s ease-in-out infinite, cm-patea calc(var(--pulso, 0.714s) * 2) ease-in-out infinite, cm-ritmo var(--pulso, 0.714s) ease-in-out infinite; }
 .cm-pj-camina[data-brinca] { animation: cm-aire 3.4s ease-in-out infinite, cm-mira 9.5s ease-in-out infinite, cm-brinca 900ms cubic-bezier(0.4, 0, 0.3, 1) both; }
 .cm-pj[data-fuera], .cm-pj[data-fuera] * { animation: none; }
 .cm-pj .cm-pj-tronco { transform-origin: 50% 98%; transform: translateY(calc((cos(21deg) - cos(var(--c) * 21deg)) * 45% + (2 - cos(var(--ag) * 62deg) - cos(var(--ag) * 40deg)) * 19.5% - var(--fi) * 9% - var(--brinco) * 15%)) rotate(calc(var(--inclina, 0deg) + var(--vel, 0) * 7deg + var(--peso) * var(--quieto) * 0.9deg)); }

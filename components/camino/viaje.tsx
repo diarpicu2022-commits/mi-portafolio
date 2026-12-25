@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useRef, type CSSProperties, type FocusEvent } from "react";
 
 import { Foto } from "@/components/camino/foto";
-import { Caminante, Sentado } from "@/components/camino/personaje";
+import { Caminante, DeEspaldas, Sentado } from "@/components/camino/personaje";
 import { useAvance } from "@/components/camino/use-avance";
 import { textosCamino } from "@/data/camino";
 import type { Locale } from "@/data/portfolio";
@@ -62,7 +62,7 @@ export function Viaje({ locale }: { locale: Locale }) {
             <Foto src="/camino/foto-cafe.webp" alt={cafe.alt} ancho={1600} alto={1200} sizes="(max-width: 767px) 160vw, 90vw" acercar={h.acercar} alejar={h.alejar} />
             <div className="cm-cartela">
               <div className="cm-en-cartela">
-                <Caminante sizes="(max-width: 767px) 80px, 130px" />
+                <DeEspaldas sizes="(max-width: 767px) 80px, 130px" />
               </div>
               <h3>{cafe.titulo}</h3>
               <p>{cafe.texto}</p>
@@ -75,9 +75,6 @@ export function Viaje({ locale }: { locale: Locale }) {
               <div className="cm-placa">
                 <Image src="/camino/tarjeta.webp" alt={tarjeta.alt} width={1712} height={2406} sizes="(max-width: 767px) 90vw, 60vw" quality={90} />
               </div>
-            </div>
-            <div className="cm-cuelga">
-              <Caminante sizes="(max-width: 767px) 80px, 140px" />
             </div>
             <div className="cm-t-texto">
               <h3>{tarjeta.titulo}</h3>

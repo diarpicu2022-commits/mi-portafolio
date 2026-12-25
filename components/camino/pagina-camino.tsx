@@ -8,6 +8,7 @@ import { Contacto } from "@/components/camino/contacto";
 import { Escena } from "@/components/camino/escena";
 import { Estudios } from "@/components/camino/estudios";
 import { clasesFuentesCamino } from "@/components/camino/fuentes";
+import { Hobbies } from "@/components/camino/hobbies";
 import { Menu } from "@/components/camino/menu";
 import { Productos } from "@/components/camino/productos";
 import { Reconocimientos } from "@/components/camino/reconocimientos";
@@ -28,7 +29,7 @@ export function PaginaCamino({ locale }: { locale: Locale }) {
   const { identity, education } = getPortfolio(locale);
   // La barra nombra también las secciones que no caben en el menú de arriba.
   const extra: Record<string, readonly [string, string]> = t.lugares;
-  const lugares = t.secciones.flatMap((s) => (extra[s[0]] ? [s, extra[s[0]]] : [s]));
+  const lugares = t.secciones.flatMap((s) => (s[0] === "contacto" ? [t.lugarHobbies, s] : extra[s[0]] ? [s, extra[s[0]]] : [s]));
   const otro: Locale = locale === "es" ? "en" : "es";
 
   return (
@@ -108,9 +109,10 @@ export function PaginaCamino({ locale }: { locale: Locale }) {
         <Trabajo locale={locale} />
         <Reconocimientos locale={locale} />
         <Testimonios locale={locale} />
+        <Hobbies locale={locale} />
         <Contacto locale={locale} />
       </main>
-      <Barra t={{ ...t.barra, escribeme: t.escribeme }} enlaces={lugares} />
+      <Barra locale={locale} t={{ ...t.barra, escribeme: t.escribeme }} enlaces={lugares} />
       <Vida />
     </div>
   );

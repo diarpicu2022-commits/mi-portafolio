@@ -1,9 +1,10 @@
 "use client";
 
+import { CaretDown, CaretLeft, CaretRight, CaretUp, Moon, SpeakerHigh, SpeakerSlash, Star, Sun, type Icon } from "@phosphor-icons/react";
 import { useEffect, useRef, useState } from "react";
 
-import { WorldCanvas } from "@/components/world-canvas";
-import { ZonePanel } from "@/components/zone-panel";
+import { WorldCanvas } from "@/components/mapa/world-canvas";
+import { ZonePanel } from "@/components/mapa/zone-panel";
 import { getPortfolio, type Locale } from "@/data/portfolio";
 import { QUEST_KEYS } from "@/data/privacidad";
 import { sounds } from "@/lib/sound";
@@ -23,11 +24,11 @@ const STEP_MS = 120;
 // Las claves viven en data/privacidad.ts: la política y el botón de borrar usan las mismas.
 const [VISITED_KEY, SOUND_KEY, NIGHT_KEY] = QUEST_KEYS;
 
-const pad: { direction: Direction; glyph: string; area: string }[] = [
-  { direction: "up", glyph: "▲", area: "[grid-area:up]" },
-  { direction: "left", glyph: "◀", area: "[grid-area:left]" },
-  { direction: "right", glyph: "▶", area: "[grid-area:right]" },
-  { direction: "down", glyph: "▼", area: "[grid-area:down]" },
+const cruz: { direction: Direction; Icono: Icon }[] = [
+  { direction: "up", Icono: CaretUp },
+  { direction: "left", Icono: CaretLeft },
+  { direction: "right", Icono: CaretRight },
+  { direction: "down", Icono: CaretDown },
 ];
 
 export function PortfolioWorld({ locale }: { locale: Locale }) {
@@ -51,11 +52,10 @@ export function PortfolioWorld({ locale }: { locale: Locale }) {
 
   // Preferences live in the browser only, so restore them after hydration.
   useEffect(() => {
-    const hour = new Date().getHours();
     /* eslint-disable react-hooks/set-state-in-effect */
     setVisited(new Set(readStored<string[]>(VISITED_KEY, [])));
     setSoundOn(readStored(SOUND_KEY, false));
-    setNight(readStored(NIGHT_KEY, hour >= 19 || hour < 6));
+    setNight(readStored(NIGHT_KEY, document.documentElement.getAttribute("data-tema") === "oscuro"));
     /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
 
@@ -152,38 +152,23 @@ export function PortfolioWorld({ locale }: { locale: Locale }) {
   const visitedCount = zones.filter((zone) => visited.has(zone.id)).length;
 
   return (
-    <section id="explore" aria-labelledby="explore-title" className="mx-auto w-full max-w-5xl scroll-mt-20 px-4 py-10">
-      <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h2 id="explore-title" className="font-pixel mb-2 text-sm text-paper sm:text-base">
-            {t.world.title}
-          </h2>
-          <p className="max-w-2xl text-sm text-paper/80">{t.world.intro}</p>
+    <section id="explore" aria-labelledby="explore-title" className="cm-consola">
+      <h2 id="explore-title" className="sr-only">{t.world.title}</h2>
+      <div className="cm-consola-arriba">
+        <div className="cm-consola-avance">
+          <span id="world-progress">{t.world.progress(visitedCount, zones.length)}</span>
+          <div role="progressbar" aria-labelledby="world-progress" aria-valuemin={0} aria-valuemax={zones.length} aria-valuenow={visitedCount}>
+            {zones.map((zone, i) => <Star key={zone.id} size={22} weight="fill" data-llena={i < visitedCount || undefined} aria-hidden="true" />)}
+          </div>
         </div>
-        <div className="flex gap-2">
-          <button type="button" className="pixel-button text-sm" aria-pressed={soundOn} onClick={toggleSound}>
-            <span aria-hidden>{soundOn ? "♪" : "×"}</span> {t.world.sound}
-          </button>
-          <button type="button" className="pixel-button text-sm" aria-pressed={night} onClick={toggleNight}>
-            <span aria-hidden>{night ? "☾" : "☀"}</span> {t.world.night}
-          </button>
-        </div>
-      </div>
-
-      <div className="mb-3 flex items-center gap-3 text-sm text-paper">
-        <span id="world-progress" className="font-pixel text-[0.6rem]">
-          {t.world.progress(visitedCount, zones.length)}
-        </span>
-        <div
-          className="h-3 flex-1 border-2 border-paper bg-ink"
-          role="progressbar"
-          aria-labelledby="world-progress"
-          aria-valuemin={0}
-          aria-valuemax={zones.length}
-          aria-valuenow={visitedCount}
-        >
-          <div className="h-full bg-amber transition-[width]" style={{ width: `${(visitedCount / zones.length) * 100}%` }} />
-        </div>
+        <button type="button" aria-pressed={soundOn} onClick={toggleSound}>
+          {soundOn ? <SpeakerHigh size={22} weight="fill" aria-hidden="true" /> : <SpeakerSlash size={22} weight="fill" aria-hidden="true" />}
+          {t.world.sound}
+        </button>
+        <button type="button" aria-pressed={night} onClick={toggleNight}>
+          {night ? <Moon size={22} weight="fill" aria-hidden="true" /> : <Sun size={22} weight="fill" aria-hidden="true" />}
+          {t.world.night}
+        </button>
       </div>
 
       <div
@@ -195,7 +180,7 @@ export function PortfolioWorld({ locale }: { locale: Locale }) {
         onKeyDown={handleKeyDown}
         // preventScroll: scrolling here would move the building out from under the pointer before the click lands.
         onPointerDown={() => mapRef.current?.focus({ preventScroll: true })}
-        className="pixel-frame overflow-hidden bg-forest focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-amber"
+        className="cm-consola-pantalla"
       >
         <WorldCanvas
           world={world}
@@ -212,49 +197,39 @@ export function PortfolioWorld({ locale }: { locale: Locale }) {
         />
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex-1 basis-60" role="status" aria-live="polite">
-          <p id="world-status" className="pixel-card min-h-12 px-4 py-3 text-sm">
-            {status}
+      <div className="cm-consola-estado" role="status" aria-live="polite">
+        <p id="world-status">{status}</p>
+        {achievement && (
+          <p className="cm-consola-logro">
+            <Star size={22} weight="fill" aria-hidden="true" /> {t.world.achievement}
           </p>
-          {achievement && (
-            <p className="achievement font-pixel mt-3 px-4 py-3 text-[0.6rem] leading-relaxed">
-              ★ {t.world.achievement}
-            </p>
-          )}
-        </div>
-        <div className="flex items-center gap-4">
-          <div className="dpad grid gap-1" aria-label={t.world.touchControls} role="group">
-            {pad.map((button) => (
-              <button
-                key={button.direction}
-                type="button"
-                aria-label={t.world[button.direction]}
-                className={`pixel-button size-12 touch-none select-none justify-center p-0 ${button.area}`}
-                onPointerDown={(event) => {
-                  if (event.button === 0) startHold(button.direction);
-                }}
-                onPointerUp={stopHold}
-                onPointerLeave={stopHold}
-                onPointerCancel={stopHold}
-                onContextMenu={(event) => event.preventDefault()}
-                // Keyboard activation (Enter/Space) has no pointer events; detail is 0 there.
-                onClick={(event) => event.detail === 0 && move(button.direction)}
-              >
-                <span aria-hidden>{button.glyph}</span>
-              </button>
-            ))}
-          </div>
-          <button
-            type="button"
-            className="pixel-button pixel-button-amber size-16 justify-center rounded-full p-0"
-            onClick={interact}
-            disabled={!nearZoneId}
-          >
-            {t.world.enter}
-          </button>
-        </div>
+        )}
       </div>
+
+      <div className="cm-cruz" aria-label={t.world.touchControls} role="group">
+        {cruz.map(({ direction, Icono }) => (
+          <button
+            key={direction}
+            type="button"
+            aria-label={t.world[direction]}
+            data-hacia={direction}
+            onPointerDown={(event) => {
+              if (event.button === 0) startHold(direction);
+            }}
+            onPointerUp={stopHold}
+            onPointerLeave={stopHold}
+            onPointerCancel={stopHold}
+            onContextMenu={(event) => event.preventDefault()}
+            // Keyboard activation (Enter/Space) has no pointer events; detail is 0 there.
+            onClick={(event) => event.detail === 0 && move(direction)}
+          >
+            <Icono size={26} weight="fill" aria-hidden="true" />
+          </button>
+        ))}
+      </div>
+      <button type="button" className="cm-consola-entrar" onClick={interact} disabled={!nearZoneId}>
+        {t.world.enter}
+      </button>
 
       {activeZone && <ZonePanel locale={locale} zone={activeZone} onClose={closeZone} />}
     </section>
