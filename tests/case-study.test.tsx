@@ -4,18 +4,23 @@ import { describe, expect, it, vi } from "vitest";
 import { CaseStudyPage } from "@/components/case-study-page";
 import { getPortfolio } from "@/data/portfolio";
 
+vi.mock("@/components/camino/fuentes", () => ({ clasesFuentesCamino: "" }));
 vi.mock("next/navigation", () => ({
   notFound: () => {
     throw new Error("NEXT_NOT_FOUND");
   },
 }));
 
+// jsdom no trae estas dos. Con movimiento reducido la página no sigue el desplazamiento.
+vi.stubGlobal("matchMedia", (media: string) => ({ media, matches: media.includes("reduce"), addEventListener() {}, removeEventListener() {} }));
+vi.stubGlobal("IntersectionObserver", class { observe() {} unobserve() {} disconnect() {} });
+
 describe("CaseStudyPage", () => {
-  it("tells the story in order: context, challenge, approach and outcome", () => {
+  it("tells the story in order: outcome first, then challenge and approach", () => {
     render(<CaseStudyPage locale="es" id="agropulse" />);
     expect(screen.getByRole("heading", { level: 1, name: "AgroPulse" })).toBeInTheDocument();
     const headings = screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent);
-    expect(headings.slice(0, 4)).toEqual(["Contexto", "El reto", "Cómo lo resolví", "Resultado"]);
+    expect(headings.slice(0, 3)).toEqual(["Resultado", "El reto", "Cómo lo resolví"]);
     for (const label of ["Firmware", "Backend", "Frontend"]) {
       expect(screen.getByRole("link", { name: new RegExp(label) })).toHaveAttribute(
         "href",
@@ -30,7 +35,7 @@ describe("CaseStudyPage", () => {
     const next = screen.getByRole("navigation", { name: "Siguiente proyecto" });
     expect(within(next).getByRole("link")).toHaveAttribute("href", `/proyectos/${projects[1].id}`);
     expect(screen.getByRole("link", { name: "English" })).toHaveAttribute("href", `/en/projects/${projects[0].id}`);
-    expect(screen.getByRole("link", { name: "Proyectos" })).toHaveAttribute("href", "/#proyectos");
+    expect(screen.getByRole("link", { name: "Todos los proyectos" })).toHaveAttribute("href", "/#productos");
   });
 
   it("renders every project in both languages", () => {

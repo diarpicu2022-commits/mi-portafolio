@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 
 import { Caminante } from "@/components/camino/personaje";
+import { brincar } from "@/components/camino/vida";
 import { useAvance } from "@/components/camino/use-avance";
 
 type Uso = { nombre: string; href?: string };
@@ -28,7 +29,10 @@ export function Bento({ titulo, intro, usada, cajas }: { titulo: string; intro: 
               <ul>
                 {c.items.map((i) => (
                   <li key={i.nombre}>
-                    <button type="button" aria-pressed={i.nombre === elegida.nombre} onClick={() => elegir(i)}>
+                    <button type="button" aria-pressed={i.nombre === elegida.nombre} onClick={() => {
+                      elegir(i);
+                      brincar(caja.current?.querySelector(".cm-pj"));
+                    }}>
                       {i.logo && (
                         <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
                           <path d={i.logo} />

@@ -1,0 +1,86 @@
+/* Páginas de proyecto con el lenguaje de «El camino» (anexo 2026-12-23, §19). Se carga después de camino.css. */
+.cm-caso { --lado: max(clamp(20px, 4vw, 56px), calc(50vw - 664px)); --marco: #14264d; --banda: var(--agua); --banda2: var(--durazno); }
+.cm-caso[data-tono="durazno"] { --banda: var(--durazno); --banda2: var(--agua); }
+[data-tema="oscuro"] .cm-caso { --marco: #fdf0d8; }
+.cm-caso h1, .cm-caso h2, .cm-caso-siguiente b { font-family: var(--font-anybody), sans-serif; font-weight: 900; text-transform: uppercase; color: var(--titulo); font-variation-settings: "wdth" 72; line-height: 0.88; text-wrap: balance; }
+.cm-caso h2 { font-size: clamp(38px, 5vw, 72px); }
+.cm-caso .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.cm-caso section { position: relative; padding: clamp(72px, 13svh, 130px) var(--lado); }
+
+/* Cabecera. El resultado va al lado del nombre y la pantalla se sale por debajo de la franja. */
+.cm-caso-cabeza { position: relative; z-index: 1; min-height: 100svh; box-sizing: border-box; padding: 96px var(--lado) 9vw; display: grid; grid-template-columns: 5fr 7fr; align-items: center; gap: 4vw; isolation: isolate; }
+.cm-caso-cabeza::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--banda); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7vw), 0 100%); transition: background-color 900ms ease; }
+.cm-caso-textos > * { animation: cm-caso-sube 800ms var(--curva) both; } .cm-caso-textos > :nth-child(2) { animation-delay: 90ms; } .cm-caso-textos > :nth-child(3) { animation-delay: 180ms; }
+@keyframes cm-caso-sube { from { opacity: 0; transform: translateY(40px); } }
+.cm-caso-volver { min-height: 44px; display: inline-flex; align-items: center; gap: 10px; font-weight: 700; }
+.cm-caso h1 { margin-top: 14px; font-size: min(7.4vw, 112px, calc(min(36vw, 520px) / (var(--n) * 0.58))); font-variation-settings: "wdth" 66; }
+.cm-caso-textos p { margin-top: 24px; max-width: 26em; font-size: clamp(20px, 1.8vw, 26px); line-height: 1.35; }
+.cm-caso-vista { --sw: 50vw; position: relative; animation: cm-caso-sube 1000ms 200ms var(--curva) both; }
+.cm-caso .cm-monitor, .cm-caso .cm-tv { width: 88%; margin: 0; } .cm-caso .cm-monitor img, .cm-caso .cm-tv img, .cm-caso .cm-movil img, .cm-caso .cm-reloj img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.cm-caso-dupla { height: 74svh; justify-content: center; padding-right: 14%; } .cm-caso-dupla .cm-movil { box-sizing: border-box; height: 100%; }
+.cm-caso-dibujo { margin: 0; width: 86%; } .cm-caso-dibujo img { width: 100%; height: auto; border-radius: 18px; } .cm-caso-dibujo figcaption { margin-top: 10px; font-size: 16px; }
+.cm-caso-muestra { --paso: 0; --hombro: -86deg; --codo: -8deg; --acomoda: 0; position: absolute; right: -1vw; bottom: -5vw; height: 44svh; aspect-ratio: 984 / 1972; transform: scaleX(-1); pointer-events: none; }
+
+/* Resultado. Lo que quedó hecho, en grande, y los datos cortos debajo. */
+.cm-caso-resultado ul { list-style: none; margin: 44px 0 0; padding: 0; display: grid; gap: 26px; max-width: 34em; font-size: clamp(21px, 2vw, 29px); line-height: 1.35; }
+.cm-caso-foto { width: 100%; height: auto; clip-path: polygon(7% 0, 100% 0, 93% 100%, 0 100%); }
+@media (min-width: 1024px) {
+  .cm-caso .cm-caso-resultado { display: grid; grid-template-columns: 8fr 3.6fr; column-gap: 7vw; align-items: start; }
+  .cm-caso-resultado > :not(h2, .cm-caso-foto, dl) { grid-column: 1; } .cm-caso-resultado h2 { grid-column: 1; }
+  .cm-caso .cm-caso-resultado dl { grid-column: 2; grid-row: 1 / 3; margin: 6px 0 0; flex-direction: column; }
+  .cm-caso-resultado:has(.cm-caso-foto) { grid-template-rows: auto auto 1fr; } .cm-caso-resultado .cm-caso-foto { grid-column: 2; grid-row: 1 / 4; } .cm-caso .cm-caso-resultado:has(.cm-caso-foto) dl { grid-column: 1; grid-row: 3; margin-top: 56px; flex-direction: row; }
+}
+@media (max-width: 1023px) { .cm-caso-foto { width: min(74vw, 420px); margin-top: 36px; } }
+.cm-caso-resultado li:first-child { font-weight: 700; }
+.cm-caso-resultado dl { margin: 56px 0 0; display: flex; flex-wrap: wrap; gap: 24px 64px; } .cm-caso-resultado dt { color: var(--tenue); font-size: 16px; } .cm-caso-resultado dd { margin: 2px 0 0; font-weight: 700; max-width: 26em; }
+
+.cm-caso .cm-caso-reto { background: var(--banda2); clip-path: polygon(0 7vw, 100% 0, 100% calc(100% - 7vw), 0 100%); padding-block: calc(7vw + 9svh); transition: background-color 900ms ease; }
+.cm-caso-reto p { margin: 32px 0 0 auto; max-width: 21em; font-size: clamp(25px, 3.1vw, 46px); line-height: 1.22; font-weight: 700; text-wrap: pretty; }
+
+/* Camino. La vía ocupa el lado izquierdo y Diego baja por ella con la lectura. */
+.cm-caso-pasos > div { --an: clamp(110px, 15vw, 210px); margin-top: 60px; display: grid; grid-template-columns: var(--an) 1fr; gap: clamp(20px, 5vw, 80px); }
+.cm-caso-via { position: relative; } .cm-caso-via::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 14px; margin-left: -7px; border-radius: 7px; background: var(--banda); transition: background-color 900ms ease; }
+.cm-caso-anda { --al: clamp(150px, 30svh, 260px); --paso: 1; --fase: calc(var(--p, 0) * 40rad); position: sticky; top: calc(70svh - var(--al)); height: var(--al); aspect-ratio: 984 / 1972; margin: 0 auto; }
+.cm-caso-pasos ol { list-style: none; margin: 0; padding: 0 0 6svh; display: grid; gap: clamp(36px, 8svh, 76px); }
+.cm-caso-pasos li { max-width: 32em; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.5; } .cm-caso-pasos li:nth-child(even) { margin-left: clamp(0px, 9vw, 150px); }
+
+.cm-caso .cm-caso-vistas { padding-inline: 0; } .cm-caso-vistas h2 { padding: 0 var(--lado); }
+.cm-caso-vistas ul { list-style: none; margin: 40px 0 0; padding: 8px var(--lado) 34px; display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--lado); overscroll-behavior-x: contain; scrollbar-color: var(--titulo) transparent; }
+.cm-caso-vistas li { flex: none; height: min(62svh, 560px); scroll-snap-align: start; }
+.cm-caso-vistas button { width: 100%; height: 100%; padding: 0; border: 0; border-radius: 18px; overflow: hidden; cursor: zoom-in; background: none; transition: transform 420ms var(--curva); } .cm-caso-vistas li img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+@media (hover: hover) { .cm-caso-vistas li button:hover { transform: translateY(-6px); } }
+.cm-visor { margin: auto; max-width: 96vw; max-height: 96svh; padding: 0; border: 0; background: none; overflow: visible; opacity: 0; transform: scale(0.94); transition: opacity 260ms ease, transform 420ms var(--curva), overlay 420ms allow-discrete, display 420ms allow-discrete; }
+.cm-visor[open] { display: grid; justify-items: center; gap: 14px; opacity: 1; transform: none; } @starting-style { .cm-visor[open] { opacity: 0; transform: scale(0.94); } }
+.cm-visor::backdrop { background: rgb(8 20 40 / 0.86); }
+.cm-visor img { width: auto; height: auto; max-width: 94vw; max-height: calc(96svh - 76px); border-radius: 12px; animation: cm-funde 320ms ease both; }
+.cm-visor div { display: flex; gap: 10px; } .cm-visor button { width: 52px; height: 52px; display: grid; place-items: center; border: 0; border-radius: 50%; background: #ffb872; color: #14264d; cursor: pointer; } .cm-visor :focus-visible { outline-color: #fdf0d8; }
+
+.cm-caso-armado ol { list-style: none; margin: 44px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 28px 0; }
+.cm-caso-armado li { display: flex; align-items: center; } .cm-caso-armado li { flex-wrap: nowrap; } .cm-caso-armado li p { margin: 0 6px 0 0; padding: 20px 22px; max-width: 15em; border-radius: 18px; background: var(--banda); font-size: 17px; line-height: 1.4; transition: background-color 900ms ease; } .cm-caso-armado li:nth-child(even) p { background: var(--banda2); }
+.cm-caso-armado b { display: block; font-size: 20px; } .cm-caso-armado span { display: grid; justify-items: center; padding: 0 16px 0 10px; font-size: 16px; max-width: 9em; text-align: center; line-height: 1.25; }
+
+.cm-caso .cm-caso-codigo { padding-bottom: calc(7vw + 13svh); }
+.cm-caso-tec { list-style: none; margin: 36px 0 34px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 34px; font-family: var(--font-anybody), sans-serif; font-weight: 900; font-size: clamp(24px, 2.8vw, 40px); line-height: 1.15; font-variation-settings: "wdth" 72; }
+.cm-caso .cm-acciones { flex-wrap: wrap; }
+
+.cm-caso-siguiente { position: relative; margin-top: -7vw; background: var(--banda); clip-path: polygon(0 7vw, 100% 0, 100% 100%, 0 100%); transition: background-color 900ms ease; }
+.cm-caso-siguiente a { min-height: 74svh; box-sizing: border-box; padding: calc(7vw + 40px) var(--lado) 120px; display: grid; grid-template-columns: auto 1fr; align-content: center; align-items: center; gap: 12px 30px; } .cm-caso-siguiente a span { grid-column: 1 / -1; font-size: 20px; font-weight: 700; } .cm-caso-siguiente b { font-size: clamp(46px, 8.6vw, 136px); overflow-wrap: anywhere; } .cm-caso-siguiente svg { transition: transform 420ms var(--curva); }
+.cm-caso-siguiente:has(a:hover, a:focus-visible) svg { transform: translateX(16px); }
+.cm-caso-siguiente:has(a:hover, a:focus-visible) .cm-caso-sigue { --fiesta: 1; --sube-brazo: 1; }
+.cm-caso-sigue { --paso: 0; position: absolute; right: var(--lado); bottom: 0; height: 32svh; aspect-ratio: 984 / 1972; pointer-events: none; }
+
+@media (max-width: 1023px) {
+  .cm-caso-cabeza { grid-template-columns: 1fr; align-content: start; gap: 40px; min-height: 0; padding-bottom: 14vw; }
+  .cm-caso h1 { font-size: min(15vw, 110px, calc(88vw / (var(--n) * 0.58))); }
+  .cm-caso-vista { --sw: 92vw; } .cm-caso-dupla { height: 56svh; } .cm-caso-muestra { height: 27svh; }
+  .cm-caso-armado ol { flex-direction: column; align-items: flex-start; } .cm-caso-armado li { flex-direction: column; align-items: flex-start; gap: 10px; } .cm-caso-armado li p { margin: 0; max-width: none; } .cm-caso-armado span { grid-auto-flow: column; align-items: center; gap: 10px; max-width: none; padding: 6px 12px; } .cm-caso-armado svg { transform: rotate(90deg); }
+}
+@media (max-width: 767px) {
+  .cm-caso-pasos > div { --an: 74px; gap: 18px; } .cm-caso-anda { --al: 148px; } .cm-caso-via::before { width: 10px; margin-left: -5px; } .cm-caso-pasos li:nth-child(even) { margin-left: 0; }
+  .cm-caso-vistas li { height: auto; width: min(82vw, 560px); } .cm-caso-vistas li[style*="900 / 1948"] { width: 60vw; } .cm-caso-vistas ul { align-items: flex-start; }
+  .cm-caso-siguiente a { min-height: 64svh; grid-template-columns: 1fr; align-content: start; } .cm-caso-sigue { height: 22svh; bottom: 84px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cm-caso-textos > *, .cm-caso-vista, .cm-visor img { animation-name: cm-funde; animation-duration: 300ms; }
+  .cm-caso-anda { --paso: 0; } .cm-visor, .cm-visor[open] { transform: none; }
+}

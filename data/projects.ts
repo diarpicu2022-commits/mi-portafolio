@@ -82,8 +82,8 @@ const base: ProjectBase[] = [
     id: "siscan",
     name: "SISCAN",
     start: "2026-10",
-    end: "present",
-    status: "research",
+    end: "2026-12",
+    status: "complete",
     technologies: ["ESP32", "Control automático", "Flutter", "Dart"],
     links: [{ label: "App móvil", url: `${GH}/siscan-movil` }],
     // App Mobile/docs/sustentacion/img/apk-02-inicio.png (APK en un teléfono, datos de un secador de prueba).
@@ -414,12 +414,12 @@ const studies: Record<Locale, Record<string, CaseStudy>> = {
       context:
         "Proyecto IoT para invernaderos que une un nodo de campo con un ESP32, una API en la nube y un panel web.",
       challenge:
-        "Mantener estables las condiciones de un invernadero exige revisar varias variables a la vez y reaccionar a tiempo; hacerlo a mano es lento y propenso a errores.",
+        "Mantener estables las condiciones de un invernadero exige revisar varias variables a la vez y reaccionar a tiempo. Hacerlo a mano es lento y propenso a errores.",
       approach: [
-        "Firmware para ESP32-WROOM-32D con PlatformIO: lee DHT11, DHT22 y humedad de suelo; acciona bomba, ventilador, calefactor y puerta por relés; muestra el estado en una pantalla OLED SSD1306.",
+        "Firmware para ESP32-WROOM-32D con PlatformIO. Lee DHT11, DHT22 y humedad de suelo. Acciona bomba, ventilador, calefactor y puerta por relés, y muestra el estado en una pantalla OLED SSD1306.",
         "Envío de lecturas en JSON por WiFi-HTTP, con respaldo automático por Serial USB si no hay red.",
         "API REST en Java 17 y Spring Boot 3.2: Spring Security con JWT, detección de anomalías, reglas de automatización, alertas por correo con SendGrid y circuit breaker con Resilience4j.",
-        "Supabase (PostgreSQL) en producción y SQLite en desarrollo; contenedor Docker desplegado en Render.",
+        "Supabase (PostgreSQL) en producción y SQLite en desarrollo, con un contenedor Docker desplegado en Render.",
         "Panel en React 18 y TypeScript con Recharts, MapLibre, shadcn/ui, GSAP y Lenis, desplegado en Vercel con patrón Repository/Service.",
       ],
       outcome: [
@@ -443,8 +443,10 @@ const studies: Record<Locale, Record<string, CaseStudy>> = {
         "App móvil en Flutter con tokens de diseño propios y pruebas de widgets y de capturas de referencia (goldens).",
       ],
       outcome: [
-        "Investigación en curso: el sistema de control y la app móvil se desarrollan en paralelo.",
-        "Une las dos carreras: control automático de Ingeniería Electrónica y desarrollo móvil de Ingeniería de Software.",
+        "Prototipo construido y probado en campo, con un ensayo de 221 horas.",
+        "El café se secó un 12 % más rápido que al aire libre, y el pronóstico del punto de retiro bajó el error mediano de 42,6 h a 7,6 h.",
+        "Trabajo de grado Meritorio en Ingeniería Electrónica, sustentado el 5 de noviembre de 2026.",
+        "Reconocido por la Universidad de Nariño en su Gala de Interacción Social, el 9 de diciembre de 2026.",
       ],
     },
     ecos: {
@@ -513,7 +515,7 @@ const studies: Record<Locale, Record<string, CaseStudy>> = {
       approach: [
         "NestJS y TypeScript con modelo, DTO, controlador y servicio por recurso.",
         "Cinco recursos (usuarios, sensores, zonas, lecturas y alertas) con CRUD y una búsqueda propia cada uno.",
-        "Umbrales mínimos y máximos por zona; las lecturas fuera de rango generan alertas Alta o Baja.",
+        "Umbrales mínimos y máximos por zona. Las lecturas fuera de rango generan alertas Alta o Baja.",
       ],
       outcome: ["API documentada con modelo entidad-relación y ejemplos de cada endpoint."],
     },
@@ -540,7 +542,7 @@ const studies: Record<Locale, Record<string, CaseStudy>> = {
       approach: [
         "API en Spring Boot donde un proxy intercepta cada generación y comprueba cuota y límite de peticiones.",
         "Excepciones propias para cuota agotada y exceso de peticiones, y una tarea programada que reinicia el límite de peticiones cada minuto y las cuotas cada mes.",
-        "Frontend en React y Vite; backend empaquetado en Docker.",
+        "Frontend en React y Vite, y backend empaquetado en Docker.",
       ],
       outcome: ["El patrón Proxy separa la regla de negocio (cuotas) de la llamada al modelo."],
     },
@@ -567,7 +569,7 @@ const studies: Record<Locale, Record<string, CaseStudy>> = {
         "Internacionalización a cuatro idiomas.",
         "Sitio en Node, Express y EJS con Tailwind.",
       ],
-      outcome: ["Portal rediseñado con contenido auditado y cuatro idiomas."],
+      outcome: ["Propuesta de rediseño con el contenido auditado y cuatro idiomas."],
     },
     "tower-defense": {
       position: "Desarrollador de videojuegos",
@@ -591,12 +593,12 @@ const studies: Record<Locale, Record<string, CaseStudy>> = {
       role: "Full build: firmware, backend and frontend.",
       context: "IoT project for greenhouses joining an ESP32 field node, a cloud API and a web dashboard.",
       challenge:
-        "Keeping greenhouse conditions stable means watching several variables at once and reacting in time; doing it by hand is slow and error-prone.",
+        "Keeping greenhouse conditions stable means watching several variables at once and reacting in time. Doing it by hand is slow and error-prone.",
       approach: [
-        "ESP32-WROOM-32D firmware with PlatformIO: reads DHT11, DHT22 and soil moisture; drives pump, fan, heater and door through relays; shows status on an SSD1306 OLED.",
+        "ESP32-WROOM-32D firmware with PlatformIO. It reads DHT11, DHT22 and soil moisture, drives pump, fan, heater and door through relays, and shows status on an SSD1306 OLED.",
         "Readings sent as JSON over WiFi-HTTP, with automatic Serial USB fallback when offline.",
         "Java 17 + Spring Boot 3.2 REST API: Spring Security with JWT, anomaly detection, automation rules, SendGrid email alerts and a Resilience4j circuit breaker.",
-        "Supabase (PostgreSQL) in production and SQLite in development; Docker container deployed on Render.",
+        "Supabase (PostgreSQL) in production and SQLite in development, with a Docker container deployed on Render.",
         "React 18 + TypeScript dashboard with Recharts, MapLibre, shadcn/ui, GSAP and Lenis, deployed on Vercel using a Repository/Service pattern.",
       ],
       outcome: [
@@ -618,8 +620,10 @@ const studies: Record<Locale, Record<string, CaseStudy>> = {
         "Flutter mobile app with its own design tokens plus widget and golden tests.",
       ],
       outcome: [
-        "Ongoing research: the control system and the mobile app are developed in parallel.",
-        "It joins both degrees: automatic control from Electronic Engineering and mobile development from Software Engineering.",
+        "Prototype built and tested in the field, with a 221-hour trial.",
+        "The coffee dried 12 % faster than in open air, and the forecast of the removal point cut its median error from 42.6 h to 7.6 h.",
+        "Meritorious degree project in Electronic Engineering, defended on November 5, 2026.",
+        "Honored by Universidad de Nariño at its Social Interaction Gala on December 9, 2026.",
       ],
     },
     ecos: {
@@ -683,7 +687,7 @@ const studies: Record<Locale, Record<string, CaseStudy>> = {
       approach: [
         "NestJS and TypeScript with model, DTO, controller and service per resource.",
         "Five resources (users, sensors, zones, readings and alerts) with CRUD and a custom search each.",
-        "Minimum and maximum thresholds per zone; out-of-range readings raise High or Low alerts.",
+        "Minimum and maximum thresholds per zone. Out-of-range readings raise High or Low alerts.",
       ],
       outcome: ["API documented with an entity-relationship model and examples for every endpoint."],
     },
@@ -710,7 +714,7 @@ const studies: Record<Locale, Record<string, CaseStudy>> = {
       approach: [
         "Spring Boot API where a proxy intercepts every generation and checks quota and rate limit.",
         "Custom exceptions for exhausted quota and too many requests, plus a scheduled job that resets the rate limit every minute and quotas every month.",
-        "React + Vite frontend; backend packaged with Docker.",
+        "React + Vite frontend, with the backend packaged with Docker.",
       ],
       outcome: ["The Proxy pattern keeps the business rule (quotas) apart from the model call."],
     },
@@ -737,7 +741,7 @@ const studies: Record<Locale, Record<string, CaseStudy>> = {
         "Internationalization into four languages.",
         "Node, Express and EJS site with Tailwind.",
       ],
-      outcome: ["Redesigned portal with audited content in four languages."],
+      outcome: ["Redesign proposal with audited content in four languages."],
     },
     "tower-defense": {
       position: "Game developer",

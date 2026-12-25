@@ -2,6 +2,7 @@ import { DownloadSimple, EnvelopeSimple } from "@phosphor-icons/react/dist/ssr";
 import type { CSSProperties } from "react";
 
 import { BotonTema } from "@/components/camino/boton-tema";
+import { Barra } from "@/components/camino/barra";
 import { Certificados } from "@/components/camino/certificados";
 import { Contacto } from "@/components/camino/contacto";
 import { Escena } from "@/components/camino/escena";
@@ -10,18 +11,24 @@ import { clasesFuentesCamino } from "@/components/camino/fuentes";
 import { Menu } from "@/components/camino/menu";
 import { Productos } from "@/components/camino/productos";
 import { Reconocimientos } from "@/components/camino/reconocimientos";
+import { Servicios } from "@/components/camino/servicios";
 import { Tecnologias } from "@/components/camino/tecnologias";
 import { Testimonios } from "@/components/camino/testimonios";
 import { Trabajo } from "@/components/camino/trabajo";
 import { Viaje } from "@/components/camino/viaje";
+import { Vida } from "@/components/camino/vida";
 import { NOMBRE, caminoPath, textosCamino } from "@/data/camino";
 import { siteUrl } from "@/app/site-metadata";
 import { EMAIL, GITHUB_PROFILE, LINKEDIN_PROFILE, cvPath, getPortfolio, type Locale } from "@/data/portfolio";
 import "../../app/camino.css";
+import "../../app/camino-vivo.css";
 
 export function PaginaCamino({ locale }: { locale: Locale }) {
   const t = textosCamino[locale];
   const { identity, education } = getPortfolio(locale);
+  // La barra nombra también las secciones que no caben en el menú de arriba.
+  const extra: Record<string, readonly [string, string]> = t.lugares;
+  const lugares = t.secciones.flatMap((s) => (extra[s[0]] ? [s, extra[s[0]]] : [s]));
   const otro: Locale = locale === "es" ? "en" : "es";
 
   return (
@@ -92,16 +99,19 @@ export function PaginaCamino({ locale }: { locale: Locale }) {
             </div>
           </div>
         </Escena>
-        <Estudios locale={locale} />
-        <Certificados locale={locale} />
-        <Trabajo locale={locale} />
+        <Servicios locale={locale} />
         <Viaje locale={locale} />
         <Productos locale={locale} />
         <Tecnologias locale={locale} />
+        <Estudios locale={locale} />
+        <Certificados locale={locale} />
+        <Trabajo locale={locale} />
         <Reconocimientos locale={locale} />
         <Testimonios locale={locale} />
         <Contacto locale={locale} />
       </main>
+      <Barra t={{ ...t.barra, escribeme: t.escribeme }} enlaces={lugares} />
+      <Vida />
     </div>
   );
 }

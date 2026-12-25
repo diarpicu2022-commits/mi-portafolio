@@ -81,21 +81,49 @@
 .cm-mano { transform-origin: 13.4% 25.4%; animation: cm-saluda 6.5s 1.1s ease-in-out infinite; }
 /*
   Personaje por piezas. Con --paso en 0 está de pie, en 1 camina y con más corre.
-  Cada pierna gira en la cadera y en la rodilla, y el cuerpo sube y baja lo que piden las piernas.
+  Posturas, de 0 a 1: --agacha, --senta, --encoge (piernas recogidas en el aire). En grados: --torso, --cab, --hombro y --codo (brazo cercano), --hombro-l y --codo-l (brazo lejano).
+  Vida propia cuando está quieto: --aire respira, --mira mueve la cabeza, --peso cambia de pie, --gesto se acomoda la mochila, --ritmo baila con la música.
+  --brinco y --toma hacen el salto al tocarlo. --vel es el envión del scroll y --ojo la altura del puntero.
 */
 @property --salto { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --aire { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --mira { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --peso { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --gesto { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --ritmo { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --brinco { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --toma { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --patea { syntax: "<number>"; inherits: true; initial-value: 0; }
 .cm-pj, .cm-pj span { position: absolute; inset: 0; display: block; }
 .cm-pj img { transition: filter 900ms ease !important; }
 [data-tema="oscuro"] .cm-pj img { filter: brightness(0.9); }
-.cm-pj-camina { --c: calc(cos(var(--fase, 0rad)) * var(--paso, 1)); --v: calc(sin(var(--fase, 0rad)) * var(--paso, 1)); animation: cm-salta 1.9s ease-in-out infinite; }
-.cm-pj .cm-pj-tronco { transform-origin: 50% 98%; transform: translateY(calc((cos(21deg) - cos(var(--c) * 21deg)) * 45% - var(--salto) * var(--fiesta, 0) * 9%)) rotate(var(--inclina, 0deg)); }
-.cm-pj .cm-pj-lejos { transform-origin: 60% 24.3%; transform: rotate(calc((1 - var(--c)) * 13deg - var(--sube-brazo, 0) * 8deg)); }
-.cm-pj .cm-pj-brazo { transform-origin: 42.2% 25.1%; transform: rotate(calc((1 - var(--c)) * -14deg - var(--sube-brazo, 0) * 158deg)); }
-.cm-pj .cm-pj-frente { transform-origin: 55% 52.2%; transform: rotate(calc((1 - var(--c)) * 21deg - var(--salto) * var(--fiesta, 0) * 16deg)); }
-.cm-pj .cm-pj-atras { transform-origin: 47.8% 52.2%; transform: rotate(calc((1 - var(--c)) * -21deg)); }
-.cm-pj .cm-pj-frente > span { transform-origin: 63.1% 72.5%; transform: rotate(calc(max(0, -1 * var(--v)) * 52deg + var(--salto) * var(--fiesta, 0) * 46deg)); }
-.cm-pj .cm-pj-atras > span { transform-origin: 31.7% 72.5%; transform: rotate(calc(max(0, var(--v)) * 52deg + var(--salto) * var(--fiesta, 0) * 34deg)); }
-.cm-pj-camina .cm-pj-cabeza { transform-origin: 52.3% 15.7%; transform: rotate(calc(sin(var(--fase, 0rad) * 2) * var(--paso, 1) * 1.8deg - var(--sube-brazo, 0) * 7deg)); }
+.cm-pj-camina {
+  --c: calc(cos(var(--fase, 0rad)) * var(--paso, 1)); --v: calc(sin(var(--fase, 0rad)) * var(--paso, 1));
+  --quieto: clamp(0, 1 - var(--paso, 1), 1);
+  --ag: calc(min(1, var(--agacha, 0) + var(--toma) * 0.55 + var(--quieto) * (var(--ritmo) * 0.2 + max(0, var(--peso)) * 0.05) * (1 - var(--senta, 0))));
+  --en: calc(var(--encoge, 0) + var(--brinco) * 0.55);
+  --fi: calc(var(--salto) * var(--fiesta, 0));
+  --ge: calc(var(--gesto) * var(--quieto) * var(--acomoda, 1));
+  animation: cm-salta 1.9s ease-in-out infinite, cm-aire 3.4s ease-in-out infinite, cm-mira 9.5s ease-in-out infinite, cm-peso 6.3s ease-in-out infinite, cm-gesto 11s 1.5s ease-in-out infinite, cm-patea 2.2s ease-in-out infinite;
+}
+[data-musica] .cm-pj-camina { animation: cm-salta 1.9s ease-in-out infinite, cm-aire 3.4s ease-in-out infinite, cm-mira 9.5s ease-in-out infinite, cm-peso 2.86s ease-in-out infinite, cm-gesto 11s 1.5s ease-in-out infinite, cm-patea 1.43s ease-in-out infinite, cm-ritmo 0.714s ease-in-out infinite; }
+.cm-pj-camina[data-brinca] { animation: cm-aire 3.4s ease-in-out infinite, cm-mira 9.5s ease-in-out infinite, cm-brinca 900ms cubic-bezier(0.4, 0, 0.3, 1) both; }
+.cm-pj[data-fuera], .cm-pj[data-fuera] * { animation: none; }
+.cm-pj .cm-pj-tronco { transform-origin: 50% 98%; transform: translateY(calc((cos(21deg) - cos(var(--c) * 21deg)) * 45% + (2 - cos(var(--ag) * 62deg) - cos(var(--ag) * 40deg)) * 19.5% - var(--fi) * 9% - var(--brinco) * 15%)) rotate(calc(var(--inclina, 0deg) + var(--vel, 0) * 7deg + var(--peso) * var(--quieto) * 0.9deg)); }
+.cm-pj .cm-pj-alto { transform-origin: 50% 50%; transform: rotate(calc(var(--torso, 0deg) + var(--ag) * 20deg + var(--peso) * var(--quieto) * -1.4deg)) translateY(calc(var(--aire) * -0.45%)); }
+.cm-pj .cm-pj-mochila { transform-origin: 36% 22%; transform: rotate(calc(max(0, sin(var(--fase, 0rad) * 2)) * var(--paso, 1) * 3deg + var(--aire) * 0.7deg + var(--ge) * -4deg + var(--brinco) * 7deg + abs(var(--vel, 0)) * 5deg)); }
+.cm-pj :is(.cm-pj-lejos, .cm-pj-brazo) { transform-origin: 42.2% 25.1%; }
+.cm-pj .cm-pj-lejos { filter: brightness(0.88); translate: 5% 0; transform: rotate(calc((1 + var(--c)) * -14deg + var(--hombro-l, 0deg) - var(--sube-brazo, 0) * 8deg - var(--brinco) * 140deg - var(--ag) * 24deg - var(--ritmo) * 8deg)); }
+.cm-pj .cm-pj-brazo { transform: rotate(calc((1 - var(--c)) * -14deg + var(--hombro, 0deg) - var(--sube-brazo, 0) * 158deg - var(--brinco) * 150deg - var(--ag) * 24deg - var(--ge) * 14deg + var(--aire) * var(--quieto) * 1.6deg)); }
+.cm-pj :is(.cm-pj-lejos, .cm-pj-brazo) > span { transform-origin: 34.9% 39.3%; }
+.cm-pj .cm-pj-lejos > span { transform: rotate(calc(var(--codo-l, 0deg) - max(0, var(--c)) * 26deg - var(--ag) * 30deg - var(--ritmo) * 16deg)); }
+.cm-pj .cm-pj-brazo > span { transform: rotate(calc(var(--codo, 0deg) - max(0, -1 * var(--c)) * 26deg - var(--ag) * 30deg - var(--ge) * 112deg + var(--sube-brazo, 0) * var(--salto) * 24deg)); }
+.cm-pj .cm-pj-frente { transform-origin: 55% 52.2%; transform: rotate(calc((1 - var(--c)) * 21deg - var(--fi) * 16deg - var(--ag) * 62deg - var(--senta, 0) * 84deg - var(--en) * 58deg)); }
+.cm-pj .cm-pj-atras { transform-origin: 47.8% 52.2%; transform: rotate(calc((1 - var(--c)) * -21deg - var(--ag) * 56deg - var(--senta, 0) * 76deg - var(--en) * 22deg)); }
+.cm-pj .cm-pj-frente > span { transform-origin: 63.1% 72.5%; transform: rotate(calc(max(0, -1 * var(--v)) * 52deg + var(--fi) * 46deg + var(--ag) * 102deg + var(--senta, 0) * (80deg - var(--patea) * 26deg) + var(--en) * 92deg)); }
+.cm-pj .cm-pj-atras > span { transform-origin: 31.7% 72.5%; transform: rotate(calc(max(0, var(--v)) * 52deg + var(--fi) * 34deg + var(--ag) * 103.5deg + var(--senta, 0) * (50deg + var(--patea) * 26deg) + var(--en) * 70deg)); }
+.cm-pj-camina .cm-pj-cabeza { transform-origin: 52.3% 15.7%; transform: rotate(calc(sin(var(--fase, 0rad) * 2) * var(--paso, 1) * 1.8deg - var(--sube-brazo, 0) * 7deg + var(--cab, 0deg) + (var(--mira) * 7deg + var(--ojo, 0) * 9deg) * var(--quieto) - var(--ag) * 14deg + var(--ritmo) * 7deg - var(--brinco) * 8deg)); }
+.cm-pj .cm-pj-pelo { clip-path: polygon(35% 0, 78% 0, 74% 7.4%, 64% 6.4%, 52% 7.6%, 38% 9.6%); transform-origin: 52% 9%; transform: skewX(calc(var(--aire) * -3deg - var(--vel, 0) * 9deg - var(--paso, 0) * 2deg)) scaleY(calc(1 + var(--aire) * 0.02 + var(--brinco) * 0.14)); }
 .cm-pj-sentado .cm-pj-cabeza { transform-origin: 49% 29%; animation: cm-lee 7.5s ease-in-out infinite; }
 .cm-pj-teclea { transform-origin: 30% 70%; animation: cm-teclea 2.6s linear infinite; }
 .cm-pj-espalda { transform-origin: 50% 100%; transform: scaleX(-1) rotate(calc(sin(var(--t) * 180deg) * 2.4deg)); }
@@ -753,12 +781,12 @@
 /* Menú. Una fila en pantalla ancha y un panel en las demás. */
 .cm-menu a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 700; }
 .camino [id][tabindex="-1"]:focus { outline: none; }
-@media (min-width: 1200px) {
+@media (min-width: 1280px) {
   .cm-menu-boton { display: none; }
   .cm-menu { position: static; display: flex; gap: 4px; margin: 0; padding: 0; border: 0; background: none; color: inherit; overflow: visible; }
   .cm-menu a { padding: 0 11px; font-size: 16px; }
 }
-@media (max-width: 1199px) {
+@media (max-width: 1279px) {
   .cm-menu { position: fixed; inset: 0 0 auto; width: 100%; max-width: none; max-height: 100svh; box-sizing: border-box; margin: 0; padding: 84px var(--lado-m, 24px) 40px; border: 0; color: var(--titulo); background: var(--papel); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 7vw)); opacity: 0; transform: translateY(-40px); transition: opacity 260ms ease, transform 380ms var(--curva), overlay 380ms allow-discrete, display 380ms allow-discrete !important; }
   .cm-menu:popover-open { opacity: 1; transform: none; }
   @starting-style { .cm-menu:popover-open { opacity: 0; transform: translateY(-40px); } }
@@ -802,6 +830,13 @@
 @keyframes cm-saluda { 0%, 34%, 100% { transform: rotate(0); } 5%, 17%, 29% { transform: rotate(-13deg); } 11%, 23% { transform: rotate(10deg); } }
 @keyframes cm-parpadea { 0%, 96% { opacity: 0; } 97%, 99% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes cm-salta { 0%, 12%, 46%, 58%, 92%, 100% { --salto: 0; } 29%, 75% { --salto: 1; } }
+@keyframes cm-aire { 50% { --aire: 1; } }
+@keyframes cm-mira { 0%, 18%, 52%, 100% { --mira: 0; } 24%, 38% { --mira: -1; } 60%, 74% { --mira: 0.9; } 82% { --mira: -0.3; } }
+@keyframes cm-peso { 0%, 100% { --peso: -1; } 50% { --peso: 1; } }
+@keyframes cm-gesto { 0%, 62%, 100% { --gesto: 0; } 70%, 76%, 84% { --gesto: 1; } 80% { --gesto: 0.8; } }
+@keyframes cm-patea { 50% { --patea: 1; } }
+@keyframes cm-ritmo { 45% { --ritmo: 1; } }
+@keyframes cm-brinca { 0%, 100% { --toma: 0; --brinco: 0; } 20% { --toma: 1; --brinco: 0; } 32% { --toma: 0; } 50% { --brinco: 1; } 74% { --brinco: 0; --toma: 0; } 84% { --toma: 0.7; } }
 @keyframes cm-lee { 0%, 42%, 100% { transform: rotate(0); } 14%, 28% { transform: rotate(2.6deg) translateY(0.5%); } 56%, 78% { transform: rotate(-4deg) translateY(-0.7%); } }
 @keyframes cm-teclea { 0%, 10%, 20%, 30%, 40%, 50%, 100% { transform: rotate(0); } 5%, 25%, 45% { transform: rotate(-2.6deg); } 15%, 35% { transform: rotate(1.6deg); } }
 @keyframes cm-ladea { 0%, 40%, 100% { transform: rotate(0); } 12%, 28% { transform: rotate(-3.4deg); } 58%, 80% { transform: rotate(3deg); } }
@@ -855,7 +890,7 @@
   .cm-bento-uso p, .cm-bento button { animation: none; transition: none !important; }
   .cm-ema { animation: none; transform: rotate(calc((mod(var(--i), 2) - 0.5) * 2deg)); }
   .cm-titulo i, .cm-firma span, .cm-firma i, .cm-respira, .cm-rama, .cm-pie > * { animation: cm-funde 300ms ease both; }
-  .cm-pj-camina, .cm-pj-teclea, .cm-pj-sentado .cm-pj-cabeza, .cm-pj-cabeza-frente > span, .cm-mano, .cm-parpados, .cm-rama img, .cm-aire i, .cm-firma b { animation: none; }
+  .cm-pj-camina, .cm-pj-camina[data-brinca], [data-musica] .cm-pj-camina, .cm-pj-teclea, .cm-pj-sentado .cm-pj-cabeza, .cm-pj-cabeza-frente > span, .cm-mano, .cm-parpados, .cm-rama img, .cm-aire i, .cm-firma b { animation: none; }
   .cm-nitida, .cm-borrosa { transition: opacity 300ms ease !important; }
   .cm-personaje-raton, .cm-boton { transition: none; }
   .cm-tierra img { transition: opacity 300ms ease !important; }

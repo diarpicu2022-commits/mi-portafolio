@@ -35,7 +35,7 @@ export function Viaje({ locale }: { locale: Locale }) {
   };
 
   return (
-    <section ref={raiz} className="cm-viaje" aria-labelledby="cm-viaje-titulo" onFocusCapture={alEnfocar}>
+    <section ref={raiz} id="secador" className="cm-viaje" aria-labelledby="cm-viaje-titulo" onFocusCapture={alEnfocar}>
       <div className="cm-ventana">
         <div className="cm-pista">
           <div className="cm-tramo cm-t-inicio">
@@ -61,6 +61,9 @@ export function Viaje({ locale }: { locale: Locale }) {
             {letras(cafe.palabra)}
             <Foto src="/camino/foto-cafe.webp" alt={cafe.alt} ancho={1600} alto={1200} sizes="(max-width: 767px) 160vw, 90vw" acercar={h.acercar} alejar={h.alejar} />
             <div className="cm-cartela">
+              <div className="cm-en-cartela">
+                <Caminante sizes="(max-width: 767px) 80px, 130px" />
+              </div>
               <h3>{cafe.titulo}</h3>
               <p>{cafe.texto}</p>
             </div>
@@ -72,6 +75,9 @@ export function Viaje({ locale }: { locale: Locale }) {
               <div className="cm-placa">
                 <Image src="/camino/tarjeta.webp" alt={tarjeta.alt} width={1712} height={2406} sizes="(max-width: 767px) 90vw, 60vw" quality={90} />
               </div>
+            </div>
+            <div className="cm-cuelga">
+              <Caminante sizes="(max-width: 767px) 80px, 140px" />
             </div>
             <div className="cm-t-texto">
               <h3>{tarjeta.titulo}</h3>
@@ -91,6 +97,9 @@ export function Viaje({ locale }: { locale: Locale }) {
             {letras(gabinete.palabra)}
             <Foto src="/camino/foto-gabinete.webp" alt={gabinete.alt} ancho={1800} alto={2940} sizes="(max-width: 767px) 110vw, 60vw" acercar={h.acercar} alejar={h.alejar} />
             <div className="cm-cartela">
+              <div className="cm-senala">
+                <Caminante sizes="(max-width: 767px) 90px, 220px" />
+              </div>
               <h3>{gabinete.titulo}</h3>
               <p>{gabinete.texto}</p>
             </div>

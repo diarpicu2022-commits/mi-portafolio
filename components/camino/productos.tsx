@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react";
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
-import { DeEspaldas } from "@/components/camino/personaje";
+import { Caminante, DeEspaldas } from "@/components/camino/personaje";
 import { useAvance } from "@/components/camino/use-avance";
 import { textosCamino } from "@/data/camino";
 import type { Locale } from "@/data/portfolio";
@@ -119,12 +119,17 @@ export function Productos({ locale }: { locale: Locale }) {
               </div>
             </article>
           ))}
-          <div className="cm-mirando" aria-hidden="true">
-            <DeEspaldas sizes="(max-width: 767px) 80px, 180px" />
+          <div className="cm-mirando" data-pose={activa % 2 ? "espalda" : "senala"} aria-hidden="true">
+            <div className="cm-mirando-espalda">
+              <DeEspaldas sizes="(max-width: 767px) 80px, 180px" />
+            </div>
+            <div className="cm-mirando-anda">
+              <Caminante sizes="(max-width: 767px) 130px, 280px" />
+            </div>
           </div>
         </div>
       </section>
-      <section className="cm-otros" aria-labelledby="cm-otros-titulo">
+      <section data-seccion="productos" className="cm-otros" aria-labelledby="cm-otros-titulo">
         <h2 id="cm-otros-titulo">{t.otrosTitulo}</h2>
         <ul>
           {t.otros.map(([id, nombre, que]) => (
@@ -136,6 +141,9 @@ export function Productos({ locale }: { locale: Locale }) {
             </li>
           ))}
         </ul>
+        <div className="cm-salta-otros">
+          <Caminante sizes="(max-width: 767px) 90px, 150px" />
+        </div>
       </section>
     </>
   );

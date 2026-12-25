@@ -18,12 +18,21 @@ function Pieza({ n, sizes, className, siempre }: { n: string; sizes: string; cla
   );
 }
 
-/** Camina, corre y levanta el brazo. */
+function Brazo({ lado, sizes }: { lado: "lejos" | "brazo"; sizes: string }) {
+  return (
+    <span className={`cm-pj-${lado}`}>
+      <Pieza n="c-brazo-alto" sizes={sizes} />
+      <span><Pieza n="c-brazo-bajo" sizes={sizes} /></span>
+    </span>
+  );
+}
+
+/** Camina, corre, salta, se agacha, se sienta, se cuelga y señala. La postura la ponen las variables del contenedor. */
 export function Caminante({ sizes }: { sizes: string }) {
   return (
-    <span className="cm-pj cm-pj-camina" aria-hidden="true">
+    <span className="cm-pj cm-pj-camina" data-fuera="" aria-hidden="true">
       <span className="cm-pj-tronco">
-        <span className="cm-pj-lejos"><Pieza n="c-lejos" sizes={sizes} /></span>
+        <span className="cm-pj-alto"><Brazo lado="lejos" sizes={sizes} /></span>
         <span className="cm-pj-atras">
           <Pieza n="c-atras-muslo" sizes={sizes} />
           <span><Pieza n="c-atras-pie" sizes={sizes} /></span>
@@ -33,12 +42,16 @@ export function Caminante({ sizes }: { sizes: string }) {
           <Pieza n="c-frente-muslo" sizes={sizes} />
           <span><Pieza n="c-frente-pie" sizes={sizes} /></span>
         </span>
-        <Pieza n="c-torso" sizes={sizes} />
-        <span className="cm-pj-cabeza">
-          <Pieza n="c-cabeza" sizes={sizes} />
-          <Pieza n="c-parpado" sizes={sizes} className="cm-parpados" />
+        <span className="cm-pj-alto">
+          <Pieza n="c-mochila" sizes={sizes} className="cm-pj-mochila" />
+          <Pieza n="c-pecho" sizes={sizes} />
+          <span className="cm-pj-cabeza">
+            <Pieza n="c-cabeza" sizes={sizes} />
+            <Pieza n="c-cabeza" sizes={sizes} className="cm-pj-pelo" />
+            <Pieza n="c-parpado" sizes={sizes} className="cm-parpados" />
+          </span>
+          <Brazo lado="brazo" sizes={sizes} />
         </span>
-        <span className="cm-pj-brazo"><Pieza n="c-brazo" sizes={sizes} /></span>
       </span>
     </span>
   );
@@ -47,7 +60,7 @@ export function Caminante({ sizes }: { sizes: string }) {
 /** Escribe en el portátil, mira la pantalla y levanta la cabeza. */
 export function Sentado({ sizes }: { sizes: string }) {
   return (
-    <span className="cm-pj cm-pj-sentado" aria-hidden="true">
+    <span className="cm-pj cm-pj-sentado" data-fuera="" aria-hidden="true">
       <Pieza n="p-cuerpo" sizes={sizes} />
       <span className="cm-pj-teclea"><Pieza n="p-mano" sizes={sizes} /></span>
       <span className="cm-pj-cabeza">
@@ -61,7 +74,7 @@ export function Sentado({ sizes }: { sizes: string }) {
 /** De espaldas. Voltea la cabeza hacia cada pantalla que llega. */
 export function DeEspaldas({ sizes }: { sizes: string }) {
   return (
-    <span className="cm-pj cm-pj-espalda" aria-hidden="true">
+    <span className="cm-pj cm-pj-espalda" data-fuera="" aria-hidden="true">
       <Pieza n="e-cuerpo" sizes={sizes} />
       <span className="cm-pj-cabeza">
         <Pieza n="e-cabeza" sizes={sizes} />

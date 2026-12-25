@@ -4,6 +4,7 @@ import { LinkedinLogo } from "@phosphor-icons/react";
 import Image from "next/image";
 import { useRef, type CSSProperties } from "react";
 
+import { Caminante } from "@/components/camino/personaje";
 import { useAvance } from "@/components/camino/use-avance";
 import { textosCamino } from "@/data/camino";
 import { getPortfolio, type Locale } from "@/data/portfolio";
@@ -52,6 +53,9 @@ export function Testimonios({ locale }: { locale: Locale }) {
   return (
     <section id="testimonios" style={{ backgroundColor: "var(--durazno)" }} className="cm-testimonios" aria-labelledby="cm-testimonios-titulo">
       <h2 id="cm-testimonios-titulo">{textosCamino[locale].testimonios.titulo}</h2>
+      <div className="cm-tras-biombo">
+        <Caminante sizes="(max-width: 767px) 110px, 150px" />
+      </div>
       <ul className="cm-biombo">
         {getPortfolio(locale).testimonials.filter((t) => !t.pending).map((t, i) => (
           <Hoja key={t.author} t={t} i={i} />

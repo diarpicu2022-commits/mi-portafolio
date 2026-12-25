@@ -18,7 +18,18 @@ export const textosCamino = {
     salto: "Saltar al contenido",
     nav: "Principal",
     menu: "Abrir el menú de secciones",
-    secciones: [["estudios", "Estudios"], ["trabajo", "Trabajo"], ["productos", "Proyectos"], ["tecnologias", "Tecnologías"], ["reconocimientos", "Reconocimientos"], ["contacto", "Contacto"]],
+    lugares: { servicios: ["secador", "Secador"], estudios: ["certificados", "Cursos"], reconocimientos: ["testimonios", "Testimonios"] },
+    barra: { barra: "Música, menú y correo", musica: "Música", callar: "Silenciar", menu: "Secciones", fallo: "No cargó. Reintentar" },
+    servicios: {
+      titulo: "Qué puedo hacer por ti",
+      ejemplos: "Ejemplos",
+      lista: [
+        { nombre: "Páginas y aplicaciones", texto: "Diseño y programo páginas web y aplicaciones para Android, desde la idea hasta dejarlas funcionando.", ejemplos: [["notascan", "NotaScan"], ["campuswatch", "CampusWatch"]] },
+        { nombre: "Electrónica con sensores", texto: "Diseño la tarjeta, la programo y la conecto a una aplicación para que veas los datos.", ejemplos: [["siscan", "Secador de café"]] },
+        { nombre: "Video y gráficos", texto: "Edito videos y hago cabezotes, plantillas y piezas para pantallas.", ejemplos: [["#trabajo", "Chaski y Pasto Noticias"]] },
+      ],
+    },
+    secciones: [["servicios", "Servicios"], ["productos", "Proyectos"], ["tecnologias", "Tecnologías"], ["estudios", "Estudios"], ["trabajo", "Trabajo"], ["reconocimientos", "Reconocimientos"], ["contacto", "Contacto"]],
     contacto: {
       titulo: "Escríbeme",
       texto: "Vivo en Pasto, Colombia. En mis proyectos junto electrónica y software.",
@@ -123,7 +134,18 @@ export const textosCamino = {
     salto: "Skip to content",
     nav: "Main",
     menu: "Open the section menu",
-    secciones: [["estudios", "Studies"], ["trabajo", "Work"], ["productos", "Projects"], ["tecnologias", "Skills"], ["reconocimientos", "Awards"], ["contacto", "Contact"]],
+    lugares: { servicios: ["secador", "Dryer"], estudios: ["certificados", "Courses"], reconocimientos: ["testimonios", "Testimonials"] },
+    barra: { barra: "Music, menu and email", musica: "Music", callar: "Mute", menu: "Sections", fallo: "It didn't load. Retry" },
+    servicios: {
+      titulo: "What I can do for you",
+      ejemplos: "Examples",
+      lista: [
+        { nombre: "Websites and apps", texto: "I design and code websites and Android apps, from the idea until they are up and running.", ejemplos: [["notascan", "NotaScan"], ["campuswatch", "CampusWatch"]] },
+        { nombre: "Electronics with sensors", texto: "I design the board, program it and connect it to an app so you can see the data.", ejemplos: [["siscan", "Coffee dryer"]] },
+        { nombre: "Video and graphics", texto: "I edit videos and make openings, templates and pieces for screens.", ejemplos: [["#trabajo", "Chaski and Pasto Noticias"]] },
+      ],
+    },
+    secciones: [["servicios", "Services"], ["productos", "Projects"], ["tecnologias", "Skills"], ["estudios", "Studies"], ["trabajo", "Work"], ["reconocimientos", "Awards"], ["contacto", "Contact"]],
     contacto: {
       titulo: "Write to me",
       texto: "I live in Pasto, Colombia. My projects bring electronics and software together.",

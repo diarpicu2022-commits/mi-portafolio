@@ -1,0 +1,166 @@
+/* Personaje más activo, servicios, barra y música (anexo 2026-12-23, §19). Se carga después de camino.css. */
+
+/* Tramos más cortos. Lo que se cuenta es lo mismo, con menos pantallas de por medio. */
+.cm-portada { height: 160svh; }
+.cm-estudios { height: 350svh; }
+.cm-trabajo { height: 370svh; }
+.cm-viaje { height: calc(100svh + var(--d) * 0.82vw); }
+.cm-productos { height: 610svh; }
+.cm-mirador { --sube: clamp(0, (var(--p) + 0.2) / 0.32, 1); --h0: clamp(0, var(--p) / 0.1, 1); --h1: clamp(0, (var(--p) - 0.36) / 0.14, 1); --h2: clamp(0, (var(--p) - 0.66) / 0.14, 1); height: 300svh; }
+
+/* Todos los que acompañan una sección usan este marco. --al es el alto. */
+.cm-tras-noren, .cm-en-vara, .cm-tras-biombo, .cm-en-cartela, .cm-cuelga, .cm-senala, .cm-salta-otros { --paso: 0; position: absolute; height: var(--al); aspect-ratio: 984 / 1972; pointer-events: none; }
+
+/* Los que aún no se ven esperan quietos. Vida les quita la marca cuando entran en pantalla. */
+.cm-tras-biombo:has([data-fuera]), .cm-cuelga:has([data-fuera]) { animation-play-state: paused !important; }
+
+/* Portada. Lo tocan y salta. */
+.cm-personaje-raton[data-brinca] { animation: cm-brinco-entero 900ms cubic-bezier(0.4, 0, 0.3, 1) both; transform-origin: 50% 100%; }
+@keyframes cm-brinco-entero { 0%, 100% { transform: none; } 20% { transform: scale(1.03, 0.95); } 50% { transform: translateY(-9%) scale(0.985, 1.02); } 78% { transform: scale(1.02, 0.97); } }
+
+/* Servicios. El noren es una tela por servicio colgada de una vara. Las telas llevan ojales y se mecen. */
+.cm-servicios { --p: 0; --u: clamp(0, (var(--p) - 0.28) / 0.6, 1); --al: min(58svh, 40vw); position: relative; z-index: 1; margin-top: -7vw; padding: calc(7vw + 10svh) max(clamp(20px, 4vw, 56px), calc(50vw - 664px)) calc(7vw + 24svh); background: var(--papel); clip-path: polygon(0 7vw, 100% 0, 100% 100%, 0 100%); transition: background-color 900ms ease !important; }
+.cm-servicios h2 { font-size: min(7.4vw, 112px); line-height: 0.86; font-variation-settings: "wdth" 72; text-wrap: balance; }
+.cm-noren { position: relative; margin-top: 6svh; container-type: inline-size; }
+.cm-noren::before { content: ""; position: absolute; left: -100vw; right: -100vw; top: 0; height: 14px; background: var(--titulo); }
+.cm-noren ul { position: relative; list-style: none; margin: 0; padding: 0 calc(var(--al) / 2 + 12px) 0 0; display: grid; grid-template-columns: 1.16fr 1fr 1fr; gap: 10px; }
+.cm-noren li { display: grid; padding-top: 24px; transform-origin: 50% 0; animation: cm-tela calc(4.6s + var(--i) * 0.6s) ease-in-out calc(var(--i) * -1.7s) infinite alternate; }
+@keyframes cm-tela { from { transform: skewX(-1.1deg); } to { transform: skewX(1.3deg) scaleY(1.006); } }
+.cm-tela { --fondo: #14264d; --letra: #fdf0d8; position: relative; min-height: 52svh; box-sizing: border-box; padding: 34px 28px 30px; display: flex; flex-direction: column; background: var(--fondo); color: var(--letra); transition: background-color 900ms ease, color 900ms ease !important; }
+.cm-tela::before { content: ""; position: absolute; left: 0; right: 0; top: -30px; height: 31px; background: repeating-linear-gradient(90deg, var(--fondo) 0 36px, transparent 36px 62px); }
+.cm-noren li:nth-child(2) .cm-tela { --fondo: #ffb872; --letra: #14264d; } .cm-noren li:nth-child(3) .cm-tela { --fondo: #7dc0bd; --letra: #14264d; }
+[data-tema="oscuro"] .cm-noren li:nth-child(1) .cm-tela { --fondo: #fdf0d8; --letra: #14264d; }
+.cm-emblema { width: clamp(84px, 9vw, 136px); height: auto; margin-bottom: auto; }
+.cm-tela h3 { margin-top: 26px; font-size: clamp(30px, 2.9vw, 44px); line-height: 0.92; font-variation-settings: "wdth" 72; text-wrap: balance; overflow-wrap: break-word; }
+.cm-tela p { margin-top: 14px; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.45; }
+.cm-tela .cm-ejemplos { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; }
+.cm-ejemplos span { flex-basis: 100%; font-weight: 700; }
+.cm-ejemplos a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.cm-tela :focus-visible { outline-color: currentColor; }
+/* Pasa por detrás de las telas, se le ven las piernas, sale por la derecha y las muestra. */
+.cm-tras-noren { --muestra: clamp(0, (var(--p) - 0.88) / 0.08, 1); --fase: calc(var(--u) * 31.4rad); --paso: clamp(0, (1 - var(--u)) * 16, 1); --hombro: calc(var(--muestra) * -82deg); --codo: calc(var(--muestra) * -14deg); --acomoda: calc(1 - var(--muestra)); left: 0; bottom: -17svh; transform: translate3d(calc(var(--u) * (100cqi - 100%)), 0, 0) scaleX(calc(1 - 2 * var(--muestra))); }
+
+/* Cursos. Está sentado en la vara y balancea los pies. */
+.cm-vara { --al: clamp(150px, 25svh, 220px); position: relative; margin-top: calc(var(--al) * 0.5 + 10px); }
+.cm-certificados .cm-vara ul { margin-top: 0; }
+.cm-en-vara { --senta: 1; --hombro: 16deg; --codo: -22deg; --hombro-l: 6deg; z-index: 2; right: 3%; top: calc(var(--al) * -0.552); }
+
+/* Secador. Se agacha a mirar el grano, se cuelga junto a la tarjeta y muestra el gabinete. */
+.cm-en-cartela { --al: 26svh; --agacha: 1; --cab: 14deg; right: 26px; bottom: calc(100% - 0.4svh); transform: scaleX(-1); }
+.cm-t-tarjeta .cm-cuelga { --al: 25svh; --hombro: -168deg; --hombro-l: -160deg; --encoge: 0.16; --acomoda: 0; right: 9vw; top: 1.5svh; transform-origin: 46% 0; animation: cm-columpia 3.1s ease-in-out infinite alternate; }
+@keyframes cm-columpia { from { transform: rotate(-9deg); --encoge: 0.02; } to { transform: rotate(9deg); --encoge: 0.34; } }
+.cm-t-gabinete .cm-senala { --al: 42svh; --llega: clamp(0, (var(--q) - 0.22) / 0.2, 1); --paso: clamp(0, (1 - var(--llega)) * 9, 1); --fase: calc(var(--llega) * 9.42rad); --hombro: calc(clamp(0, (var(--llega) - 0.85) * 7, 1) * -96deg); --acomoda: 0; right: 24px; bottom: calc(100% - 6px); transform: translate3d(calc((1 - var(--llega)) * 18vw), 0, 0) scaleX(-1); }
+
+/* Productos. Mientras la sala gira, camina. Cuando para, mira la pantalla de espaldas o la señala. */
+.cm-mirando { --f: calc(var(--t) - round(nearest, var(--t), 1)); --mov: clamp(0, max(var(--f), var(--f) * -1) * 7, 1); --turno: 0; --es: 0; transition: --es 420ms ease; }
+@property --es { syntax: "<number>"; inherits: true; initial-value: 0; }
+.cm-mirando[data-pose="senala"] { --es: 1; }
+.cm-mirando > div { position: absolute; inset: 0; }
+.cm-mirando .cm-mirando-espalda { --vuelta: max(var(--mov), var(--es)); opacity: clamp(0, (0.5 - var(--vuelta)) * 999, 1); transform: scaleX(clamp(0.05, 1 - var(--vuelta) * 1.9, 1)); }
+.cm-mirando .cm-mirando-anda { --vuelta: max(var(--mov), var(--es)); --quien: calc((1 - var(--mov)) * var(--es)); --paso: calc(var(--mov) * 1.15); --fase: calc(var(--t) * 18.85rad); --hombro: calc(var(--quien) * -88deg); --codo: calc(var(--quien) * -10deg); --acomoda: calc(1 - var(--quien)); inset: 0 auto 0 50%; height: 100%; aspect-ratio: 984 / 1972; translate: -50% 0; opacity: clamp(0, (var(--vuelta) - 0.5) * 999, 1); transform: scaleX(calc((1 - 2 * var(--quien)) * clamp(0.05, var(--vuelta) * 2 - 1, 1))); }
+.cm-pj-espalda { animation: cm-aire 3.4s ease-in-out infinite, cm-mira 9.5s ease-in-out infinite, cm-peso 6.3s ease-in-out infinite; transform: scaleX(-1) translateY(calc(var(--brinco) * -9%)) rotate(calc(sin(var(--t) * 180deg) * 2.4deg + var(--peso) * 1.1deg + var(--vel, 0) * -4deg)) scaleY(calc(1 + var(--aire) * 0.006 - var(--toma) * 0.05 - var(--ritmo) * 0.018)); }
+[data-musica] .cm-pj-espalda { animation: cm-aire 3.4s ease-in-out infinite, cm-mira 9.5s ease-in-out infinite, cm-peso 1.43s ease-in-out infinite, cm-ritmo 0.714s ease-in-out infinite; }
+.cm-pj-espalda[data-brinca] { animation: cm-brinca 900ms cubic-bezier(0.4, 0, 0.3, 1) both; }
+.cm-pj-espalda .cm-pj-cabeza { transform: rotate(calc(sin(var(--t) * 360deg) * 7deg + var(--mira) * 6deg + var(--ojo, 0) * 5deg + var(--ritmo) * 4deg)); }
+
+/* También hice. Salta cuando el puntero o el teclado se paran en un proyecto. */
+.cm-salta-otros { --al: 27svh; right: max(clamp(20px, 4vw, 56px), calc(50vw - 664px)); bottom: 1vw; transform: scaleX(-1); }
+.cm-otros:has(a:hover, a:focus-visible) .cm-salta-otros { --fiesta: 1; --sube-brazo: 1; }
+
+/* Estudios. Brinca de un tomo al siguiente. */
+.cm-tomos .cm-andante { --f: calc(var(--t) - round(nearest, var(--t), 1)); --aireado: max(0, 1 - 4 * (0.5 - max(var(--f), var(--f) * -1))); --encoge: calc(var(--aireado) * 0.9); --hombro: calc(var(--aireado) * -110deg); --hombro-l: calc(var(--aireado) * -80deg); }
+.cm-tomos .cm-andante .cm-pj { translate: 0 calc(var(--aireado) * -16%); }
+
+/* Trabajo. Corre entre viñetas, salta la línea que las separa, muestra las plantillas y se agacha a ver el sensor. */
+.cm-andante-p { --s1: calc(4 * var(--t1) * (1 - var(--t1))); --s2: calc(4 * var(--t2) * (1 - var(--t2))); --hay: clamp(0, (var(--s1) + var(--s2)) * 3, 1); --paso: calc(var(--hay) * 1.35); --inclina: calc(var(--hay) * 6deg); --encoge: calc((var(--s1) + var(--s2)) * 0.5); --dos: calc(clamp(0, (var(--t1) - 0.9) * 10, 1) * clamp(0, (0.1 - var(--t2)) * 10, 1)); --hombro: calc(var(--dos) * -98deg); --agacha: clamp(0, (var(--t2) - 0.9) * 10, 1); --acomoda: calc(1 - var(--dos)); height: 27svh; }
+.cm-andante-p .cm-pj { translate: 0 calc((var(--s1) + var(--s2)) * -17%); }
+
+/* Entrada de Trabajo. Cruza corriendo por debajo del título. */
+.cm-t-titulo { padding-bottom: calc(27svh + 20px); }
+.cm-cruza { --p: 0; --al: 25svh; --fase: calc(var(--p) * 44rad); --paso: 1.4; --inclina: 7deg; --salto-c: calc(4 * clamp(0, (var(--p) - 0.42) / 0.16, 1) * (1 - clamp(0, (var(--p) - 0.42) / 0.16, 1))); --encoge: calc(var(--salto-c) * 0.7); position: absolute; left: 0; right: 0; bottom: 0; height: var(--al); pointer-events: none; }
+.cm-cruza > div { position: absolute; bottom: 0; left: -20vw; height: 100%; aspect-ratio: 984 / 1972; transform: translate3d(calc(var(--p) * 128vw), calc(var(--salto-c) * -26%), 0); }
+
+/* Testimonios. Se asoma por detrás del biombo, mira y se vuelve a esconder. */
+.cm-testimonios { isolation: isolate; }
+.cm-biombo { position: relative; z-index: 1; }
+.cm-tras-biombo { --al: clamp(230px, 38svh, 330px); --sube-brazo: 0.86; --fiesta: 0.4; left: 50%; margin-top: calc(7svh - var(--al) * 0.38); animation: cm-asoma-biombo 9s ease-in-out infinite; }
+@keyframes cm-asoma-biombo { 0%, 100% { transform: translateY(44%) scaleX(-1); --sube-brazo: 0; } 14% { transform: translateY(18%) scaleX(-1); --sube-brazo: 0; } 26%, 74% { transform: translateY(0) scaleX(-1); --sube-brazo: 0.86; } 88% { transform: translateY(20%) scaleX(-1); --sube-brazo: 0; } }
+@property --sube-brazo { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --encoge { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+/* Contacto. Llega corriendo, frena y señala el poste. */
+.cm-corre { --llego: clamp(0, (var(--p) - 0.88) / 0.08, 1); --hombro: calc(var(--llego) * -100deg); --acomoda: calc(1 - var(--llego)); --torso: calc(clamp(0, (var(--p) - 0.78) / 0.08, 1) * clamp(0, (0.96 - var(--p)) / 0.08, 1) * -9deg); }
+
+/* La línea que dice dónde usé cada tecnología queda por encima de la barra. */
+.cm-bento .cm-bento-uso { bottom: 78px; }
+
+/* Barra. En la portada solo está la música. Después entran el menú y el correo a los lados. */
+.cm-barra { --bg: #14264d; --bt: #fdf0d8; position: fixed; z-index: 3; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; transform: translateX(-50%); transition: transform 500ms var(--curva); }
+[data-tema="oscuro"] .cm-barra { --bg: #fdf0d8; --bt: #14264d; }
+.cm-barra > * { min-height: 52px; box-sizing: border-box; padding: 0 20px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 0; border-radius: 999px; background: var(--bg); color: var(--bt); font-weight: 700; font-size: 17px; white-space: nowrap; cursor: pointer; box-shadow: 0 8px 22px rgb(10 25 55 / 0.26); transition: transform 420ms var(--curva), opacity 260ms ease, background-color 900ms ease, color 900ms ease !important; }
+.cm-barra-lugar { justify-self: end; } .cm-barra-lugar span { animation: cm-funde 320ms ease both; }
+.cm-barra .cm-barra-correo { justify-self: start; background: #ffb872; color: #14264d; }
+.cm-barra:not([data-lugar="camino"]) .cm-barra-lugar { opacity: 0; transform: translateX(60%) scale(0.7); pointer-events: none; }
+.cm-barra:not([data-lugar="camino"]) .cm-barra-correo { opacity: 0; transform: translateX(-60%) scale(0.7); pointer-events: none; }
+.cm-barra > :active { transform: scale(0.96); }
+@media (hover: hover) { .cm-barra[data-lugar="camino"] > :hover, .cm-barra-musica:hover { transform: translateY(-3px); } }
+.cm-barra-musica { display: grid !important; grid-template-columns: 22px auto; } .cm-barra-musica svg { grid-area: 1 / 1; transition: transform 500ms var(--curva), opacity 260ms ease !important; } .cm-barra-musica span { grid-area: 1 / 2; min-width: 4.6em; text-align: center; }
+.cm-barra-musica svg:nth-of-type(2), .cm-barra-musica[aria-pressed="true"] svg:nth-of-type(1) { opacity: 0; transform: rotate(-50deg) scale(0.5); }
+.cm-barra-musica[aria-pressed="true"] svg:nth-of-type(2) { opacity: 1; transform: none; }
+.cm-barra-musica[aria-busy="true"] svg:first-of-type { animation: cm-nota 700ms ease-in-out infinite alternate; }
+@keyframes cm-nota { to { transform: translateY(-5px) rotate(10deg); } }
+.cm-barra-panel { position: fixed; inset: auto 0 82px; width: min(560px, calc(100vw - 32px)); max-height: calc(100svh - 120px); overflow: auto; box-sizing: border-box; margin: 0 auto; padding: 22px 28px; border: 0; border-radius: 26px; background: var(--papel); color: var(--titulo); box-shadow: 0 24px 60px rgb(10 25 55 / 0.34); opacity: 0; transform: translateY(30px); transition: opacity 240ms ease, transform 420ms var(--curva), overlay 420ms allow-discrete, display 420ms allow-discrete !important; }
+.cm-barra-panel:popover-open { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; opacity: 1; transform: none; }
+@starting-style { .cm-barra-panel:popover-open { opacity: 0; transform: translateY(30px); } }
+.cm-barra-panel a { min-height: 58px; display: flex; align-items: center; font-family: var(--font-anybody), sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(22px, 5.4vw, 30px); line-height: 1; font-variation-settings: "wdth" 66; }
+.cm-barra-panel a[aria-current] { text-decoration: underline; text-decoration-thickness: 5px; text-underline-offset: 6px; }
+
+@media (max-width: 1023px) {
+  .cm-servicios { --al: 210px; padding-bottom: calc(7vw + 270px); }
+  .cm-noren ul { padding-right: 0; grid-template-columns: 1fr; gap: 26px; }
+  .cm-tela { min-height: 0; padding: 30px 24px 22px; }
+  .cm-tela h3 { font-size: clamp(32px, 9vw, 46px); }
+  .cm-emblema { width: 84px; margin: 0; }
+  .cm-tras-noren { bottom: calc(var(--al) * -1 - 26px); }
+  .cm-noren::after { content: ""; }
+}
+@media (min-width: 640px) and (max-width: 1023px) { .cm-tela { display: grid; grid-template-columns: 110px 1fr; gap: 0 24px; } .cm-tela > * { grid-column: 2; } .cm-tela .cm-emblema { grid-column: 1; grid-row: 1 / 4; } .cm-tela h3 { margin-top: 0; } }
+@media (max-width: 767px) {
+  .cm-vara { --al: 164px; }
+  .cm-tomos .cm-andante { height: 13svh; } .cm-tomos .cm-andante .cm-pj { translate: 0 calc(var(--aireado) * -8%); }
+  .cm-mirando { height: 25svh; }
+  .cm-barra > * { padding: 0 18px; } .cm-barra-lugar, .cm-barra-musica { width: 52px; padding: 0 !important; justify-content: center; }
+  .cm-barra-lugar span, .cm-barra-musica:not(:has(span:empty)) span { position: absolute; width: 1px; height: 1px; min-width: 0; overflow: hidden; clip-path: inset(50%); }
+  .cm-barra-musica { grid-template-columns: 22px; }
+  .cm-en-cartela { --al: 21svh; }
+  .cm-t-tarjeta .cm-cuelga { --al: 18svh; right: 12vw; }
+  .cm-t-gabinete .cm-senala { --al: 24svh; }
+  .cm-salta-otros { --al: 150px; }
+  /* Las pestañas de Trabajo suben para que la barra no tape la de más abajo. */
+  .cm-trabajo { --s: 8svh; --libre: 66px; }
+  .cm-panel-1 { transform: translate3d(0, calc(100svh - var(--libre) - 2 * var(--s) - var(--t1) * (100svh - var(--libre) - 3 * var(--s))), 0); }
+  .cm-panel-2 { transform: translate3d(0, calc(100svh - var(--libre) - var(--s) - var(--t2) * (100svh - var(--libre) - 3 * var(--s))), 0); }
+  .cm-panel-dentro { height: calc(100svh - var(--libre) - 3 * var(--s)); }
+  .cm-otros { padding-bottom: calc(14svh + 90px); }
+  .cm-tras-biombo { --al: 210px; left: auto; right: 26px; margin-top: calc(7svh + 74px - var(--al) * 0.38); } .cm-testimonios .cm-biombo { margin-top: calc(7svh + 74px); }
+  .cm-servicios h2 { font-size: 12.6vw; }
+  .cm-barra[data-lugar="portada"] .cm-barra-musica { transform: translate(calc(50vw - 10px), -206px); }
+  .cm-barra[data-lugar="final"] .cm-barra-musica { transform: translate(calc(50vw - 10px), 0); }
+  .cm-t-cafe .cm-cartela, .cm-t-gabinete .cm-cartela { bottom: max(7svh, 84px); }
+  .cm-t-tarjeta .cm-t-texto, .cm-t-app .cm-t-texto { bottom: 80px; }
+}
+
+@media (prefers-reduced-motion: reduce), (scripting: none), (max-height: 480px) {
+  .cm-portada, .cm-estudios, .cm-trabajo, .cm-viaje, .cm-productos, .cm-mirador { height: auto; }
+  .cm-servicios { --p: 1; }
+  .cm-t-gabinete .cm-senala { --llega: 1; }
+  .cm-andante-p, .cm-cruza { display: none; }
+  .cm-panel-1, .cm-panel-2 { transform: none; }
+  .cm-t-titulo { padding-bottom: 9svh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cm-noren li, .cm-t-tarjeta .cm-cuelga, .cm-tras-biombo, .cm-pj-espalda, .cm-personaje-raton[data-brinca], .cm-barra-musica svg { animation: none !important; }
+  .cm-tras-biombo { transform: scaleX(-1); }
+  .cm-barra, .cm-barra > *, .cm-barra-panel { transition: opacity 300ms ease !important; }
+}
+@media (scripting: none) { .cm-barra { display: none; } }

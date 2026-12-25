@@ -76,14 +76,14 @@ test("unknown pages show the themed 404 and social image exists", async ({ page,
   expect(image.headers()["content-type"]).toContain("image/png");
 });
 
-test("case studies are reachable from the project list and keep the language", async ({ page, isMobile }) => {
+test("case studies are reachable from the project list and keep the language", async ({ page }) => {
   await page.goto("/clasico");
   await page.waitForLoadState("networkidle");
   // AgroPulse va en el abanico de cartas ilustradas.
   await page.locator("#proyecto-agropulse").getByRole("link", { name: "Ver caso de estudio: AgroPulse" }).click();
   await expect(page).toHaveURL(/\/proyectos\/agropulse$/);
   await expect(page.getByRole("heading", { level: 1, name: "AgroPulse" })).toBeVisible();
-  await (await enlaceNav(page, "English", isMobile)).click();
+  await page.getByRole("link", { name: "English" }).click();
   await expect(page).toHaveURL(/\/en\/projects\/agropulse$/);
   await expect(page.getByRole("heading", { name: "The challenge" })).toBeVisible();
   await page.getByRole("navigation", { name: "Next project" }).getByRole("link").click();
@@ -331,7 +331,7 @@ test("theme selector targets are at least 44 px and English labels work", async 
 
 test("the header stays on one line at 1024 px with the theme selector", async ({ browser }) => {
   const page = await browser.newPage({ viewport: { width: 1024, height: 800 } });
-  for (const ruta of ["/clasico", "/en/classic", "/proyectos/siscan"]) {
+  for (const ruta of ["/clasico", "/en/classic"]) {
     await page.goto(ruta);
     const medida = await page.evaluate(() => {
       const fila = document.querySelector(".nav-ed nav > div") as HTMLElement;

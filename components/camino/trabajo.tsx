@@ -15,6 +15,8 @@ const paradas = [0.06, 0.49, 0.96];
 export function Trabajo({ locale }: { locale: Locale }) {
   const raiz = useRef<HTMLElement>(null);
   useAvance(raiz);
+  const cruce = useRef<HTMLDivElement>(null);
+  useAvance(cruce, ["start end", "end start"]);
   const [activa, setActiva] = useState(-1);
   const t = textosCamino[locale].trabajo;
   const [tv, pn, gob] = t.sitios;
@@ -62,8 +64,13 @@ export function Trabajo({ locale }: { locale: Locale }) {
             <span key={l}>{l} </span>
           ))}
         </h2>
+        <div ref={cruce} className="cm-cruza" aria-hidden="true">
+          <div>
+            <Caminante sizes="(max-width: 767px) 110px, 140px" />
+          </div>
+        </div>
       </div>
-      <section ref={raiz} className="cm-trabajo" aria-label={t.titulo.join(" ")}>
+      <section ref={raiz} data-seccion="trabajo" className="cm-trabajo" aria-label={t.titulo.join(" ")}>
         {[0, 1, 2].map((i) => (
           <i key={i} className="cm-marca-v" data-i={i} aria-hidden="true" />
         ))}
