@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/readme/icono.svg" width="104" alt="Monograma DP de Diego Pinta" />
+<img src="docs/readme/icono.webp" width="104" alt="Retrato ilustrado de Diego sobre un sol durazno" />
 
 # Diego Armando Pinta Cuasquen · Portafolio
 
