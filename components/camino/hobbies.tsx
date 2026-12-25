@@ -4,13 +4,13 @@ import { MusicNotes } from "@phosphor-icons/react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
-import { Caminante, DeEspaldas, Saluda, Sentado } from "@/components/camino/personaje";
+import { Caminante, Estampa } from "@/components/camino/personaje";
 import { textosCamino } from "@/data/camino";
 import type { Locale } from "@/data/portfolio";
 
 const TURNO = 3600;
 /** Qué dibujo acompaña cada hobby. */
-const POSE: Record<string, string> = { caminatas: "anda", fotografia: "mira", videojuegos: "sentado", anime: "sentado", musica: "saluda", cafe: "mira", armar: "sentado" };
+const POSE = { fotografia: "camara", videojuegos: "control", anime: "palomitas", musica: "baila", cafe: "taza", armar: "suelda" } as const;
 
 /** Lo que Diego hace por gusto. Las fotos son suyas y el personaje hace cada cosa. Da una sola vuelta solo y se queda quieto en cuanto alguien elige. */
 export function Hobbies({ locale }: { locale: Locale }) {
@@ -43,7 +43,7 @@ export function Hobbies({ locale }: { locale: Locale }) {
   };
   const activo = t.lista[cual];
   return (
-    <section ref={raiz} id="hobbies" className="cm-hobbies" data-hobby={activo.id} data-diego={POSE[activo.id]} aria-labelledby="cm-hobbies-titulo">
+    <section ref={raiz} id="hobbies" className="cm-hobbies" data-hobby={activo.id} aria-labelledby="cm-hobbies-titulo">
       <div className="cm-hobbies-foto">
         {t.lista.map((h, i) => (
           <span key={h.id} data-activa={i === cual || undefined} aria-hidden={i !== cual}>
@@ -60,10 +60,10 @@ export function Hobbies({ locale }: { locale: Locale }) {
           </span>
         ))}
         <div className="cm-hobbies-diego">
-          <div data-pose="anda"><Caminante sizes="(max-width: 1023px) 130px, 250px" /></div>
-          <div data-pose="mira"><DeEspaldas sizes="(max-width: 1023px) 80px, 140px" /></div>
-          <div data-pose="sentado"><Sentado sizes="(max-width: 1023px) 160px, 330px" /></div>
-          <div data-pose="saluda"><Saluda sizes="(max-width: 1023px) 110px, 210px" /></div>
+          <div data-pose="caminatas"><Caminante sizes="(max-width: 1023px) 130px, 250px" /></div>
+          {Object.entries(POSE).map(([id, n]) => (
+            <div key={id} data-pose={id}><Estampa n={n} sizes="(max-width: 1023px) 200px, 330px" /></div>
+          ))}
         </div>
       </div>
       <div className="cm-hobbies-texto">

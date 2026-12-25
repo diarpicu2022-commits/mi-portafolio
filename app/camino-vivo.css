@@ -15,7 +15,7 @@
 .cm-tras-biombo:has([data-fuera]) { animation-play-state: paused !important; }
 
 /* Portada. Lo tocan y salta. */
-:is(.cm-personaje-raton, .cm-pj-sentado, .cm-pj-saluda)[data-brinca] { animation: cm-brinco-entero 900ms cubic-bezier(0.4, 0, 0.3, 1) both; transform-origin: 50% 100%; }
+:is(.cm-personaje-raton, .cm-pj-sentado, .cm-pj-saluda, .cm-pj-estampa)[data-brinca] { animation: cm-brinco-entero 900ms cubic-bezier(0.4, 0, 0.3, 1) both; transform-origin: 50% 100%; }
 @keyframes cm-brinco-entero { 0%, 100% { transform: none; } 20% { transform: scale(1.03, 0.95); } 50% { transform: translateY(-9%) scale(0.985, 1.02); } 78% { transform: scale(1.02, 0.97); } }
 
 /* Servicios. El noren es una tela por servicio colgada de una vara. Las telas llevan ojales y se mecen. */
@@ -43,7 +43,7 @@
 /* Cursos. Está sentado en la vara y balancea los pies. */
 .cm-vara { --al: clamp(150px, 25svh, 220px); position: relative; margin-top: calc(var(--al) * 0.5 + 10px); }
 .cm-certificados .cm-vara ul { margin-top: 0; }
-.cm-en-vara { --senta: 1; --hombro: 16deg; --codo: -22deg; --hombro-l: 6deg; z-index: 2; right: 3%; top: calc(var(--al) * -0.552); }
+.cm-certificados .cm-en-vara { z-index: 2; right: 3%; height: calc(var(--al) * 0.84); top: calc(var(--al) * -0.5); }
 
 /* Secador. Se agacha a mirar el grano, se cuelga junto a la tarjeta y muestra el gabinete. */
 .cm-en-cartela { --al: 32svh; --t: 0; right: 26px; bottom: calc(100% - 0.4svh); } .cm-cartela .cm-en-cartela { aspect-ratio: 557 / 1966; }
@@ -67,11 +67,11 @@
 .cm-otros:has(a:hover, a:focus-visible) .cm-salta-otros { --fiesta: 1; --sube-brazo: 1; }
 
 /* Estudios. Brinca de un tomo al siguiente. */
-.cm-tomos .cm-andante { --f: calc(var(--t) - round(nearest, var(--t), 1)); --aireado: max(0, 1 - 4 * (0.5 - max(var(--f), var(--f) * -1))); --encoge: calc(var(--aireado) * 0.9); --hombro: calc(var(--aireado) * -110deg); --hombro-l: calc(var(--aireado) * -80deg); }
+.cm-tomos .cm-andante { --f: calc(var(--t) - round(nearest, var(--t), 1)); --aireado: max(0, 1 - 4 * (0.5 - max(var(--f), var(--f) * -1))); --encoge: calc(var(--aireado) * 0.6); --llega-a: clamp(0, (0.02 - var(--paso)) * 9999, 1); }
 .cm-tomos .cm-andante .cm-pj { translate: 0 calc(var(--aireado) * -16%); }
 
 /* Trabajo. Corre entre viñetas, salta la línea que las separa, muestra las plantillas y se agacha a ver el sensor. */
-.cm-andante-p { --s1: calc(4 * var(--t1) * (1 - var(--t1))); --s2: calc(4 * var(--t2) * (1 - var(--t2))); --hay: clamp(0, (var(--s1) + var(--s2)) * 3, 1); --paso: calc(var(--hay) * 1.35); --inclina: calc(var(--hay) * 6deg); --encoge: calc((var(--s1) + var(--s2)) * 0.5); height: 27svh; }
+.cm-andante-p { --llega-a: clamp(0, (0.02 - var(--hay)) * 9999, 1); --s1: calc(4 * var(--t1) * (1 - var(--t1))); --s2: calc(4 * var(--t2) * (1 - var(--t2))); --hay: clamp(0, (var(--s1) + var(--s2)) * 3, 1); --paso: calc(var(--hay) * 1.35); --inclina: calc(var(--hay) * 6deg); --encoge: calc((var(--s1) + var(--s2)) * 0.5); height: 27svh; }
 .cm-andante-p .cm-pj { translate: 0 calc((var(--s1) + var(--s2)) * -17%); }
 
 /* Entrada de Trabajo. Cruza corriendo por debajo del título. */
@@ -187,10 +187,16 @@
 /* Cada hobby tiene su dibujo. Se cruzan con un fundido, sin doblar ni estirar ninguno. */
 .cm-hobbies-diego { --al: 46svh; --t: 0; position: absolute; z-index: 1; right: 7%; bottom: calc(7vw + 1svh); height: var(--al); width: calc(var(--al) * 0.72); }
 .cm-hobbies-diego > div { position: absolute; bottom: 0; left: 0; right: 0; margin-inline: auto; height: 100%; aspect-ratio: 984 / 1972; opacity: 0; transform: translateY(14px); transition: opacity 340ms ease, transform 520ms var(--curva); }
-.cm-hobbies-diego [data-pose="mira"] { aspect-ratio: 557 / 1966; } .cm-hobbies-diego [data-pose="sentado"] { height: 78%; aspect-ratio: 940 / 1242; } .cm-hobbies-diego [data-pose="saluda"] { aspect-ratio: 820 / 2060; } .cm-hobbies-diego [data-pose="anda"] .cm-pj { transform: scaleX(-1); }
-:is([data-diego="anda"] [data-pose="anda"], [data-diego="mira"] [data-pose="mira"], [data-diego="sentado"] [data-pose="sentado"], [data-diego="saluda"] [data-pose="saluda"]) { opacity: 1; transform: none; }
+.cm-hobbies-diego :is([data-pose="videojuegos"], [data-pose="anime"], [data-pose="armar"]) { height: 78%; } .cm-hobbies-diego [data-pose="caminatas"] .cm-pj { transform: scaleX(-1); }
+[data-hobby="caminatas"] .cm-hobbies-diego [data-pose="caminatas"],
+[data-hobby="fotografia"] .cm-hobbies-diego [data-pose="fotografia"],
+[data-hobby="videojuegos"] .cm-hobbies-diego [data-pose="videojuegos"],
+[data-hobby="anime"] .cm-hobbies-diego [data-pose="anime"],
+[data-hobby="musica"] .cm-hobbies-diego [data-pose="musica"],
+[data-hobby="cafe"] .cm-hobbies-diego [data-pose="cafe"],
+[data-hobby="armar"] .cm-hobbies-diego [data-pose="armar"] { opacity: 1; transform: none; }
 .cm-hobbies-diego::before { content: ""; position: absolute; left: 18%; right: 18%; bottom: -1%; height: 4.6%; border-radius: 50%; background: rgb(10 30 50 / 0.34); }
-.cm-hobbies-diego [data-pose="anda"] .cm-pj-camina { animation-name: cm-salta, cm-aire, cm-mira, cm-peso, cm-gesto, cm-anda; animation-duration: 1.9s, 3.4s, 9.5s, 6.3s, 11s, 1.5s; animation-timing-function: ease-in-out, ease-in-out, ease-in-out, ease-in-out, ease-in-out, linear; }
+.cm-hobbies-diego [data-pose="caminatas"] .cm-pj-camina { animation-name: cm-salta, cm-aire, cm-mira, cm-peso, cm-gesto, cm-anda; animation-duration: 1.9s, 3.4s, 9.5s, 6.3s, 11s, 1.5s; animation-timing-function: ease-in-out, ease-in-out, ease-in-out, ease-in-out, ease-in-out, linear; }
 @property --fase { syntax: "<angle>"; inherits: true; initial-value: 0rad; } @keyframes cm-anda { from { --fase: 0rad; } to { --fase: 6.2832rad; } }
 @media (max-width: 1023px) {
   .cm-hobbies { padding-top: calc(46svh + 28px); align-items: start; min-height: 0; padding-bottom: calc(7vw + 110px); }
@@ -203,3 +209,15 @@
   .cm-hobbies-foto > span, .cm-hobbies-detalle p, .cm-hobbies-musica { transform: none !important; transition: opacity 300ms ease !important; } .cm-hobbies-diego > div { transform: none; transition: opacity 300ms ease; }
 }
 @media (scripting: none) { .cm-hobbies-detalle { display: block; } .cm-hobbies-detalle p { opacity: 1; transform: none; margin-bottom: 8px; } .cm-hobbies-musica { display: none; } }
+
+/* Dibujos de una pieza. Respiran, y el de los audífonos sigue el pulso de la canción. */
+.cm-pj.cm-pj-estampa { inset: auto -100% 0 -100%; margin-inline: auto; height: 100%; transform-origin: 50% 100%; animation: cm-respira-e 3.6s ease-in-out infinite alternate; }
+.cm-pj-estampa[data-estampa="baila"] { animation: cm-baila-e calc(var(--pulso, 0.714s) * 2) ease-in-out infinite; }
+.cm-pj-estampa[data-estampa="diploma"] { transform-origin: 50% 60%; }
+@keyframes cm-respira-e { from { transform: none; } to { transform: scale(0.996, 1.012); } }
+@keyframes cm-baila-e { 0%, 100% { transform: rotate(-2.6deg); } 25%, 75% { transform: translateY(-1.6%); } 50% { transform: rotate(2.6deg); } }
+/* Camina mientras avanza y, al llegar, hace lo suyo. Una figura sale mientras entra la otra. */
+:is(.cm-andante, .cm-sube-loma) > div { position: absolute; inset: 0; transition: opacity 180ms ease; }
+:is(.cm-andante, .cm-sube-loma) > .cm-va { opacity: calc(1 - var(--llega-a)); } :is(.cm-andante, .cm-sube-loma) > .cm-esta { opacity: var(--llega-a); }
+.cm-sube-loma { --llega-a: clamp(0, (var(--p) - 0.86) * 9999, 1); } .cm-sube-loma > .cm-esta { top: -20%; } .cm-sube-loma > .cm-esta .cm-pj { rotate: 0deg; }
+@media (prefers-reduced-motion: reduce) { .cm-pj.cm-pj-estampa { animation: none; } }

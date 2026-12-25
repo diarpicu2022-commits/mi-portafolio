@@ -115,3 +115,26 @@ export function Saluda({ sizes }: { sizes: string }) {
     </span>
   );
 }
+
+/** Dibujos de una sola pieza, uno por acción. El número es ancho entre alto. */
+const ESTAMPAS = {
+  camara: 320 / 938,
+  baila: 366 / 934,
+  taza: 290 / 929,
+  control: 689 / 783,
+  suelda: 698 / 773,
+  palomitas: 592 / 651,
+  diploma: 398 / 749,
+  trofeo: 314 / 980,
+  libro: 370 / 871,
+  trabaja: 469 / 970,
+} as const;
+
+/** Diego haciendo una cosa concreta. Llena el alto de su caja y se apoya en el piso. */
+export function Estampa({ n, sizes }: { n: keyof typeof ESTAMPAS; sizes: string }) {
+  return (
+    <span className="cm-pj cm-pj-estampa" data-estampa={n} data-fuera="" aria-hidden="true" style={{ aspectRatio: ESTAMPAS[n] }}>
+      <Pieza n={n} sizes={sizes} />
+    </span>
+  );
+}

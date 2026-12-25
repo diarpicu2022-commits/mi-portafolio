@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 
-import { Caminante } from "@/components/camino/personaje";
+import { Estampa } from "@/components/camino/personaje";
 import { textosCamino } from "@/data/camino";
 import type { Locale } from "@/data/portfolio";
 
@@ -12,7 +12,7 @@ export function Certificados({ locale }: { locale: Locale }) {
       <h2 id="cm-certificados-titulo">{t.titulo}</h2>
       <div className="cm-vara">
         <div className="cm-en-vara">
-          <Caminante sizes="(max-width: 767px) 80px, 120px" />
+          <Estampa n="diploma" sizes="(max-width: 767px) 80px, 130px" />
         </div>
         <ul>
           {t.lista.map(([ano, nombre, lugar], i) => (

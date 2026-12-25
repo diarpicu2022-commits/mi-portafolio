@@ -467,7 +467,7 @@
 .cm-brillo i { position: absolute; inset: -20% 0; background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 0.5) 47%, rgb(255 255 255 / 0.12) 53%, transparent 60%); transform: translate3d(calc((var(--p) * 2.6 - 1 + var(--mx) * 0.9) * 100%), 0, 0); }
 .cm-mencion { left: calc(var(--cx) + var(--pw) * 0.26); bottom: calc(var(--suelo) - 1svh); width: calc(var(--pw) * 0.98); transform-origin: 20% 100%; transform: translate3d(calc((1 - var(--h1)) * -34%), calc((1 - var(--h1)) * 104%), 0) rotate(calc(var(--h1) * 7deg)) }
 .cm-mencion img { width: 100%; height: auto; box-shadow: 0 18px 34px rgb(10 30 50 / 0.26); }
-.cm-sube-loma { --al: 25svh; --u: clamp(0, var(--p) / 0.86, 1); --fase: calc(var(--u) * 18.85rad); --paso: clamp(0, (1 - var(--u)) * 14, 1); --sube-brazo: clamp(0, (var(--p) - 0.86) / 0.07, 1); --fiesta: var(--sube-brazo); aspect-ratio: 984 / 1972; right: 3vw; bottom: calc(var(--suelo) - 9.5svh); height: var(--al); transform: translate3d(calc((1 - var(--u)) * 24vw), calc((1 - var(--u)) * 9svh), 0) scaleX(-1); }
+.cm-sube-loma { --al: 25svh; --u: clamp(0, var(--p) / 0.86, 1); --fase: calc(var(--u) * 18.85rad); --paso: clamp(0, (1 - var(--u)) * 14, 1); aspect-ratio: 984 / 1972; right: 3vw; bottom: calc(var(--suelo) - 9.5svh); height: var(--al); transform: translate3d(calc((1 - var(--u)) * 24vw), calc((1 - var(--u)) * 9svh), 0) scaleX(-1); }
 .cm-honores { left: var(--lado); top: calc(5vw + 5svh); width: calc(41vw - var(--lado)); }
 .cm-honores h2 { font-size: min(calc((41vw - var(--lado)) / 5.25), 14svh); line-height: 0.84; font-variation-settings: "wdth" 72; }
 .cm-honores h2 span { display: block; white-space: nowrap; }

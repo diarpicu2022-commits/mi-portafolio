@@ -28,7 +28,11 @@ export function Vida() {
     );
     todos.forEach((el) => io.observe(el));
     // Las piezas se bajan apenas la página queda libre. Así ninguna pose aparece a medio cargar cuando le toca.
-    const traer = () => document.querySelectorAll<HTMLImageElement>(".camino .cm-pj img").forEach((img) => (img.loading = "eager"));
+    const traer = () => document.querySelectorAll<HTMLImageElement>(".camino .cm-pj img").forEach((img) => {
+      if (img.complete) return;
+      img.fetchPriority = "low";
+      img.loading = "eager";
+    });
     const libre = () => ("requestIdleCallback" in window ? window.requestIdleCallback(traer, { timeout: 2500 }) : setTimeout(traer, 600));
     if (document.readyState === "complete") libre();
     else window.addEventListener("load", libre, { once: true });
