@@ -77,3 +77,14 @@
 }
 @media (prefers-reduced-motion: reduce) { .world-grid, .player { transition: none; } .interact-hint { animation: none; } .cm-zona > div { animation-name: cm-funde; } }
 @media (scripting: none) { .cm-borra .cm-acciones, .cm-cruz, .cm-consola-entrar, .cm-consola-arriba button { display: none; } }
+
+/* 404. La cifra se asoma detrás de las montañas, como el título de la portada. */
+.cm-perdido main { position: relative; box-sizing: border-box; min-height: 100svh; padding: 96px var(--lado, clamp(20px, 4vw, 56px)) 46svh; background: var(--cielo); overflow: clip; isolation: isolate; transition: background-color 900ms ease; }
+.cm-perdido-cifra { position: absolute; z-index: -2; right: clamp(20px, 5vw, 80px); bottom: 34svh; margin: 0; font-family: var(--font-anybody), sans-serif; font-weight: 900; font-size: min(30vw, 50svh); line-height: 0.8; font-variation-settings: "wdth" 84; color: var(--durazno); }
+.cm-perdido h1 { margin: 0; max-width: 6.2em; text-wrap: balance; font-family: var(--font-anybody), sans-serif; font-weight: 900; font-size: clamp(44px, 7vw, 104px); line-height: 0.92; text-transform: uppercase; font-variation-settings: "wdth" 74; color: var(--titulo); }
+.cm-perdido-textos > p { margin: 14px 0 0; font-weight: 700; font-size: 20px; } .cm-perdido-textos > div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+.cm-perdido-valle { position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 62svh; } .cm-perdido-valle img { object-fit: cover; object-position: 50% 0; transition: opacity 900ms ease; }
+.cm-perdido-valle [data-hora="noche"], [data-tema="oscuro"] .cm-perdido-valle [data-hora="dia"] { opacity: 0; } [data-tema="oscuro"] .cm-perdido-valle [data-hora="noche"] { opacity: 1; }
+.cm-perdido-diego { position: absolute; right: 12vw; bottom: 3svh; height: min(38svh, 380px); aspect-ratio: 557 / 1966; }
+@media (max-width: 767px) { .cm-perdido-cifra { right: auto; left: 16px; font-size: 52vw; bottom: 37svh; } .cm-perdido-valle { height: 46svh; } .cm-perdido-diego { height: 30svh; } }
+@media (min-width: 768px) and (max-aspect-ratio: 1/1) { .cm-perdido-cifra { bottom: 44svh; font-size: min(36vw, 30svh); } }

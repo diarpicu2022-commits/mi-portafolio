@@ -47,5 +47,20 @@ for peso, destino in [("IBM Plex Mono Regular", "IBMPlexMono-Regular.ttf"), ("IB
     else:
         raise SystemExit(f"No encontré {peso}")
 
+f = instantiateVariableFont(TTFont(latino("Anybody", True)), {"wdth": 74, "wght": 900})
+f.flavor = None
+f.save(SALIDA / "Anybody-Titular.ttf")
+for peso, destino in [(500, "ZenKaku-Medium.ttf"), (700, "ZenKaku-Bold.ttf")]:
+    # Zen viene partida en muchos trozos. El latino básico trae la ñ y la viñeta.
+    for f in sorted(glob.glob(str(MEDIA / "*.woff2"))):
+        t = TTFont(f)
+        c = t.getBestCmap()
+        if t["name"].getDebugName(1).startswith("Zen Kaku") and t["OS/2"].usWeightClass == peso and 0xF1 in c and 0x2022 in c:
+            t.flavor = None
+            t.save(SALIDA / destino)
+            break
+    else:
+        raise SystemExit(f"No encontré {destino}")
+
 for f in sorted(SALIDA.glob("*.ttf")):
     print(f.name, f.stat().st_size)

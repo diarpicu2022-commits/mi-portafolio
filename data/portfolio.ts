@@ -194,7 +194,7 @@ const ui = {
     hero: {
       kicker: "▶ Nueva partida",
       role: "Ingeniería Electrónica + Ingeniería de Software",
-      semester: "UCC · quinto semestre · Universidad de Nariño",
+      semester: "UCC · quinto semestre aprobado · Universidad de Nariño",
       pressStart: "Presiona Start",
       explore: "Explorar",
       downloadCv: "Descargar CV",
@@ -325,7 +325,7 @@ const ui = {
     hero: {
       kicker: "▶ New game",
       role: "Electronic Engineering + Software Engineering",
-      semester: "UCC · fifth semester · Universidad de Nariño",
+      semester: "UCC · fifth semester completed · Universidad de Nariño",
       pressStart: "Press Start",
       explore: "Explore",
       downloadCv: "Download CV",
@@ -446,7 +446,7 @@ const localized = {
     identity: {
       role: "Ingeniería Electrónica + Ingeniería de Software",
       university: "Universidad Cooperativa de Colombia (UCC)",
-      semester: "Quinto semestre",
+      semester: "Quinto semestre aprobado",
       tagline: "Del sensor a la interfaz.",
       pasantia: {
         rotulo: "Experiencia profesional",
@@ -510,7 +510,7 @@ const localized = {
         tecnologias: ["Premiere Pro", "After Effects", "Photoshop", "Cámara", "Motion graphics", "Edición de video"],
       },
       pitch:
-        "Estudio Ingeniería Electrónica e Ingeniería de Software, y me interesa justo donde las dos se cruzan: sistemas completos que empiezan en un sensor o un microcontrolador y terminan en una interfaz donde los datos se ven y se controlan.",
+        "Me gradué de Ingeniería Electrónica y estudio Ingeniería de Software. Me interesa justo donde las dos se cruzan, en sistemas completos que empiezan en un sensor o un microcontrolador y terminan en una interfaz donde los datos se ven y se controlan.",
       motto:
         "No me basta con que el código compile. Me importa que el resultado resuelva un problema real, automatice un proceso o le haga la vida más fácil a alguien.",
     },
@@ -532,7 +532,7 @@ const localized = {
     education: [
       {
         period: "En curso",
-        title: "Ingeniería de Software · quinto semestre",
+        title: "Ingeniería de Software · quinto semestre aprobado",
         place: "Universidad Cooperativa de Colombia (UCC)",
         detail:
           "Patrones de software, estructuras de datos, diseño de software, diseño de interfaces y frameworks web.",
@@ -606,7 +606,7 @@ const localized = {
     identity: {
       role: "Electronic Engineering + Software Engineering",
       university: "Universidad Cooperativa de Colombia (UCC)",
-      semester: "Fifth semester",
+      semester: "Fifth semester completed",
       tagline: "From sensor to interface.",
       pasantia: {
         rotulo: "Professional experience",
@@ -670,7 +670,7 @@ const localized = {
         tecnologias: ["Premiere Pro", "After Effects", "Photoshop", "Camera", "Motion graphics", "Video editing"],
       },
       pitch:
-        "I study Electronic Engineering and Software Engineering, and I work right where they meet: complete systems that start at a sensor or a microcontroller and end in an interface where data is seen and controlled.",
+        "I graduated in Electronic Engineering and I study Software Engineering. I work right where they meet, on complete systems that start at a sensor or a microcontroller and end in an interface where data is seen and controlled.",
       motto:
         "Code that compiles is not enough. What matters to me is that the result solves a real problem, automates a process or makes someone's life easier.",
     },
@@ -692,7 +692,7 @@ const localized = {
     education: [
       {
         period: "Ongoing",
-        title: "Software Engineering · fifth semester",
+        title: "Software Engineering · fifth semester completed",
         place: "Universidad Cooperativa de Colombia (UCC)",
         detail:
           "Software patterns, data structures, software design, interface design and web frameworks.",
